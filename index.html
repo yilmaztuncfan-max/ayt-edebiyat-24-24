@@ -296,6 +296,7 @@
         <button data-tab="dashboard" class="nav-tab active px-3.5 py-2.5 text-xs sm:text-sm">Genel Bakış &amp; Analiz</button>
         <button data-tab="notes" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Konu Özetleri &amp; İlkler</button>
         <button data-tab="authors" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Yazar–Eser Atlası</button>
+        <button data-tab="summaries" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Eser Özetleri</button>
         <button data-tab="flashcards" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Ezber Kartları</button>
         <button data-tab="quiz" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Soru Bankası &amp; Deneme</button>
         <button data-tab="match" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Hızlı Eşleştirme</button>
@@ -480,6 +481,41 @@
       </div>
 
       <div id="authors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== 3B. ESER ÖZETLERİ ==================== -->
+    <section id="tab-summaries" class="tab-panel hidden fade-in space-y-5">
+      <div class="surf-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Eser Özetleri Kütüphanesi (Şıklar Dahil)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]" id="summaries-count">En sık sorulan ve şıklarda sürekli karşımıza çıkan 65+ eserin kısa, sınav odaklı özetleri.</p>
+          </div>
+          <span class="badge-success px-2.5 py-1 rounded-full text-xs font-semibold self-start md:self-auto" id="summaries-read-badge">0 okundu</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="sum-search" type="search" placeholder="Eser, yazar, kahraman, olay ara..." class="px-3 py-1.5 rounded-lg text-xs w-full sm:w-64" />
+          <select id="sum-period" class="px-2.5 py-1.5 rounded-lg text-xs">
+            <option value="all">Tüm Dönemler</option>
+            <option value="Geçiş & Divan">Geçiş &amp; Divan</option>
+            <option value="Tanzimat">Tanzimat (I &amp; II)</option>
+            <option value="Servetifünun & Bağımsız">Servetifünun &amp; Bağımsız</option>
+            <option value="Millî Edebiyat">Millî Edebiyat</option>
+            <option value="Cumhuriyet">Cumhuriyet (Roman/Öykü/Tiyatro)</option>
+            <option value="Dünya Edebiyatı">Dünya Edebiyatı</option>
+          </select>
+          <select id="sum-tag" class="px-2.5 py-1.5 rounded-lg text-xs">
+            <option value="all">Tüm Sıklık</option>
+            <option value="Çok Sık">Doğrudan Çok Sık Sorulan</option>
+            <option value="Şık Çeldiricisi">Şıklarda Sık Çıkan</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] px-2.5 py-1.5 rounded-lg surf-subtle cursor-pointer">
+            <input type="checkbox" id="sum-only-unread" class="accent-[var(--primary)]" />
+            Sadece okumadıklarım
+          </label>
+        </div>
+      </div>
+      <div id="summaries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
     <!-- ==================== 4. EZBER KARTLARI ==================== -->
@@ -1487,9 +1523,97 @@
     /* ============================================================
        8. DURUM & LOCALSTORAGE YÖNETİMİ
     ============================================================ */
+
+    /* ============================================================
+       ESER ÖZETLERİ VERİTABANI (66 TEMEL ESER — ŞIKLAR DAHİL)
+    ============================================================ */
+    const WORK_SUMMARIES = [
+      // Geçiş & Divan (11)
+      { id:'s1', title:'Kutadgu Bilig', author:'Yusuf Has Hacip', period:'Geçiş & Divan', genre:'Mesnevi / Siyasetname', tag:'Çok Sık', chars:'Kün Togdı, Ay Toldı, Ögdülmiş, Odgurmış', sum:'İki dünyada mutluluğun yollarını devlet yönetimi ve ahlak üzerinden anlatan alegorik eserdir. Hükümdar Kün Togdı adaleti, vezir Ay Toldı saadeti/devleti, oğlu Ögdülmiş aklı, kardeşi Odgurmış ise akıbeti (ahireti) temsil eder.' },
+      { id:'s2', title:'Divânu Lugâti’t-Türk', author:'Kaşgarlı Mahmud', period:'Geçiş & Divan', genre:'Sözlük / Dil Bilgisi', tag:'Çok Sık', chars:'—', sum:'Araplara Türkçeyi öğretmek ve Türkçenin Arapça kadar zengin bir dil olduğunu göstermek için Arapça yazılmıştır. İçinde ilk Türk dünyası haritası ile koşuk, sagu, sav ve destan örnekleri bulunur.' },
+      { id:'s3', title:'Atabetü’l-Hakayık', author:'Edip Ahmet Yüknekî', period:'Geçiş & Divan', genre:'Öğretici / Mesnevi-Dörtlük', tag:'Şık Çeldiricisi', chars:'—', sum:'“Hakikatlerin Eşiği” anlamına gelir. Bilginin değeri, dilin korunması, cömertlik, alçakgönüllülük ve dünyanın geçiciliği gibi dinî-ahlaki öğütler verir.' },
+      { id:'s4', title:'Harname', author:'Şeyhî', period:'Geçiş & Divan', genre:'Hiciv Mesnevisi / Fabl', tag:'Çok Sık', chars:'Zayıf eşek, öküzler', sum:'Çalışmaktan bitkin düşen sıska eşek, besili öküzlerin boynuzlarına imrenir. Ekin tarlasına girip fazla yiyince tarla sahibi kulağını ve kuyruğunu keser. Boynuz umarken kulaktan olan eşek üzerinden hırs ve haksızlık hicvedilir (126 beyit).' },
+      { id:'s5', title:'Mantıku’t-Tayr', author:'Gülşehrî (uyarlama)', period:'Geçiş & Divan', genre:'Tasavvufi Mesnevi', tag:'Şık Çeldiricisi', chars:'Hüdhüd, 30 kuş, Simurg', sum:'Kuşlar padişahları Simurg’u bulmak için Hüdhüd önderliğinde yedi vadiyi aşarlar. Yolun sonunda yalnızca otuz kuş (“si-murg”) sağ kalır ve aradıkları hakikatin kendi içlerinde olduğunu anlarlar (vahdet-i vücut).' },
+      { id:'s6', title:'Garibnâme', author:'Âşık Paşa', period:'Geçiş & Divan', genre:'Tasavvufi Mesnevi', tag:'Şık Çeldiricisi', chars:'—', sum:'Halka tasavvufu sade Türkçeyle öğretmek için yazılmış 10 bölümlü mesnevidir. “Türk diline kimesne bakmaz idi…” dizeleriyle Türkçe bilincini savunur.' },
+      { id:'s7', title:'İskendernâme', author:'Ahmedî', period:'Geçiş & Divan', genre:'Mesnevi', tag:'Şık Çeldiricisi', chars:'Büyük İskender', sum:'Büyük İskender’in fetihlerini anlatırken astronomi, tıp, felsefe ve tarih bilgileri verir. Sonuna eklenen “Tevârîh-i Mülûk-i Âl-i Osmân” bölümü ilk Osmanlı tarih kaynaklarındandır.' },
+      { id:'s8', title:'Leylâ vü Mecnûn', author:'Fuzûlî', period:'Geçiş & Divan', genre:'Tasavvufi Aşk Mesnevisi', tag:'Çok Sık', chars:'Kays (Mecnûn), Leylâ', sum:'Birbirini seven Kays ile Leylâ kavuşamaz. Kays çöle düşer, aklını yitirir ve giderek beşerî aşktan ilahi aşka yükselir. Leylâ’nın ölümünden sonra Mecnûn da onun mezarında can verir.' },
+      { id:'s9', title:'Şikâyetnâme', author:'Fuzûlî', period:'Geçiş & Divan', genre:'Edebî Mektup', tag:'Çok Sık', chars:'Fuzûlî', sum:'Kendisine bağlanan 9 akçelik maaşın evkaf memurlarınca verilmemesi üzerine Nişancı Celâlzâde Mustafa Çelebi’ye yazılmıştır. “Selâm verdim, rüşvet değildir deyü almadılar” cümlesiyle bürokrasiyi ve rüşveti hicveder.' },
+      { id:'s10', title:'Hüsn ü Aşk', author:'Şeyh Galib', period:'Geçiş & Divan', genre:'Alegorik Tasavvufi Mesnevi', tag:'Çok Sık', chars:'Hüsn, Aşk, Sühan, Kalp ülkesi', sum:'Benî Mahabbet kabilesinde doğan Hüsn (ilahi güzellik) ve Aşk’ın hikâyesidir. Aşk, Hüsn’e kavuşmak için Kalp ülkesinden kimya getirmek üzere zorlu sınavlardan geçer; sonunda Hüsn’ün kendisi olduğunu kavrar.' },
+      { id:'s11', title:'Hayriyye & Hayrâbâd', author:'Nâbî', period:'Geçiş & Divan', genre:'Didaktik / Hikemî Mesnevi', tag:'Şık Çeldiricisi', chars:'Ebulhayr (Hayriyye)', sum:'Hayriyye, şairin oğlu Ebulhayr’a dürüstlük, ilim ve dünya düzeni üzerine öğütler verdiği didaktik mesnevidir. Hayrâbâd ise Ferîdüddin Attâr’ın bir öyküsünden geliştirilmiş, Şeyh Galib’in Hüsn ü Aşk’la eleştirdiği mesnevidir.' },
+      { id:'s12', title:'Sihâm-ı Kazâ', author:'Nef’î', period:'Geçiş & Divan', genre:'Hiciv (Divan)', tag:'Şık Çeldiricisi', chars:'—', sum:'“Kaza Okları” anlamına gelir. Nef’î’nin devrin vezirlerini, bilginlerini ve hatta kendi babasını bile keskin ve abartılı bir dille yerdiği hiciv şiirlerinin toplandığı eserdir.' },
+      { id:'s13', title:'Tazarrunâme', author:'Sinan Paşa', period:'Geçiş & Divan', genre:'Süslü Nesir', tag:'Şık Çeldiricisi', chars:'—', sum:'Türk edebiyatında süslü nesrin ilk büyük örneğidir. Secili, sanatlı ve lirik bir üslupla Tanrı’ya yakarış, ahlak ve tasavvuf konuları işlenir.' },
+
+      // Tanzimat (11)
+      { id:'s14', title:'Telemak', author:'Fénelon (çev. Yusuf Kâmil Paşa)', period:'Tanzimat', genre:'Çeviri Roman', tag:'Şık Çeldiricisi', chars:'Telemak, Mentor', sum:'Türkçeye çevrilen ilk Batılı romandır (1859). Odysseus’un oğlu Telemak’ın babasını arayışı üzerinden ideal yönetim ve erdemli hükümdarlık anlatılır.' },
+      { id:'s15', title:'Şair Evlenmesi', author:'Şinasi', period:'Tanzimat', genre:'Komedi (Tiyatro)', tag:'Çok Sık', chars:'Müştak Bey, Kumru, Sakine, Ziba Dudu, Ebüllaklaka', sum:'İlk yerli tiyatrodur. Şair Müştak Bey sevdiği genç Kumru Hanım’la evlendiğini sanırken kılavuz Ziba Dudu ona çirkin ve yaşlı ablası Sakine’yi nikâhlar. İmam Ebüllaklaka’ya rüşvet verilerek hata düzeltilir; görücü usulü eleştirilir.' },
+      { id:'s16', title:'Vatan yahut Silistre', author:'Namık Kemal', period:'Tanzimat', genre:'Dram (Tiyatro)', tag:'Çok Sık', chars:'İslam Bey, Zekiye, Sıtkı Bey, Abdullah Çavuş', sum:'İlk sahnelenen tiyatrodur (1873). Kırım Savaşı’nda Silistre Kalesi’ni savunmaya giden İslam Bey’in peşinden erkek kılığına girerek cepheye koşan Zekiye’nin vatan ve aşk mücadelesi anlatılır.' },
+      { id:'s17', title:'Taaşşuk-ı Talat ve Fitnat', author:'Şemsettin Sami', period:'Tanzimat', genre:'Roman', tag:'Çok Sık', chars:'Talat, Fitnat, Hacı Mustafa, Ali Bey', sum:'İlk yerli romandır. Talat, üvey babası Hacı Mustafa’nın ev dışına çıkarmadığı Fitnat’a âşık olur ve kadın kılığına girip onunla görüşür. Fitnat’ın zorla evlendirildiği zengin Ali Bey’in aslında öz babası çıkması trajediyle son bulur.' },
+      { id:'s18', title:'İntibah', author:'Namık Kemal', period:'Tanzimat', genre:'Roman', tag:'Çok Sık', chars:'Ali Bey, Mahpeyker, Dilaşup', sum:'İlk edebî romandır (“Son Pişmanlık”). İyi yetişmiş Ali Bey, kötü karakterli Mahpeyker’e aldanır; annesinin aldığı iyi yürekli cariye Dilaşup’u harcar. Mahpeyker’in tuzağıyla Dilaşup ölür, Ali Bey Mahpeyker’i öldürür ve pişmanlık içinde can verir.' },
+      { id:'s19', title:'Cezmi', author:'Namık Kemal', period:'Tanzimat', genre:'Tarihî Roman', tag:'Şık Çeldiricisi', chars:'Cezmi, Adil Giray, Perihan, Şehriyar', sum:'İlk tarihî romandır. 16. yüzyıl Osmanlı–İran savaşları sırasında şair ve asker Cezmi ile esir Kırım şehzadesi Adil Giray’ın kahramanlıkları, Şah’ın karısı Şehriyar’ın kıskançlık entrikalarıyla kesişir.' },
+      { id:'s20', title:'Felâtun Bey ile Râkım Efendi', author:'Ahmet Mithat Efendi', period:'Tanzimat', genre:'Roman', tag:'Çok Sık', chars:'Felâtun Bey, Râkım Efendi, Canan, Josephine', sum:'İki karşıt tip üzerinden yanlış ve doğru Batılılaşma karşılaştırılır. Mirasyedi ve züppe Felâtun Bey tüm servetini eğlencede tüketirken çalışkan, tutumlu ve kültürlü Râkım Efendi hem işinde hem aşkında mutlu olur.' },
+      { id:'s21', title:'Araba Sevdası', author:'Recaizade Mahmut Ekrem', period:'Tanzimat', genre:'Realist Roman', tag:'Çok Sık', chars:'Bihruz Bey, Periveş, Keşfi Bey', sum:'İlk realist romandır. Yarım yamalak Fransızcasıyla gösteriş düşkünü Bihruz Bey, Çamlıca’da bir arabada gördüğü Periveş’e âşık olur. Arkadaşı Keşfi’nin “öldü” yalanına inanıp onu ararken gerçeği (basit bir kadın olduğunu) acı biçimde öğrenir.' },
+      { id:'s22', title:'Sergüzeşt', author:'Samipaşazade Sezai', period:'Tanzimat', genre:'Roman', tag:'Çok Sık', chars:'Dilber, Celal Bey, Asaf Paşa', sum:'Kafkasya’dan kaçırılıp esir tüccarlarınca İstanbul’daki konaklara satılan Dilber’in dramıdır. Konaktaki ressam Celal Bey’e âşık olunca konaktan uzaklaştırılıp Mısır’a satılır; esaretten kurtulmak için kendini Nil Nehri’ne atar.' },
+      { id:'s23', title:'Karabibik', author:'Nabizade Nazım', period:'Tanzimat', genre:'Köy Romanı', tag:'Çok Sık', chars:'Karabibik, Huri, Yosturoğlu, Linardi', sum:'İlk köy romanıdır. Antalya’nın Kaş ilçesine bağlı Beymelek köyünde yoksul köylü Karabibik’in tarlasını sürmek için bir çift öküz alma mücadelesi, köyün gerçekçi ağız özellikleriyle anlatılır.' },
+      { id:'s24', title:'Zehra', author:'Nabizade Nazım', period:'Tanzimat', genre:'Psikolojik / Natüralist Roman', tag:'Şık Çeldiricisi', chars:'Zehra, Suphi, Sırrıcemal, Ürani', sum:'İlk natüralist ve psikolojik roman denemesidir. Aşırı kıskançlığı yüzünden kocası Suphi’nin Sırrıcemal’e, ardından Rum kadın Ürani’ye yönelmesine ve felaketler zincirine sebep olan Zehra’nın ruh hâli işlenir.' },
+
+      // Servetifünun & Bağımsız (8)
+      { id:'s25', title:'Mai ve Siyah', author:'Halit Ziya Uşaklıgil', period:'Servetifünun & Bağımsız', genre:'Realist Roman', tag:'Çok Sık', chars:'Ahmet Cemil, Hüseyin Nazmi, Lâmia, İkbal', sum:'Servetifünun kuşağının simgesidir. Genç şair Ahmet Cemil, hayallerini (mai) gerçekleştirecek büyük bir şiir kitabı ve Lâmia ile evlilik düşler. Kız kardeşi İkbal’in ölümü, aşkının yıkılması ve kitabını yakıp siyah bir gecede İstanbul’dan ayrılmasıyla hayal kırıklığı zirveye çıkar.' },
+      { id:'s26', title:'Aşk-ı Memnu', author:'Halit Ziya Uşaklıgil', period:'Servetifünun & Bağımsız', genre:'Realist Roman', tag:'Çok Sık', chars:'Bihter, Behlül, Adnan Bey, Firdevs Hanım, Nihal', sum:'Zengin ve yaşlı Adnan Bey’le evlenen Bihter, kocasının çapkın yeğeni Behlül’le yasak aşk yaşar. Behlül’ün Adnan Bey’in kızı Nihal’le evlenmeye kalkışması ve ilişkinin açığa çıkması üzerine Bihter intihar eder.' },
+      { id:'s27', title:'Kırık Hayatlar', author:'Halit Ziya Uşaklıgil', period:'Servetifünun & Bağımsız', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Ömer Behiç, Vedide, Neyyir, Leylâ', sum:'İyi niyetli doktor Ömer Behiç, ailesini sevmesine rağmen Neyyir’in büyüsüne kapılıp evliliğini sarsar. Küçük kızı Leylâ’nın menenjitten ölümüyle pişman olup yuvasına döner; kırılan hayatlar ve ahlaki çöküntü anlatılır.' },
+      { id:'s28', title:'Eylül', author:'Mehmet Rauf', period:'Servetifünun & Bağımsız', genre:'Psikolojik Roman', tag:'Çok Sık', chars:'Suat, Süreyya, Necip', sum:'İlk Batılı psikolojik romandır. Boğaziçi’ndeki yalıda yaşayan Suat, ilgisiz kocası Süreyya yerine müziğe ve sanata duyarlı aile dostları Necip’le yasak ama platonik bir yakınlık yaşar. Konakta çıkan yangında Suat ölür, onu kurtarmaya koşan Necip de alevlerde can verir.' },
+      { id:'s29', title:'Şıpsevdi', author:'Hüseyin Rahmi Gürpınar', period:'Servetifünun & Bağımsız', genre:'Natüralist Roman', tag:'Çok Sık', chars:'Meftun Bey, Kasım Efendi, Edibe, Lebibe', sum:'Alafranga özentisi ve tembel Meftun Bey, zengin ama cimri Kasım Efendi’nin servetine konmak için kız kardeşi Lebibe’yi onun oğluyla, kendini de Kasım’ın kızıyla evlendirme planları kurar; sonunda kendi tuzağına düşer.' },
+      { id:'s30', title:'Mürebbiye', author:'Hüseyin Rahmi Gürpınar', period:'Servetifünun & Bağımsız', genre:'Natüralist Roman', tag:'Şık Çeldiricisi', chars:'Anjel, Dehri Efendi, Şemi, Sadri, Amca Bey', sum:'Dehri Efendi’nin yalısına tutulan Fransız mürebbiye Anjel, evdeki neredeyse tüm erkekleri (Şemi, Sadri, Amca Bey ve Dehri) baştan çıkarır. Batılı mürebbiye modası ve yozlaşan konak yaşamı mizahi biçimde eleştirilir.' },
+      { id:'s31', title:'Kuyruklu Yıldız Altında Bir İzdivaç', author:'Hüseyin Rahmi Gürpınar', period:'Servetifünun & Bağımsız', genre:'Roman', tag:'Şık Çeldiricisi', chars:'İrfan Galip, Feriha Davut', sum:'1910’da Halley kuyruklu yıldızının dünyaya çarpacağı söylentisi etrafında mahalle kadınlarının hurafeleri ve kendini aydın sanan İrfan Galip’le Feriha Davut’un mektupla başlayıp evlilikle biten hikâyesi anlatılır.' },
+      { id:'s32', title:'Gulyabani', author:'Hüseyin Rahmi Gürpınar', period:'Servetifünun & Bağımsız', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Muhsine, Hasan, Çeşmifelek', sum:'Dul Muhsine, çalışmak için gittiği perili köşkte “gulyabani” korkusu yaşar. Sonunda bu korkunun mirasa konmak isteyen akrabalar tarafından uydurulmuş bir düzen olduğu ortaya çıkar; batıl inanç eleştirisidir.' },
+
+      // Millî Edebiyat (13)
+      { id:'s33', title:'Kaşağı', author:'Ömer Seyfettin', period:'Millî Edebiyat', genre:'Olay Öyküsü', tag:'Çok Sık', chars:'Ömer, Hasan, Dadaruh', sum:'Ömer, ahırda kırıp bozduğu kaşağının suçunu küçük kardeşi Hasan’a atar. Hasan haksız yere cezalandırılır ve kısa süre sonra difteriden ölür. Yalanın vicdan azabı yıllarca silinmez.' },
+      { id:'s34', title:'Pembe İncili Kaftan', author:'Ömer Seyfettin', period:'Millî Edebiyat', genre:'Olay Öyküsü', tag:'Şık Çeldiricisi', chars:'Muhsin Çelebi, Şah İsmail', sum:'Şah İsmail’e elçi giden Muhsin Çelebi, devletin onurunu korumak için servetini satıp pembe incili kaftan alır. Huzurda yer gösterilmeyince kaftanını yere serip oturur ve çıkarken onu almaz.' },
+      { id:'s35', title:'Yüksek Ökçeler', author:'Ömer Seyfettin', period:'Millî Edebiyat', genre:'Olay Öyküsü', tag:'Şık Çeldiricisi', chars:'Hatice Hanım', sum:'Kısa boylu zengin dul Hatice Hanım yüksek ökçeli ayakkabılarla dolaşır; başı dönünce doktor tavsiyesiyle düz terliğe geçer ve sessiz yürüyünce bütün hizmetçilerinin hırsızlığını yakalar.' },
+      { id:'s36', title:'Ateşten Gömlek', author:'Halide Edip Adıvar', period:'Millî Edebiyat', genre:'Roman', tag:'Çok Sık', chars:'Ayşe, İhsan, Peyami, Kezban', sum:'Kurtuluş Savaşı’nı anlatan ilk romandır. İzmir’in işgalinde eşini ve oğlunu kaybeden Ayşe’ye hem Binbaşı İhsan hem de günlüğüyle olayı anlatan Peyami âşıktır; hepsi vatan aşkıyla savaşta yanıp tükenir.' },
+      { id:'s37', title:'Sinekli Bakkal', author:'Halide Edip Adıvar', period:'Millî Edebiyat', genre:'Roman', tag:'Çok Sık', chars:'Rabia, Kız Tevfik, Peregrini (Osman), Vehbi Dede', sum:'II. Abdülhamit döneminde Sinekli Bakkal mahallesinde yetişen, Kur’an okuyan ve Mevlevi müziğiyle büyüyen Rabia ile İtalyan piyanist Peregrini’nin (sonradan Osman) evliliği üzerinden Doğu–Batı sentezi anlatılır.' },
+      { id:'s38', title:'Vurun Kahpeye', author:'Halide Edip Adıvar', period:'Millî Edebiyat', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Aliye, Tosun Bey, Hacı Fettah, Hüseyin Efendi', sum:'İdealist öğretmen Aliye, Kuvâyi Milliye’ye destek verdiği için gerici Hacı Fettah ve iş birlikçi Hüseyin Efendi’nin kışkırtmasıyla kasaba meydanında linç edilerek öldürülür.' },
+      { id:'s39', title:'Handan', author:'Halide Edip Adıvar', period:'Millî Edebiyat', genre:'Mektup Roman', tag:'Şık Çeldiricisi', chars:'Handan, Hüsnü Paşa, Refik Cemal, Nâzım', sum:'Mektup tekniğiyle yazılmış psikolojik romandır. Kültürlü Handan’ın mutsuz evliliği, idealist Nâzım’la kopuşu ve sonunda Refik Cemal’le yaşadığı duygusal bunalım anlatılır.' },
+      { id:'s40', title:'Kiralık Konak', author:'Yakup Kadri Karaosmanoğlu', period:'Millî Edebiyat', genre:'Roman', tag:'Çok Sık', chars:'Naim Efendi, Sekine, Servet Bey, Seniha, Hakkı Celis', sum:'Tanzimat’tan Çanakkale Savaşı’na üç kuşak çatışması işlenir: Osmanlı geleneğine bağlı dede Naim Efendi, alafranga damat Servet Bey ve hoppa torun Seniha. Hakkı Celis Çanakkale’de şehit düşer.' },
+      { id:'s41', title:'Yaban', author:'Yakup Kadri Karaosmanoğlu', period:'Millî Edebiyat', genre:'Tezli Roman', tag:'Çok Sık', chars:'Ahmet Celal, Emine, Salih Ağa, Mehmet Ali', sum:'Savaşta bir kolunu kaybeden aydın Ahmet Celal, emir eri Mehmet Ali’nin köyüne yerleşir. Köylünün cehaleti ve millî mücadeleye kayıtsızlığı karşısında yalnızlaşır; köylüler onu “yaban” görür. Tezli aydın–köylü romanıdır.' },
+      { id:'s42', title:'Sodom ve Gomore', author:'Yakup Kadri Karaosmanoğlu', period:'Millî Edebiyat', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Necdet, Leylâ, Sami Bey, Yüzbaşı Jackson Read', sum:'Mütareke İstanbul’unda işgal güçleriyle iş birliği yapan, ahlaki çöküş içindeki sosyete çevreleri Tevrat’taki lanetli kentlere benzetilerek sert biçimde eleştirilir.' },
+      { id:'s43', title:'Nur Baba', author:'Yakup Kadri Karaosmanoğlu', period:'Millî Edebiyat', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Nur Baba, Nigâr Hanım, Celile Bacı, Süheyla', sum:'Tekkelerin asıl işlevini yitirip çıkar ve şehvet ortamına dönüşmesi, Bektaşi şeyhi Nur Baba’nın kadınları tuzağa düşürmesi üzerinden eleştirilir.' },
+      { id:'s44', title:'Çalıkuşu', author:'Reşat Nuri Güntekin', period:'Millî Edebiyat', genre:'Roman', tag:'Çok Sık', chars:'Feride, Kâmran, Munise, Hayrullah Bey', sum:'Ele avuca sığmayan Feride, nişanlısı Kâmran’ın ihanetini öğrenince Anadolu’da öğretmenlik yapmaya gider. Zeyniler köyünde küçük Munise’yi evlat edinir; yaşlı doktor Hayrullah Bey’in vasiyetiyle yıllar sonra Kâmran’a kavuşur.' },
+      { id:'s45', title:'Yaprak Dökümü', author:'Reşat Nuri Güntekin', period:'Millî Edebiyat', genre:'Roman', tag:'Çok Sık', chars:'Ali Rıza Bey, Hayriye Hanım, Fikret, Leylâ, Necla, Şevket', sum:'Namuslu ve geleneksel emekli memur Ali Rıza Bey’in çocukları modernleşmeyi yanlış anlayıp birer birer ahlaki savrulma yaşar; aile tıpkı sonbahar yaprakları gibi dağılır.' },
+      { id:'s46', title:'Acımak', author:'Reşat Nuri Güntekin', period:'Millî Edebiyat', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Zehra, Mürşit Efendi, Tevfik Hayri', sum:'Çok sert ve acımasız bir öğretmen olan Zehra, nefret ettiği babası Mürşit Efendi’nin ölümünden sonra hatıra defterini okur. Babasının aslında ailesi yüzünden mahvolan iyi bir adam olduğunu öğrenince acımayı ve bağışlamayı keşfeder.' },
+      { id:'s47', title:'Yeşil Gece', author:'Reşat Nuri Güntekin', period:'Millî Edebiyat', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Şahin, Kelâmi, Eyüp Hoca', sum:'Medrese eğitimi alıp aydınlanan öğretmen Şahin’in Ege’deki Sarıova kasabasında gerici zihniyetle ve işgal dönemi yozlaşmasıyla mücadelesini anlatır.' },
+
+      // Cumhuriyet (16)
+      { id:'s48', title:'Kürk Mantolu Madonna', author:'Sabahattin Ali', period:'Cumhuriyet', genre:'Roman', tag:'Çok Sık', chars:'Raif Efendi, Maria Puder, Rasim', sum:'Sessiz ve içe dönük Raif Efendi’nin ölünce bıraktığı siyah kaplı defterde, gençken Berlin’de bir sergide tablosunu görüp âşık olduğu ressam Maria Puder’le yaşadığı derin, imkânsız aşk hikâyesi ortaya çıkar.' },
+      { id:'s49', title:'Kuyucaklı Yusuf', author:'Sabahattin Ali', period:'Cumhuriyet', genre:'Toplumcu Roman', tag:'Çok Sık', chars:'Yusuf, Muazzez, Selahattin Bey, Şahinde, Şakir', sum:'Ailesi eşkıyalarca öldürülen Yusuf’u Kaymakam Selahattin Bey evlat edinir. Yusuf, kasabanın yozlaşmış eşrafına ve kızı Muazzez’e göz koyan Şakir’e karşı çıkar; sonunda trajediyle dağa çıkar.' },
+      { id:'s50', title:'İçimizdeki Şeytan', author:'Sabahattin Ali', period:'Cumhuriyet', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Ömer, Macide, Bedri', sum:'Zayıf iradeli aydın Ömer, başarısızlıklarını hep “içimdeki şeytan” diye dışsallaştırır. Müzik öğrencisi Macide ile ilişkisi bu kararsızlık ve dönemin sözde aydın çevreleri içinde sarsılır.' },
+      { id:'s51', title:'Dokuzuncu Hariciye Koğuşu', author:'Peyami Safa', period:'Cumhuriyet', genre:'Otobiyografik Psikolojik Roman', tag:'Çok Sık', chars:'Adsız hasta genç (15 yaşında), Nüzhet, Dr. Ragıp', sum:'Kemik hastalığı yüzünden bacağını kaybetme korkusu yaşayan gencin hastane ve Paşa’nın köşkü arasında geçen ruhsal çalkantıları, kendinden büyük akrabası Nüzhet’e duyduğu karşılıksız aşk üzerinden anlatılır.' },
+      { id:'s52', title:'Fatih–Harbiye', author:'Peyami Safa', period:'Cumhuriyet', genre:'Roman', tag:'Çok Sık', chars:'Neriman, Şinasi, Macit, Faiz Bey', sum:'Fatih’te geleneksel değerlerle yetişen Neriman, Harbiye’nin modern eğlence hayatına ve Macit’e özenir; ut çalan nişanlısı Şinasi’den uzaklaşır. Sonunda yüzeysel Batılılaşmanın boşluğunu fark edip Fatih’e döner.' },
+      { id:'s53', title:'Yalnızız', author:'Peyami Safa', period:'Cumhuriyet', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Samim, Meral, Besim, Ferhat', sum:'Doğu–Batı ve madde–ruh çatışması içinde yaşayan Samim’in sığındığı hayal ülkesi “Simeranya” etrafında gençlik, ahlaki çöküş ve yalnızlık felsefî olarak sorgulanır.' },
+      { id:'s54', title:'Huzur', author:'Ahmet Hamdi Tanpınar', period:'Cumhuriyet', genre:'Roman', tag:'Çok Sık', chars:'Mümtaz, Nuran, İhsan, Suat', sum:'II. Dünya Savaşı’nın arifesinde tek bir günde geriye dönüşlerle Mümtaz’ın Nuran’a aşkı, hasta ağabeyi İhsan’ın hastalığı ve bunalımlı Suat’ın intiharı üzerinden Doğu–Batı kültürü ve zaman sorgulanır.' },
+      { id:'s55', title:'Saatleri Ayarlama Enstitüsü', author:'Ahmet Hamdi Tanpınar', period:'Cumhuriyet', genre:'Modernist / İronik Roman', tag:'Çok Sık', chars:'Hayri İrdal, Halit Ayarcı, Dr. Ramiz, Muvakkit Nuri Efendi', sum:'Çocukluğundan beri saatlere meraklı saf Hayri İrdal, girişimci Halit Ayarcı ile birlikte aslında hiçbir işe yaramayan ama hızla büyüyen bir bürokrasi kurumu kurar. Türk modernleşmesinin ironik eleştirisidir.' },
+      { id:'s56', title:'İnce Memed', author:'Yaşar Kemal', period:'Cumhuriyet', genre:'Toplumcu Roman', tag:'Çok Sık', chars:'İnce Memed, Hatçe, Abdi Ağa, Değirmenoluk', sum:'Toroslarda zalim toprak ağası Abdi Ağa’nın zulmüne dayanamayan köylü çocuğu Memed, nişanlısı Hatçe uğruna dağa çıkıp halk kahramanı bir eşkıyaya dönüşür ve toprağı köylüye dağıtır.' },
+      { id:'s57', title:'Devlet Ana', author:'Kemal Tahir', period:'Cumhuriyet', genre:'Tarihî Roman', tag:'Şık Çeldiricisi', chars:'Osman Bey, Şeyh Edebali, Kerim, Devlet Hatun, Şövalye Notüs', sum:'Osmanlı Devleti’nin kuruluş yıllarını Batı feodalitesinden farklı, eşitlikçi ve koruyucu bir “kerim devlet” tezi çerçevesinde anlatır.' },
+      { id:'s58', title:'Yorgun Savaşçı', author:'Kemal Tahir', period:'Cumhuriyet', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Yüzbaşı Cemil, Neriman, Kör Şaban', sum:'Mondros sonrası dağılan Osmanlı’da İttihatçı Yüzbaşı Cemil’in İstanbul’dan Anadolu’ya geçip Kuvâyi Milliye ve düzenli ordu saflarında umut araması anlatılır.' },
+      { id:'s59', title:'Bereketli Topraklar Üzerinde', author:'Orhan Kemal', period:'Cumhuriyet', genre:'Toplumcu Roman', tag:'Şık Çeldiricisi', chars:'İflahsızın Yusuf, Köse Hasan, Pehlivan Ali', sum:'Sivas’ın köyünden Çukurova’ya çalışmaya giden üç arkadaşın fabrika, bataklık ve tarlalardaki ağır sömürüsü anlatılır. Hasan ve Ali ölür; yalnızca Yusuf köyüne dönebilir.' },
+      { id:'s60', title:'Yılanların Öcü', author:'Fakir Baykurt', period:'Cumhuriyet', genre:'Köy Romanı', tag:'Şık Çeldiricisi', chars:'Kara Bayram, Irazca, Haceli, Muhtar', sum:'Burdur’un Karataş köyünde muhtarın desteklediği Haceli, Kara Bayram’ın evinin önüne ev yapmak ister. Yiğit anne Irazca ile Bayram haksızlığa karşı direnir.' },
+      { id:'s61', title:'Ayaşlı ile Kiracıları', author:'Memduh Şevket Esendal', period:'Cumhuriyet', genre:'Roman', tag:'Şık Çeldiricisi', chars:'Ayaşlı İbrahim Efendi, Anlatıcı (banka memuru), Turan Hanım', sum:'Ankara’da Ayaşlı İbrahim’in 9 odalı apartman dairesini kiralayan farklı meslek ve zihniyetten insanlar üzerinden erken Cumhuriyet dönemi bürokrasisi ve toplum panoraması çizilir.' },
+      { id:'s62', title:'Küçük Ağa', author:'Tarık Buğra', period:'Cumhuriyet', genre:'Roman', tag:'Çok Sık', chars:'İstanbullu Hoca (Mehmet Reşit / Küçük Ağa), Emine, Çolak Salih', sum:'Başlangıçta İstanbul Hükûmeti’nin yanında duran İstanbullu Hoca (Mehmet Reşit), Akşehir’de gerçekleri görüp Kuvâyi Milliye’ye katılır ve “Küçük Ağa” adıyla Millî Mücadele kahramanına dönüşür.' },
+      { id:'s63', title:'Tutunamayanlar', author:'Oğuz Atay', period:'Cumhuriyet', genre:'Postmodern Roman', tag:'Çok Sık', chars:'Selim Işık, Turgut Özben, Olric, Süleyman Kargı', sum:'Arkadaşı Selim Işık’ın intihar nedenini araştıran mühendis Turgut Özben, bu süreçte kendi küçük burjuva yaşamına yabancılaşır ve iç sesi Olric’le birlikte “tutunamayan”a dönüşür. Üstkurmaca ve bilinç akışı başyapıtıdır.' },
+      { id:'s64', title:'Anayurt Oteli', author:'Yusuf Atılgan', period:'Cumhuriyet', genre:'Modernist Roman', tag:'Şık Çeldiricisi', chars:'Zebercet, Gecikmeli Ankara treniyle gelen kadın', sum:'Kasabadaki bir otelin kâtibi Zebercet, bir gece kalıp giden kadını takıntılı biçimde beklerken gerçeklikten kopar, iç dünyasında çöküntüye sürüklenir ve cinayetle intihara gider.' },
+      { id:'s65', title:'Keşanlı Ali Destanı', author:'Haldun Taner', period:'Cumhuriyet', genre:'Epik Tiyatro', tag:'Çok Sık', chars:'Keşanlı Ali, Zilha, Şerif Abla, İhsan', sum:'İşlemediği bir cinayeti üstlenince gecekondu mahallesinde efsaneleşen Ali, muhtar olur ve yozlaşmış sistemin parçasına dönüşür. İlk Türk epik tiyatrosudur.' },
+
+      // Dünya Edebiyatı (4)
+      { id:'s66', title:'Don Kişot', author:'Cervantes', period:'Dünya Edebiyatı', genre:'Modern Roman', tag:'Şık Çeldiricisi', chars:'Don Kişot, Sancho Panza, Dulcinea', sum:'Dünyanın ilk modern romanıdır. Okuduğu şövalye romanlarının etkisiyle kendini şövalye sanan yaşlı adamın uşağı Sancho Panza ile yel değirmenlerine saldırması üzerinden hayal–gerçek çatışması anlatılır.' },
+      { id:'s67', title:'Sefiller', author:'Victor Hugo', period:'Dünya Edebiyatı', genre:'Romantik Roman', tag:'Şık Çeldiricisi', chars:'Jean Valjean, Cosette, Javert, Fantine', sum:'Bir ekmek çaldığı için yıllarca kürek çeken Jean Valjean’ın Piskopos Myriel’in merhametiyle değişip iyiliğe adanması ve müfettiş Javert tarafından kovalanması anlatılır.' },
+      { id:'s68', title:'Madame Bovary', author:'Gustave Flaubert', period:'Dünya Edebiyatı', genre:'Realist Roman', tag:'Şık Çeldiricisi', chars:'Emma Bovary, Charles Bovary, Rodolphe', sum:'Taşra doktoru Charles ile evli Emma, okuduğu romantik kitapların hayalini gerçekte bulamayınca yasak ilişkilere ve borçlara sürüklenir; sonunda zehir içip intihar eder.' },
+      { id:'s69', title:'Suç ve Ceza', author:'Dostoyevski', period:'Dünya Edebiyatı', genre:'Realist Psikolojik Roman', tag:'Şık Çeldiricisi', chars:'Raskolnikov, Sonya, Porfiriy Petroviç', sum:'Yoksul öğrenci Raskolnikov “olağanüstü insanların suç işleme hakkı” teorisiyle tefeci kadını öldürür. Şiddetli vicdan azabı ve Sonya’nın merhametiyle suçunu itiraf edip Sibirya’da arınır.' }
+    ];
+
     const STORE_KEY = 'ayt_edebiyat_24_24_v1';
     const DEFAULT_STATE = {
       completedTopics: [],
+      readSummaries: [],
       cardStatus: {},      // id -> 'again' | 'hard' | 'known'
       wrongIds: [],        // question ids
       totalAnswered: 0,
@@ -2381,6 +2505,76 @@
       return arr;
     }
 
+
+    /* ============================================================
+       ESER ÖZETLERİ RENDER & FİLTRE
+    ============================================================ */
+    document.getElementById('sum-search').addEventListener('input', renderSummaries);
+    document.getElementById('sum-period').addEventListener('change', renderSummaries);
+    document.getElementById('sum-tag').addEventListener('change', renderSummaries);
+    document.getElementById('sum-only-unread').addEventListener('change', renderSummaries);
+
+    function toggleSummaryRead(id) {
+      if (!Array.isArray(state.readSummaries)) state.readSummaries = [];
+      const i = state.readSummaries.indexOf(id);
+      if (i === -1) state.readSummaries.push(id);
+      else state.readSummaries.splice(i, 1);
+      saveState();
+      renderSummaries();
+    }
+
+    function renderSummaries() {
+      if (!Array.isArray(state.readSummaries)) state.readSummaries = [];
+      const q = document.getElementById('sum-search').value.trim().toLowerCase();
+      const period = document.getElementById('sum-period').value;
+      const tag = document.getElementById('sum-tag').value;
+      const onlyUnread = document.getElementById('sum-only-unread').checked;
+
+      const list = WORK_SUMMARIES.filter(w => {
+        if (period !== 'all' && w.period !== period) return false;
+        if (tag !== 'all' && w.tag !== tag) return false;
+        if (onlyUnread && state.readSummaries.includes(w.id)) return false;
+        if (q) {
+          return (w.title + ' ' + w.author + ' ' + w.genre + ' ' + w.chars + ' ' + w.sum).toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById('summaries-count').textContent = `${list.length} / ${WORK_SUMMARIES.length} eser özeti gösteriliyor — doğrudan sorulanlar ve şık çeldiricileri.`;
+      document.getElementById('summaries-read-badge').textContent = `${state.readSummaries.length} / ${WORK_SUMMARIES.length} okundu`;
+
+      const grid = document.getElementById('summaries-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="surf-card p-6 text-center text-sm text-[var(--muted-foreground)] md:col-span-2">Filtreye uygun eser özeti bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(w => {
+        const read = state.readSummaries.includes(w.id);
+        const tagCls = w.tag === 'Çok Sık' ? 'badge-error' : 'badge-warning';
+        return `
+          <article class="surf-card p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold leading-snug">${w.title}</h3>
+                  <div class="text-xs text-[var(--muted-foreground)]">${w.author} · ${w.period} · ${w.genre}</div>
+                </div>
+                <span class="${tagCls} px-2 py-0.5 rounded-full text-xs font-medium shrink-0">${w.tag}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">${w.sum}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[70%]"><strong class="text-[var(--foreground)]">Kişiler:</strong> ${w.chars}</div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer shrink-0">
+                <input type="checkbox" ${read ? 'checked' : ''} onchange="toggleSummaryRead('${w.id}')" class="w-4 h-4 accent-[var(--primary)]" />
+                <span class="${read ? 'text-[var(--success)] font-semibold' : ''}">${read ? 'Okundu' : 'Okudum'}</span>
+              </label>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
     function renderAll() {
       renderOsymChart();
       renderOsymMatrix();
@@ -2388,6 +2582,7 @@
       renderIlkler();
       renderNotes();
       renderAuthors();
+      renderSummaries();
       rebuildDeck();
       renderQuizHistory();
       updateHeaderAndKPIs();
