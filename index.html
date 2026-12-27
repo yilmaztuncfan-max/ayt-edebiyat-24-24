@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYT Edebiyat 24/24 Akademi — Çalışma &amp; Analiz Platformu</title>
+  <meta name="description" content="2018-2026 ÖSYM soru dağılımı analizi, 14 konu özeti, ilkler tablosu, 79 yazar-eser profili, ezber kartları, 60 soruluk özgün soru bankası ve 24 soruluk süreli deneme sınavı." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style id="standalone-theme">
+    :root {
+      --background: #f7f6f2;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f0eb;
+      --card-border: #e7e5df;
+      --border: #d9d6ce;
+      --foreground: #18181b;
+      --muted-foreground: #52525b;
+      --placeholder: #71717a;
+      --code-foreground: #1e40af;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #efeee9;
+      --secondary-foreground: #18181b;
+      --accent: #dbeafe;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #1d4ed8;
+      --chart-2: #d97706;
+      --chart-3: #0f766e;
+      --chart-4: #4f46e5;
+      --chart-5: #be123c;
+      --chart-6: #65a30d;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --background: #0f1115;
+      --content: #151820;
+      --card: #171b24;
+      --sidebar: #13161d;
+      --card-border: #262b38;
+      --border: #2e3443;
+      --foreground: #f3f4f6;
+      --muted-foreground: #9ca3af;
+      --placeholder: #6b7280;
+      --code-foreground: #93c5fd;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --secondary: #222734;
+      --secondary-foreground: #f3f4f6;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #fbbf24;
+      --chart-3: #2dd4bf;
+      --chart-4: #818cf8;
+      --chart-5: #fb7185;
+      --chart-6: #a3e635;
+      color-scheme: dark;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("ayt_theme");
+        if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    .surf-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .surf-subtle {
+      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+    .badge-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .badge-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+    }
+    .badge-warning {
+      background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+    }
+    .badge-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 28%, transparent);
+    }
+    .badge-neutral {
+      background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--card-border);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: color-mix(in srgb, var(--foreground) 8%, var(--secondary));
+    }
+    .nav-tab {
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover {
+      color: var(--foreground);
+      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 24px color-mix(in srgb, var(--foreground) 6%, transparent);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background-color: color-mix(in srgb, var(--primary) 5%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+    }
+    .quote-serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+    .tab-scroll::-webkit-scrollbar { height: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--foreground) 20%, transparent);
+      border-radius: 4px;
+    }
+    .option-btn {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
+      text-align: left;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 6%, var(--card));
+    }
+    .option-btn.opt-selected {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card));
+    }
+    .option-btn.opt-correct {
+      border-color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 13%, var(--card));
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--error);
+      background-color: color-mix(in srgb, var(--error) 13%, var(--card));
+    }
+    .match-tile {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      transition: all 0.14s ease;
+    }
+    .match-tile:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .match-tile.selected {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 14%, var(--card));
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .match-tile.matched {
+      border-color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 12%, var(--card));
+      opacity: 0.72;
+    }
+    .match-tile.wrong-flash {
+      border-color: var(--error);
+      background-color: color-mix(in srgb, var(--error) 14%, var(--card));
+      animation: shakeX 0.3s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .progress-fill {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input[type="search"], input[type="text"], select {
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <!-- Üst Başlık ve Sekmeler -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)]" style="background-color: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(10px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0" style="background-color: var(--primary); color: var(--primary-foreground);">24</div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">AYT Edebiyat 24/24 Akademi</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">2018–2026 ÖSYM analizi · Konular · Yazar-Eser · Ezber Kartları · Deneme</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="hdr-readiness" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full surf-subtle text-xs font-medium">
+            <span class="text-[var(--muted-foreground)]">Hazırlık:</span>
+            <span id="hdr-pct" class="font-bold tabular-nums text-[var(--primary)]">%0</span>
+          </div>
+          <button id="btn-theme-toggle" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="Tema değiştir" aria-label="Tema değiştir">🌙</button>
+          <button id="btn-reset-progress" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="Tüm ilerlemeyi sıfırla">Sıfırla</button>
+        </div>
+      </div>
+      <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto tab-scroll -mb-px" aria-label="Ana sekmeler">
+        <button data-tab="dashboard" class="nav-tab active px-3.5 py-2.5 text-xs sm:text-sm">Genel Bakış &amp; Analiz</button>
+        <button data-tab="notes" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Konu Özetleri &amp; İlkler</button>
+        <button data-tab="authors" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Yazar–Eser Atlası</button>
+        <button data-tab="flashcards" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Ezber Kartları</button>
+        <button data-tab="quiz" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Soru Bankası &amp; Deneme</button>
+        <button data-tab="match" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Hızlı Eşleştirme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 pb-16 space-y-6">
+    <!-- ==================== 1. DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel fade-in space-y-6">
+      <!-- KPI Şeridi -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="surf-card p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>24/24 Hazırlık Skoru</span>
+            <span id="kpi-streak" class="badge-primary px-2 py-0.5 rounded-full text-xs font-medium">0 gün</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums" id="kpi-readiness">%0</div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--foreground) 10%, transparent);">
+            <div id="kpi-readiness-bar" class="h-full rounded-full progress-fill" style="width:0%; background-color: var(--primary);"></div>
+          </div>
+        </div>
+        <div class="surf-card p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Tamamlanan Konu</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums" id="kpi-topics">0 / 14</div>
+          <div class="text-xs text-[var(--muted-foreground)]">MEB &amp; ÖSYM tüm başlıklar</div>
+        </div>
+        <div class="surf-card p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Soru Doğruluk Oranı</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums" id="kpi-accuracy">—</div>
+          <div class="text-xs text-[var(--muted-foreground)]" id="kpi-solved">Henüz soru çözülmedi</div>
+        </div>
+        <div class="surf-card p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Hata Kutusu &amp; Kartlar</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl sm:text-3xl font-bold tabular-nums text-[var(--error)]" id="kpi-wrongs">0</span>
+            <span class="text-xs text-[var(--muted-foreground)]">yanlış ·</span>
+            <span class="text-lg font-bold tabular-nums text-[var(--success)]" id="kpi-cards">0</span>
+            <span class="text-xs text-[var(--muted-foreground)]">kart ok</span>
+          </div>
+          <button onclick="openWrongQuiz()" class="text-xs font-medium text-[var(--link)] hover:underline">Yanlışlarımı şimdi çöz →</button>
+        </div>
+      </div>
+
+      <!-- Hızlı Başlat & Zayıf Halka -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="surf-card p-5 lg:col-span-2 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full badge-primary">Veri Odaklı 24/24 Yol Haritası</div>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight">2018–2026 ÖSYM verisine göre nereden başlamalısın?</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Son 9 yılın 215 geçerli AYT Edebiyat sorusu incelendiğinde <strong>Anlam Bilgisi (6 soru)</strong>, <strong>Divan Edebiyatı (~3,7 soru)</strong>, <strong>Cumhuriyet Dönemi (~3,0 soru)</strong> ve <strong>Şiir Bilgisi (~2,1 soru)</strong> sınavın yaklaşık <strong>%63'ünü</strong> oluşturuyor. Kalan 8–9 soru ise <em>Edebî Akımlar (her yıl garanti 1 soru!)</em>, Tanzimat, Servetifünun, Nesir ve Destan/Halk/Geçiş alanlarından geliyor.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startFullMock()" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold">24 Soruluk Tam Deneme Başlat</button>
+            <button onclick="switchTab('flashcards')" class="btn-secondary px-4 py-2 rounded-lg text-sm font-medium">Ezber Kartlarına Geç</button>
+            <button onclick="switchTab('match')" class="btn-secondary px-4 py-2 rounded-lg text-sm font-medium">Yazar–Eser Eşleştir</button>
+          </div>
+        </div>
+        <div class="surf-card p-5 space-y-3">
+          <h3 class="text-sm font-bold">Öncelikli Çalışma Önerisi</h3>
+          <div id="weak-areas-box" class="space-y-2 text-xs">
+            <div class="surf-subtle p-3 text-[var(--muted-foreground)]">
+              Konu testi veya deneme çözdükçe hata yaptığın konular burada otomatik olarak sıralanır.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2018-2026 Soru Dağılımı Grafiği -->
+      <div class="surf-card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">2018–2026 AYT Edebiyat Soru Dağılımı Analizi</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Gerçek ÖSYM dağılımı (2026'da iptal edilen 20. soru hariç toplam 23 soru sayılmıştır · 9 yıllık toplam: 215 soru).</p>
+          </div>
+          <div class="inline-flex rounded-lg p-1 gap-1 surf-subtle shrink-0" id="chart-mode-btns">
+            <button data-cmode="total" class="px-2.5 py-1 rounded-md text-xs font-medium btn-primary">9 Yıl Toplam</button>
+            <button data-cmode="avg" class="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)]">Yıllık Ort.</button>
+            <button data-cmode="recent" class="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)]">2024–2026</button>
+          </div>
+        </div>
+        <div id="osym-chart" class="space-y-2.5"></div>
+
+        <!-- Tam Matris Tablo (Açılır/Kapanır) -->
+        <details class="surf-subtle p-3">
+          <summary class="flex items-center justify-between text-xs font-semibold">
+            <span>Yıllara Göre Tam ÖSYM Soru Tablosunu Göster (2018–2026)</span>
+            <span class="chev text-[var(--muted-foreground)]">▼</span>
+          </summary>
+          <div class="mt-3 overflow-x-auto">
+            <table id="osym-matrix-table" class="w-full text-xs border-collapse min-w-[680px]"></table>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3 Kademeli Strateji ve Konu Takip Listesi -->
+      <div class="surf-card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">24/24 Konu Takip &amp; Öncelik Listesi</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Bitirdiğin konuları işaretle; ilerlemen tarayıcında otomatik olarak saklanır.</p>
+          </div>
+          <span class="text-xs font-semibold badge-success px-2.5 py-1 rounded-full self-start sm:self-auto" id="checklist-summary">0 / 14 tamamlandı</span>
+        </div>
+        <div id="priority-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Sorumluluk ve Kaynak Notu -->
+      <div class="surf-subtle p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>Kaynak ve Telif Notu:</strong> Soru dağılımı tablosu 2018–2026 yıllarına ait kamuya açık ÖSYM konu dağılım analizlerinden derlenmiştir. Bu sitedeki konu özetleri, ezber kartları ve <strong>60 çoktan seçmeli soru</strong> MEB müfredatına ve ÖSYM soru kalıplarına uygun olarak <strong>özgün şekilde</strong> hazırlanmıştır; telifli ticari soru bankalarının birebir kopyası değildir.
+      </div>
+    </section>
+
+    <!-- ==================== 2. KONU ÖZETLERİ & İLKLER ==================== -->
+    <section id="tab-notes" class="tab-panel hidden fade-in space-y-5">
+      <div class="surf-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Konu Özetleri &amp; Türk Edebiyatında İlkler</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">14 ünitenin tamamı — sınavda soru getiren ayırt edici anahtar noktalarla özetlendi.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="notes-search" type="search" placeholder="Konu, terim veya ilk ara..." class="px-3 py-1.5 rounded-lg text-xs w-full sm:w-56" />
+            <button id="btn-toggle-all-notes" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">Tümünü Aç</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="notes-filter-chips">
+          <button data-nfilter="all" class="px-2.5 py-1 rounded-full text-xs font-medium badge-primary">Tümü (14)</button>
+          <button data-nfilter="high" class="px-2.5 py-1 rounded-full text-xs font-medium badge-neutral">Çok Yüksek Önem (≥1,5 soru/yıl)</button>
+          <button data-nfilter="ilkler" class="px-2.5 py-1 rounded-full text-xs font-medium badge-neutral">İlkler Tablosu (32 İlk)</button>
+          <button data-nfilter="todo" class="px-2.5 py-1 rounded-full text-xs font-medium badge-neutral">Henüz Bitirmediklerim</button>
+        </div>
+      </div>
+
+      <div id="ilkler-section" class="surf-card p-5 space-y-3 hidden">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold">Türk Edebiyatında İlkler (Sınav Garantisi 32 Madde)</h3>
+          <span class="badge-warning px-2 py-0.5 rounded-full text-xs font-medium">Yüksek Frekans</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="ilkler-table" class="w-full text-xs border-collapse min-w-[540px]"></table>
+        </div>
+      </div>
+
+      <div id="notes-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== 3. YAZAR-ESER ATLASI ==================== -->
+    <section id="tab-authors" class="tab-panel hidden fade-in space-y-5">
+      <div class="surf-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Yazar–Eser–Kahraman Atlası</h2>
+            <p class="text-xs text-[var(--muted-foreground)]" id="authors-count">79 temel sanatçı — dönem, anahtar eserler, kahramanlar ve ÖSYM ipuçları.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="author-search" type="search" placeholder="Yazar, eser, kahraman, lakap..." class="px-3 py-1.5 rounded-lg text-xs w-full sm:w-60" />
+            <select id="author-period" class="px-2.5 py-1.5 rounded-lg text-xs">
+              <option value="all">Tüm Dönemler</option>
+              <option value="Geçiş Dönemi">Geçiş Dönemi</option>
+              <option value="Halk Edebiyatı">Halk Edebiyatı</option>
+              <option value="Divan Edebiyatı">Divan Edebiyatı</option>
+              <option value="Tanzimat">Tanzimat (I &amp; II)</option>
+              <option value="Servetifünun">Servetifünun</option>
+              <option value="Fecriâti / Bağımsız">Fecriâti &amp; Bağımsızlar</option>
+              <option value="Millî Edebiyat">Millî Edebiyat</option>
+              <option value="Cumhuriyet Şiir">Cumhuriyet — Şiir</option>
+              <option value="Cumhuriyet Roman">Cumhuriyet — Roman &amp; Öykü</option>
+              <option value="Cumhuriyet Tiyatro/Öğretici">Cumhuriyet — Tiyatro &amp; Öğretici</option>
+              <option value="Dünya Edebiyatı">Dünya Edebiyatı &amp; Akımlar</option>
+            </select>
+            <select id="author-freq" class="px-2.5 py-1.5 rounded-lg text-xs">
+              <option value="all">Tüm Önem</option>
+              <option value="Çok Sık">Çok Sık</option>
+              <option value="Sık">Sık</option>
+              <option value="Çıkabilir">Çıkabilir</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="authors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== 4. EZBER KARTLARI ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden fade-in space-y-5">
+      <div class="surf-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Akıllı Ezber Kartları (Aktif Hatırlama)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Karta tıkla veya <kbd class="px-1.5 py-0.5 rounded surf-subtle font-mono">Boşluk</kbd> tuşuna bas · Değerlendir: <kbd class="px-1.5 py-0.5 rounded surf-subtle font-mono">1</kbd> Bilmedim · <kbd class="px-1.5 py-0.5 rounded surf-subtle font-mono">2</kbd> Kararsızım · <kbd class="px-1.5 py-0.5 rounded surf-subtle font-mono">3</kbd> Öğrendim</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="badge-success px-2.5 py-1 rounded-full" id="fc-mastered-badge">0 öğrenildi</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-deck" class="px-3 py-1.5 rounded-lg text-xs font-medium">
+            <option value="all">Tüm Desteler (60 Kart)</option>
+            <option value="Yazar-Eser">Yazar – Eser Eşleştirme</option>
+            <option value="Kahraman">Eser – Kahraman – İçerik</option>
+            <option value="Nazım">Divan &amp; Halk Nazım Şekilleri</option>
+            <option value="Sanat">Söz Sanatları (Örnekten Bul)</option>
+            <option value="İlkler-Akım">İlkler &amp; Edebî Akımlar</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] px-2.5 py-1.5 rounded-lg surf-subtle cursor-pointer">
+            <input type="checkbox" id="fc-only-unmastered" class="accent-[var(--primary)]" />
+            Sadece öğrenmediklerim
+          </label>
+          <button id="btn-fc-shuffle" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">Karıştır</button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span id="fc-progress-text">Kart 1 / 60</span>
+          <span id="fc-status-pill" class="badge-neutral px-2 py-0.5 rounded-full">Yeni</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--foreground) 10%, transparent);">
+          <div id="fc-progress-bar" class="h-full progress-fill" style="width:0%; background-color: var(--primary);"></div>
+        </div>
+
+        <div class="flip-scene">
+          <div id="flashcard-inner" class="flip-card" onclick="flipCard()">
+            <div class="flip-face text-center gap-3">
+              <span id="fc-deck-tag" class="badge-primary px-2.5 py-0.5 rounded-full text-xs font-medium">Deste</span>
+              <div id="fc-front" class="text-lg sm:text-xl font-bold leading-relaxed quote-serif max-w-lg">Yükleniyor...</div>
+              <div id="fc-hint" class="text-xs text-[var(--muted-foreground)] mt-1">Cevabı görmek için tıkla</div>
+            </div>
+            <div class="flip-face flip-back text-center gap-3">
+              <span class="badge-success px-2.5 py-0.5 rounded-full text-xs font-medium">Doğru Cevap &amp; Not</span>
+              <div id="fc-back" class="text-lg sm:text-xl font-bold text-[var(--primary)] leading-snug max-w-lg"></div>
+              <p id="fc-note" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-lg"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="rateCard('again')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold badge-error hover:opacity-90 transition">1 · Bilmedim</button>
+          <button onclick="rateCard('hard')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold badge-warning hover:opacity-90 transition">2 · Kararsızım</button>
+          <button onclick="rateCard('known')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold badge-success hover:opacity-90 transition">3 · Öğrendim</button>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="moveCard(-1)" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">← Önceki</button>
+          <button onclick="flipCard()" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">Kartı Çevir</button>
+          <button onclick="moveCard(1)" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">Sonraki →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SORU BANKASI & DENEME ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in space-y-5">
+      <!-- Kurulum Ekranı -->
+      <div id="quiz-setup" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="surf-card p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="badge-primary px-2.5 py-0.5 rounded-full text-xs font-medium">ÖSYM Simülasyonu</span>
+              <h3 class="text-base font-bold">24 Soruluk Tam AYT Denemesi</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Gerçek 24 soruluk dağılımla uyumlu: 6 Anlam, 2 Şiir, 1 Söz Sanatı, 2 Nesir, 1 Geçiş, 1 Halk, 4 Divan, 1 Tanzimat, 1 Servetifünun, 1 Millî, 2 Cumhuriyet, 1 Destan/Tiyatro, 1 Akım. 25 dakika sayaç ve net hesabı (D − Y/4).</p>
+            </div>
+            <button onclick="startFullMock()" class="btn-primary w-full py-2.5 rounded-lg text-sm font-semibold">Denemeyi Başlat</button>
+          </div>
+
+          <div class="surf-card p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="badge-neutral px-2.5 py-0.5 rounded-full text-xs font-medium">Konu Testi</span>
+              <h3 class="text-base font-bold">Konu Bazlı Özgün Test</h3>
+              <div class="space-y-2 pt-1">
+                <select id="quiz-topic" class="w-full px-3 py-2 rounded-lg text-xs">
+                  <option value="all">Karma (Tüm Konular — 60 Soru Havuzu)</option>
+                  <option value="Anlam Bilgisi">Anlam Bilgisi (Sözcük / Cümle / Paragraf)</option>
+                  <option value="Şiir Bilgisi">Şiir Bilgisi (Kafiye / Redif / Ölçü / Nazım)</option>
+                  <option value="Söz Sanatları">Söz Sanatları</option>
+                  <option value="Nesir Bilgisi">Nesir Bilgisi / Metin Türleri</option>
+                  <option value="İslamiyet Öncesi / Geçiş">İslamiyet Öncesi &amp; Geçiş Dönemi</option>
+                  <option value="Halk Edebiyatı">Halk Edebiyatı</option>
+                  <option value="Divan Edebiyatı">Divan Edebiyatı</option>
+                  <option value="Tanzimat">Tanzimat Dönemi</option>
+                  <option value="Servetifünun / Fecriâti">Servetifünun &amp; Fecriâti</option>
+                  <option value="Millî Edebiyat">Millî Edebiyat</option>
+                  <option value="Cumhuriyet">Cumhuriyet Dönemi</option>
+                  <option value="Masal / Destan / Tiyatro">Masal / Fabl / Destan / Geleneksel Tiyatro</option>
+                  <option value="Edebî Akımlar">Edebî Akımlar &amp; Dünya Edebiyatı</option>
+                </select>
+                <select id="quiz-count" class="w-full px-3 py-2 rounded-lg text-xs">
+                  <option value="5">5 Soru (Hızlı Tekrar)</option>
+                  <option value="10" selected>10 Soru (Standart Test)</option>
+                  <option value="20">20 Soru (Kapsamlı)</option>
+                  <option value="99">Seçili Konudaki Tüm Sorular</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="startTopicQuiz()" class="btn-secondary w-full py-2.5 rounded-lg text-sm font-semibold">Konu Testini Başlat</button>
+          </div>
+
+          <div class="surf-card p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="badge-error px-2.5 py-0.5 rounded-full text-xs font-medium">Hedefli Onarım</span>
+              <h3 class="text-base font-bold">Hata Kutusu Tekrarı</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Önceki testlerde yanlış yaptığın sorular burada birikir. Bir soruyu burada doğru çözersen Hata Kutusundan otomatik olarak çıkarılır.</p>
+              <div class="text-sm font-bold pt-1">Kutudaki soru sayısı: <span id="setup-wrong-count" class="text-[var(--error)]">0</span></div>
+            </div>
+            <button onclick="openWrongQuiz()" class="btn-secondary w-full py-2.5 rounded-lg text-sm font-semibold">Hata Kutusunu Çöz</button>
+          </div>
+        </div>
+
+        <!-- Geçmiş Denemeler -->
+        <div class="surf-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Son Test ve Deneme Sonuçların</h3>
+            <span class="text-xs text-[var(--muted-foreground)]" id="history-count">0 kayıt</span>
+          </div>
+          <div id="quiz-history" class="text-xs text-[var(--muted-foreground)]">Henüz tamamlanmış bir test veya deneme yok.</div>
+        </div>
+      </div>
+
+      <!-- Aktif Sınav Ekranı -->
+      <div id="quiz-active" class="hidden space-y-4">
+        <div class="surf-card p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="q-mode-badge" class="badge-primary px-2.5 py-1 rounded-full text-xs font-semibold">Test</span>
+            <span id="q-counter" class="text-xs sm:text-sm font-bold tabular-nums">1 / 10</span>
+            <span id="q-topic-badge" class="badge-neutral px-2 py-0.5 rounded-full text-xs hidden sm:inline"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="q-timer" class="hidden px-2.5 py-1 rounded-lg surf-subtle font-mono text-xs font-bold tabular-nums">25:00</span>
+            <button id="btn-flag-q" onclick="toggleFlag()" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">İşaretle</button>
+            <button onclick="finishQuiz()" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">Bitir &amp; Değerlendir</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
+          <div class="surf-card p-5 sm:p-6 lg:col-span-3 space-y-5">
+            <div class="space-y-3">
+              <div id="q-passage" class="hidden surf-subtle p-4 text-sm leading-relaxed quote-serif whitespace-pre-line"></div>
+              <div id="q-stem" class="text-sm sm:text-base font-semibold leading-relaxed"></div>
+            </div>
+            <div id="q-options" class="space-y-2.5"></div>
+
+            <!-- Anında Açıklama Kutusu (Konu ve Hata modlarında) -->
+            <div id="q-explanation" class="hidden rounded-xl p-4 text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
+              <button onclick="navQuiz(-1)" id="btn-q-prev" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">← Önceki</button>
+              <button onclick="exitQuiz()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline">Kuruluma Dön</button>
+              <button onclick="navQuiz(1)" id="btn-q-next" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Sonraki →</button>
+            </div>
+          </div>
+
+          <div class="surf-card p-4 space-y-3">
+            <div class="text-xs font-bold">Soru Haritası</div>
+            <div id="q-nav-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-4 gap-1.5"></div>
+            <div class="flex flex-wrap gap-2 text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--primary);"></span>Aktif</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--success);"></span>Doğru</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--error);"></span>Yanlış</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--warning);"></span>İşaretli</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sonuç Ekranı -->
+      <div id="quiz-result" class="hidden space-y-4">
+        <div class="surf-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--card-border)] pb-4">
+            <div>
+              <span id="res-mode-label" class="badge-primary px-2.5 py-0.5 rounded-full text-xs font-semibold">Test Sonucu</span>
+              <h2 class="text-xl sm:text-2xl font-bold mt-2" id="res-headline">Harika iş çıkardın!</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5" id="res-sub"></p>
+            </div>
+            <div class="text-left sm:text-right">
+              <div class="text-xs text-[var(--muted-foreground)]">ÖSYM Net (D − Y/4)</div>
+              <div class="text-3xl sm:text-4xl font-bold tabular-nums text-[var(--primary)]" id="res-net">0.00</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="surf-subtle p-3">
+              <div class="text-xl font-bold text-[var(--success)] tabular-nums" id="res-correct">0</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Doğru</div>
+            </div>
+            <div class="surf-subtle p-3">
+              <div class="text-xl font-bold text-[var(--error)] tabular-nums" id="res-wrong">0</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Yanlış</div>
+            </div>
+            <div class="surf-subtle p-3">
+              <div class="text-xl font-bold tabular-nums" id="res-blank">0</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Boş</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exitQuiz()" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold">Yeni Test / Deneme</button>
+            <button onclick="openWrongQuiz()" class="btn-secondary px-4 py-2 rounded-lg text-sm font-medium">Hata Kutusunu Çöz</button>
+          </div>
+        </div>
+        <div id="res-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. HIZLI EŞLEŞTİRME ==================== -->
+    <section id="tab-match" class="tab-panel hidden fade-in space-y-5">
+      <div class="surf-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Hızlı Eşleştirme Oyunu</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Soldaki ifadeyi sağdaki doğru karşılığıyla en hızlı şekilde eşleştir. Her tur 6 çifttir.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="match-mode" class="px-3 py-1.5 rounded-lg text-xs font-medium">
+              <option value="work-author">Eser ↔ Yazar</option>
+              <option value="hero-work">Kahraman ↔ Eser</option>
+              <option value="term-def">Akım / Kavram ↔ Anahtar Özellik</option>
+            </select>
+            <button onclick="startMatchGame()" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">Yeni Tur</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold pt-1">
+          <span class="surf-subtle px-3 py-1.5">Süre: <span id="match-timer" class="font-mono tabular-nums">0.0s</span></span>
+          <span class="surf-subtle px-3 py-1.5">Eşleşme: <span id="match-score" class="tabular-nums text-[var(--success)]">0 / 6</span></span>
+          <span class="surf-subtle px-3 py-1.5">Hata: <span id="match-mistakes" class="tabular-nums text-[var(--error)]">0</span></span>
+          <span class="badge-primary px-3 py-1.5 rounded-full">En İyi Süre: <span id="match-best" class="font-mono tabular-nums">—</span></span>
+        </div>
+      </div>
+
+      <div id="match-board" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide" id="match-left-label">Eser</div>
+          <div id="match-left" class="space-y-2"></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide" id="match-right-label">Yazar</div>
+          <div id="match-right" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="match-win" class="hidden surf-card p-6 text-center space-y-3">
+        <div class="text-2xl font-bold text-[var(--success)]">Tebrikler, Tur Tamamlandı!</div>
+        <p class="text-sm text-[var(--muted-foreground)]" id="match-win-text"></p>
+        <button onclick="startMatchGame()" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold">Tekrar Oyna</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ============================================================
+       1. 2018-2026 ÖSYM VERİLERİ
+    ============================================================ */
+    const OSYM_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018];
+    const OSYM_DATA = [
+      { id: 'anlam-sozcuk', topic: 'Sözcükte Anlam', group: 'Anlam Bilgisi', counts: [1,1,1,1,1,1,1,1,1], tier: 'Tier 1' },
+      { id: 'anlam-cumle', topic: 'Cümlede Anlam', group: 'Anlam Bilgisi', counts: [1,1,1,1,1,1,1,1,1], tier: 'Tier 1' },
+      { id: 'anlam-paragraf', topic: 'Paragrafta Anlam', group: 'Anlam Bilgisi', counts: [4,4,4,4,4,4,4,1,2], tier: 'Tier 1' },
+      { id: 'divan', topic: 'Divan Edebiyatı', group: 'Divan Edebiyatı', counts: [4,3,4,3,4,4,5,2,4], tier: 'Tier 1' },
+      { id: 'cumhuriyet', topic: 'Cumhuriyet Dönemi Türk Edebiyatı', group: 'Cumhuriyet', counts: [2,2,3,2,3,3,2,5,5], tier: 'Tier 1' },
+      { id: 'siir', topic: 'Şiir Bilgisi', group: 'Şiir Bilgisi', counts: [2,3,1,2,2,2,2,3,2], tier: 'Tier 1' },
+      { id: 'nesir', topic: 'Nesir Bilgisi / Metin Türleri', group: 'Nesir Bilgisi', counts: [2,2,1,2,1,2,1,3,2], tier: 'Tier 2' },
+      { id: 'sanat', topic: 'Söz Sanatları', group: 'Söz Sanatları', counts: [1,1,1,2,2,1,1,1,1], tier: 'Tier 2' },
+      { id: 'tanzimat', topic: 'Tanzimat Dönemi Türk Edebiyatı', group: 'Tanzimat', counts: [1,1,1,1,1,1,1,2,2], tier: 'Tier 2' },
+      { id: 'servetifunun', topic: 'Servetifünun / Fecriâti Dönemi', group: 'Servetifünun / Fecriâti', counts: [1,1,2,2,1,0,1,1,1], tier: 'Tier 2' },
+      { id: 'masal-destan', topic: 'Masal / Fabl / Destan / Halk Hikâyesi', group: 'Masal / Destan / Tiyatro', counts: [2,1,1,0,1,1,1,2,1], tier: 'Tier 2' },
+      { id: 'akim', topic: 'Edebî Akımlar (Her yıl garanti)', group: 'Edebî Akımlar', counts: [1,1,1,1,1,1,1,1,1], tier: 'Tier 1' },
+      { id: 'halk', topic: 'Halk Edebiyatı', group: 'Halk Edebiyatı', counts: [0,0,2,2,0,1,1,0,0], tier: 'Tier 3' },
+      { id: 'islamiyet-oncesi', topic: 'İslamiyet Öncesi / Geçiş Dönemi', group: 'İslamiyet Öncesi / Geçiş', counts: [1,1,1,1,0,0,1,0,0], tier: 'Tier 3' },
+      { id: 'milli', topic: 'Millî Edebiyat Dönemi', group: 'Millî Edebiyat', counts: [0,1,0,0,1,1,1,0,1], tier: 'Tier 3' },
+      { id: 'tiyatro-geleneksel', topic: 'Geleneksel Türk Tiyatrosu', group: 'Masal / Destan / Tiyatro', counts: [0,1,0,0,1,1,0,1,0], tier: 'Tier 3' }
+    ];
+
+    /* ============================================================
+       2. 14 ÜNİTE KONU ÖZETLERİ
+    ============================================================ */
+    const TOPICS = [
+      {
+        id: 't-anlam', title: 'Anlam Bilgisi (Sözcük, Cümle, Paragraf)', avg: 6.0, high: true,
+        tags: ['6 soru / yıl', 'Sınavın %25’i'],
+        summary: [
+          '<strong>Her yıl sabit 6 soru:</strong> 1 Sözcükte Anlam + 1 Cümlede Anlam + 4 Paragrafta Anlam. Bu 6 soruda sıfır hata yapmak 24/24’ün temel şartıdır.',
+          '<strong>Sözcükte Anlam taktiği:</strong> Deyim veya altı çizili sözün bağlamdaki mecaz anlamını cümledeki diğer ipuçlarıyla test et. "Sözlük anlamı" yerine cümledeki <em>yerine koyma</em> yöntemini kullan.',
+          '<strong>Cümlede Anlam:</strong> Neden–sonuç ("-dığı için"), amaç–sonuç ("-mek için/üzere"), koşul ("-sa"), aşamalı durum ("giderek, gün geçtikçe"), kanıksama vs. yadsıma ayrımına dikkat et.',
+          '<strong>Paragrafta Anlam:</strong> Önce <em>soru kökünü</em> oku ("değinilmemiştir / ulaşılamaz / asıl anlatılmak istenen"). Olumsuz köklerde şıkları metinde tek tek ele; ana düşüncede kapsamı dar veya abartılı şıktan kaçın.'
+        ],
+        tip: 'AYT anlam sorularını ilk 6–8 dakikada sakin ve altını çizerek çöz; burada kaybedilen 1 soru, 20 yazar-eser bilmekten daha kolay kurtarılır.'
+      },
+      {
+        id: 't-siir', title: 'Şiir Bilgisi (Ölçü, Kafiye, Redif, Nazım Türleri)', avg: 2.1, high: true,
+        tags: ['~2,1 soru / yıl', 'Zorunlu Temel'],
+        summary: [
+          '<strong>Nazım Birimleri:</strong> Dize (mısra), Beyit (2), Bent (3+), Dörtlük (4). Nazım şeklini biçim (ölçü/birim/uyak), nazım türünü <em>konu</em> belirler.',
+          '<strong>Ölçüler:</strong> Hece (7’li mâni, 8’li semai/varsağı, 11’li koşma/destan) · Aruz (hece açıklığı/kapalılığı, imale, zihaf, ulama/vasl, med) · Serbest.',
+          '<strong>Redif vs. Kafiye:</strong> Dize sonlarında <em>görev ve anlamı aynı</em> ek/kelimeler <strong>redif</strong>; redif çıkarıldıktan sonra kalan ses benzerliği <strong>kafiyedir</strong>. (Yarım: 1 ses, Tam: 2 ses, Zengin: 3+ ses, Tunç: biri diğerinin içinde, Cinas: eş sesli farklı anlam).',
+          '<strong>Kafiye Düzeni:</strong> Düz (aaaa / aabb), Çapraz (abab), Sarmal (abba), Mâni tipi (aaxa), Örüşük (aba bcb cdc — terza rima).',
+          '<strong>Şiir Türleri:</strong> Lirik (duygu), Epik (yiğitlik/destan), Pastoral (doğa/kır: idil = konuşmasız, eglog = karşılıklı), Didaktik (öğretici), Satirik (eleştiri), Dramatik (tiyatro).'
+        ],
+        tip: 'Redif bulurken eklerin <em>aynı çekim/yapım görevinde</em> olduğundan emin ol. "-ler" biri çoğul, biri ise isim kökünde olabilir!'
+      },
+      {
+        id: 't-sanat', title: 'Söz Sanatları (Edebî Sanatlar)', avg: 1.2, high: false,
+        tags: ['~1,2 soru / yıl', 'Beyit Analizi'],
+        summary: [
+          '<strong>Teşbih (Benzetme):</strong> Benzeyen, benzetilen, benzetme yönü, benzetme edatı (gibi, kadar, sanki). Yalnızca benzeyen + benzetilen varsa <em>teşbih-i beliğ</em> ("selvi boy", "kömür göz").',
+          '<strong>İstiare (Eğretileme):</strong> Teşbihin temel öğelerinden yalnız biri kullanılır. Yalnız benzetilen varsa <strong>açık istiare</strong> ("Bir aslan miyav dedi" → aslan=insan), yalnız benzeyen varsa <strong>kapalı istiare</strong> ("Ağlayan bulutlar" → bulut insana benzetildi).',
+          '<strong>Mecaz-ı Mürsel (Ad Aktarması):</strong> Benzetme amacı gütmeden iç-dış, parça-bütün, sanatçı-eser, yer-insan ilgisi ("Sobayı yaktım", "Ankara bu karara tepkili").',
+          '<strong>Kinaye:</strong> Sözü hem gerçek hem mecaz anlamda kullanıp asıl <em>mecazı</em> kastetmek ("Mum dibine ışık vermez"). <strong>Tevriye:</strong> İki gerçek anlamı da olan sözcüğü yakın anlamı çağrıştırıp uzak anlamda kullanmak ("gül", "ben", "el").',
+          '<strong>Hüsn-i Talil:</strong> Bir olayı güzel ama gerçek dışı bir nedene bağlamak. <strong>Tecahül-i Arif:</strong> Bildiğini bilmezden gelmek. <strong>İrsal-i Mesel:</strong> Şiirde atasözü/özdeyiş kullanmak. <strong>Telmih:</strong> Bilinen tarihî/dinî olaya işaret. <strong>Teşhis / İntak:</strong> Kişileştirme / Konuşturma (her intak aynı zamanda teşhistir!). <strong>Leff ü Neşr:</strong> İlk dizede söylenenleri ikinci dizede sıralı/çapraz açmak.'
+        ],
+        tip: 'ÖSYM son yıllarda "kinaye vs. tevriye" ve "teşhis vs. intak vs. kapalı istiare" ayrımını özellikle beyit üzerinden sorguluyor.'
+      },
+      {
+        id: 't-nesir', title: 'Nesir Bilgisi & Metinlerin Sınıflandırılması', avg: 1.8, high: true,
+        tags: ['~1,8 soru / yıl', 'Anlatıcı & Teknikler'],
+        summary: [
+          '<strong>Olay Çevresinde (Anlatmaya Bağlı):</strong> Destan, halk hikâyesi, mesnevi, manzum hikâye, hikâye (olay=Maupassant, durum=Çehov), roman. <strong>Göstermeye Bağlı:</strong> Tiyatro (trajedi, komedi, dram, geleneksel).',
+          '<strong>Öğretici Metinler:</strong> Makale (kanıtlar), Deneme (ben-merkezli, kanıtlama yok), Sohbet/Söyleşi (okurla konuşma), Fıkra/Köşe yazısı (güncel), Eleştiri, Röportaj/Mülakat, Gezi yazısı, Anı, Günlük, Biyografi, Otobiyografi, Mektup, Nutuk.',
+          '<strong>Bakış Açıları:</strong> Hâkim/İlâhî (3. kişi, her şeyi/iç dünyayı bilir), Kahraman (1. kişi "ben"), Gözlemci (3. kişi, kamera gibi dışarıyı aktarır).',
+          '<strong>Anlatım Teknikleri:</strong> Bilinç akışı (dağınık, noktalama kopuk iç çağrışım), İç monolog (daha düzenli, dil bilgisi düzgün iç konuşma), İç çözümleme (anlatıcının kahramanın zihnini aktarması), Geriye dönüş (flashback), Pastiş (üslup taklidi), Parodi (içerikle alay/dönüştürme), İroni (alaylı ters söylem), Leitmotif (tekrarlayan simge/cümle).'
+        ],
+        tip: '<strong>İç monolog vs. bilinç akışı:</strong> Cümleler dil bilgisi bakımından mantıklı ve düzenliyse iç monolog; kopuk, çağrışımsal ve mantık sırasından uzaksa bilinç akışıdır.'
+      },
+      {
+        id: 't-islamiyet', title: 'İslamiyet Öncesi & Geçiş Dönemi', avg: 0.6, high: false,
+        tags: ['~0,6 soru / yıl', 'Dört Büyük Eser'],
+        summary: [
+          '<strong>Sözlü Dönem Ürünleri:</strong> <em>Koşuk</em> (aşk, doğa, 7’li hece, aruz yok; Halk’ta koşma), <em>Sagu</em> (ölüm/yas; Halk’ta ağıt, Divan’da mersiye), <em>Sav</em> (atasözü), <em>Destan</em> (doğal destanlar: Altay/Yakut: Yaratılış; Saka: Alp Er Tunga, Şu; Hun: Oğuz Kağan, Atilla; Göktürk: Bozkurt, Ergenekon; Uygur: Türeyiş, Göç).',
+          '<strong>Yazılı Dönem:</strong> Göktürk (Orhun) Yazıtları — Türkçenin ilk yazılı metni (8. yy, <strong>Yollug Tigin</strong>; Tonyukuk, Kül Tigin, Bilge Kağan). Uygur metinleri (Altun Yaruk, Sekiz Yükmek, Kalyanamkara ve Papamkara).',
+          '<strong>Geçiş Dönemi (11–12. yy, Hakaniye/Karahanlı):</strong><br>• <em>Kutadgu Bilig</em> (Yusuf Has Hacip, 1069): İlk mesnevi, ilk siyasetname, ilk aruz. Kün Togdı (adalet), Ay Toldı (mutluluk), Ögdülmiş (akıl), Odgurmış (akıbet).<br>• <em>Divânu Lugâti’t-Türk</em> (Kaşgarlı Mahmud, 1072–74): İlk Türkçe sözlük ve dil bilgisi; Araplara Türkçe öğretme amacı.<br>• <em>Atabetü’l-Hakayık</em> (Edip Ahmet Yüknekî): "Hakikatlerin Eşiği", öğüt verici.<br>• <em>Divân-ı Hikmet</em> (Ahmet Yesevî): İlk tasavvuf eseri, hece ölçüsüyle "hikmet"ler.'
+        ],
+        tip: 'Kutadgu Bilig’in dört sembolik kişisi ve Dîvânu Lugâti’t-Türk’ün yazılış amacı ÖSYM’nin en sevdiği geçiş dönemi kalıbıdır.'
+      },
+      {
+        id: 't-halk', title: 'Halk Edebiyatı (Anonim, Âşık, Tekke)', avg: 0.7, high: false,
+        tags: ['~0,7 soru / yıl', '3 Alt Kol'],
+        summary: [
+          '<strong>Anonim Halk:</strong> <em>Mâni</em> (7’li, aaxa; düz/kesik/artık/karşılıklı), <em>Türkü</em> (kavuştak/nakarat + bent), <em>Ninni</em>, <em>Ağıt</em>.',
+          '<strong>Âşık Tarzı Halk:</strong> <em>Koşma</em> (11’li; güzelleme, koçaklama, taşlama, ağıt), <em>Semai</em> (8’li, ezgili, aşk/doğa), <em>Varsağı</em> (8’li, "bre, hey, behey" ünlemli yiğitlik), <em>Destan</em> (en uzun, 11’li). Saz eşliğinde söylenir, şiirlerin toplandığı deftere <strong>cönk</strong> denir.',
+          '<strong>Aruzlu Halk Türleri (Kalem Şairleri):</strong> Divan, Selis, Semai, Kalenderi, Satranç, Vezn-i Âher. (Gevherî, Âşık Ömer, Dertli, Seyrânî, Bayburtlu Zihnî).',
+          '<strong>Tekke–Tasavvuf:</strong> <em>İlâhi</em> (Yunus Emre), <em>Nefes</em> (Bektaşi, Pir Sultan Abdal), <em>Deme</em>, <em>Nutuk</em> (tarikat adabı), <em>Devriye</em> (devir nazariyesi/Allah’tan gelip dönüş), <em>Şathiye</em> (görünürde saçma/mizahi ama derin tasavvufi, Kaygusuz Abdal).',
+          '<strong>Önemli İsimler:</strong> Köroğlu (koçaklama), Karacaoğlan (17. yy, güzelleme, hiç aruz yok!), Dadaloğlu (Avşar, "Ferman padişahınsa..."), Seyranî (taşlama), Âşık Veysel (20. yy), Hacı Bektaş Veli (Makâlât), Hacı Bayram Veli, Eşrefoğlu Rûmî.'
+        ],
+        tip: 'Koşma (11’li) – Semai (8’li) – Varsağı (8’li + "bre/hey") üçlüsünü dörtlükteki hece sayısı ve ünlemle 5 saniyede ayırt et!'
+      },
+      {
+        id: 't-divan', title: 'Divan Edebiyatı (Nazım Şekilleri, Şairler, Akımlar)', avg: 3.7, high: true,
+        tags: ['~3,7 soru / yıl', '1 Numaralı Edebiyat Konusu'],
+        summary: [
+          '<strong>Beyitlerle Kurulanlar:</strong> <em>Gazel</em> (5–15 beyit, aa ba ca, aşk/şarap; ilk=matla, son=makta, en güzel=beytü’l-gazel; şuhâne=Nedim, âşıkâne=Fuzûlî, hakîmâne=Nâbî, rindâne=Bâkî), <em>Kaside</em> (33–99 beyit, övgü; bölümler: nesib/teşbib, girizgâh, methiye, tegazzül, fahriye, dua; konularına göre: tevhit, münacat, naat, methiye, hicviye, mersiye), <em>Mesnevi</em> (aa bb cc, sınırsız beyit, roman/öykü işlevi; 5 mesnevi = <strong>Hamse</strong>), <em>Kıt’a</em> (2+ beyit, mahlas yok), <em>Müstezat</em> (uzun+kısa=ziyade dize).',
+          '<strong>Bentlerle Kurulanlar:</strong> <em>Rubai</em> (4 dize, aaxa, aruzun özel 24 kalıbı, Ömer Hayyam/Azmîzâde Hâletî), <em>Tuyuğ</em> (Türklerin kattığı, aaxa, fâilâtün×3, Kadı Burhaneddin/Nesîmî), <em>Murabba</em>, <em>Şarkı</em> (Türklerin kattığı, bestelenmek için, nakaratlı, Nedim), <em>Terkib-i Bent</em> (vasıta beyti değişir, toplumsal eleştiri — Bağdatlı Ruhî, Ziya Paşa), <em>Terci-i Bent</em> (vasıta beyti aynı, felsefî/dinî).',
+          '<strong>Akımlar:</strong> <em>Sebk-i Hindî</em> (ağır dil, derin hayal: Nailî, Şeyh Galib, Neşâtî), <em>Mahallîleşme</em> (İstanbul dili/yaşamı: Nedim, Enderunlu Vâsıf), <em>Hikemî Tarz</em> (öğüt/atasözü: Nâbî), <em>Türkî-i Basît</em> (sade Türkçe: Tatavlalı Mahremî, Edirneli Nazmî).',
+          '<strong>Nesir:</strong> Sade (Mercimek Ahmet: <em>Kâbusnâme</em>, Evliya Çelebi), Orta (Kâtip Çelebi, Peçevî, Naimâ), Süslü (Sinan Paşa: <em>Tazarrunâme</em>, Veysi, Nergisi). <strong>Eser türleri:</strong> Tezkire (biyografi — ilki <em>Mecâlisü’n-Nefâis</em>/Ali Şîr Nevâî; Anadolu’da <em>Heşt Behişt</em>/Sehî Bey), Sûrnâme (düğün), Seyahatnâme, Sefâretnâme (elçilik — 28 Çelebi Mehmet), Kıyâfetnâme, Siyasetnâme.'
+        ],
+        tip: 'Yüzyıl–şair eşlemesini ezberle: 13.yy Hoca Dehhânî/Mevlânâ · 14.yy Gülşehrî/Âşık Paşa/Ahmedî/Kadı Burhaneddin · 15.yy Şeyhî/Ahmet Paşa/Necâtî/Ali Şîr Nevâî/Süleyman Çelebi · 16.yy Fuzûlî/Bâkî/Bağdatlı Ruhî/Taşlıcalı Yahya · 17.yy Nef’î/Nâbî/Neşâtî/Nailî/Evliya Çelebi/Kâtip Çelebi · 18.yy Nedim/Şeyh Galib.'
+      },
+      {
+        id: 't-tanzimat', title: 'Tanzimat Dönemi (I. ve II. Dönem)', avg: 1.2, high: false,
+        tags: ['~1,2 soru / yıl', 'İlklerin Dönemi'],
+        summary: [
+          '<strong>I. Dönem (1860–1876) — "Sanat toplum içindir":</strong> <em>Tercümân-ı Ahvâl</em> (1860) ile başlar. Vatan, hürriyet, eşitlik, hak temaları. Biçim eski (gazel/kaside), içerik yeni. <strong>Temsilciler:</strong> Şinasi (Klasisizm, akılcılık), Namık Kemal (Romantizm, vatan şairi), Ziya Paşa (ikilem: <em>Harâbât</em> / <em>Şiir ve İnşa</em>), Ahmet Mithat Efendi (Yazı Makinesi, halk için roman), Şemsettin Sami (dil/sözlük), Ahmet Vefik Paşa (Molière uyarlamaları).',
+          '<strong>II. Dönem (1876–1896) — "Sanat sanat içindir":</strong> İstibdat nedeniyle bireysel konular (aşk, ölüm, doğa). Realizm/Natüralizm romana girer; dil ağırlaşır. <strong>Temsilciler:</strong> Recaizade Mahmut Ekrem (Üstat, "Göz için kafiye"ye karşı "Kulak için kafiye"), Abdülhak Hâmit Tarhan (Şair-i Âzam, metafizik, okunmak için tiyatro), Samipaşazade Sezai (<em>Sergüzeşt</em>, <em>Küçük Şeyler</em>), Nabizade Nazım (<em>Karabibik</em>, <em>Zehra</em>), Muallim Naci (eski edebiyat savunucusu).'
+        ],
+        tip: '<em>Abes–Muktebes</em> (göz vs. kulak için kafiye) tartışması Recaizade Mahmut Ekrem ile Muallim Naci arasında yaşanmış ve Servetifünun’u doğurmuştur.'
+      },
+      {
+        id: 't-servetifunun', title: 'Servetifünun & Fecriâti (+ Bağımsızlar)', avg: 1.1, high: false,
+        tags: ['~1,1 soru / yıl', 'Batılı Romanın Doğuşu'],
+        summary: [
+          '<strong>Servetifünun (1896–1901):</strong> <em>Servet-i Fünûn</em> dergisi çevresinde Tevfik Fikret öncülüğünde. "Sanat sanat içindir", ağır Arapça-Farsça dil, karamsarlık, "hayal–hakikat çatışması". <strong>Şiirde</strong> Parnasizm & Sembolizm, <strong>anjambman</strong> (anlamın dizeden dizeye taşması), <strong>sone</strong> ve <strong>terza rima</strong>, müstezadın bozulmuş hali <em>serbest müstezat</em>. <strong>Romanda</strong> Realizm & Natüralizm; İstanbul salonları.',
+          '<strong>Servetifünun İsimleri:</strong> Tevfik Fikret (<em>Rübâb-ı Şikeste</em>, <em>Haluk’un Defteri</em>, <em>Şermin</em> — çocuklara heceyle), Cenap Şahabettin (<em>Elhân-ı Şitâ</em>, <em>Tâmât</em>, Sembolizm), Halit Ziya Uşaklıgil (<em>Mai ve Siyah</em>, <em>Aşk-ı Memnu</em>, <em>Kırık Hayatlar</em>), Mehmet Rauf (<em>Eylül</em>), Hüseyin Cahit Yalçın (<em>Edebiyat ve Hukuk</em> makalesi dergiyi kapattı!), Süleyman Nazif, Ahmet Hikmet Müftüoğlu.',
+          '<strong>Fecriâti (1909–1912):</strong> İlk edebî bildiri (1909). Slogan: <strong>"Sanat şahsi ve muhteremdir."</strong> En önemli temsilcisi <strong>Ahmet Haşim</strong> (saf şiir, Sembolizm/Empresyonizm, <em>Piyale</em>, <em>Göl Saatleri</em>, <em>Bize Göre</em>; "Şiirde anlam aramak, bülbülü eti için öldürmektir").',
+          '<strong>Bağımsızlar:</strong> Hüseyin Rahmi Gürpınar (Sokağı romana taşıdı, Natüralizm, <em>Şıpsevdi</em>, <em>Mürebbiye</em>, <em>Kuyruklu Yıldız Altında Bir İzdivaç</em>), Ahmet Rasim (fıkra/sohbet/anı, <em>Şehir Mektupları</em>, <em>Falaka</em>).'
+        ],
+        tip: '<em>Tevfik Fikret</em>’in tek hece ölçülü eseri <strong>Şermin</strong>, tek kasvetli İstanbul eleştirisi <strong>Sis</strong> şiiridir (Yahya Kemal buna <em>Siste Söyleniş</em> ile karşılık vermiştir).'
+      },
+      {
+        id: 't-milli', title: 'Millî Edebiyat Dönemi (1911–1923)', avg: 0.6, high: false,
+        tags: ['~0,6 soru / yıl', 'Yeni Lisan'],
+        summary: [
+          '<strong>Genç Kalemler (Selânik, 1911):</strong> Ömer Seyfettin’in <em>Yeni Lisan</em> makalesi başlangıçtır. İstanbul Türkçesi, sade dil, Arapça-Farsça tamlamaların atılması, hece ölçüsü, Anadolu’ya açılma.',
+          '<strong>Kurucu Üçlü:</strong> Ömer Seyfettin (olay hikâyeciliği, <em>Kaşağı</em>, <em>Pembe İncili Kaftan</em>, <em>Bomba</em>, <em>Yüksek Ökçeler</em>), Ziya Gökalp (sosyolog, <em>Türkçülüğün Esasları</em>, <em>Kızıl Elma</em>, <em>Yeni Hayat</em>), Ali Canip Yöntem (<em>Geçtiğim Yol</em>).',
+          '<strong>Beş Hececiler (HEYOF):</strong> Halit Fahri Ozansoy, Enis Behiç Koryürek, Yusuf Ziya Ortaç, Orhan Seyfi Orhon, Faruk Nafiz Çamlıbel (en güçlüsü; <em>Han Duvarları</em>, <em>Sanat</em> — "Başka sanat bilmeyiz karşımızda dururken...").',
+          '<strong>Roman:</strong> Halide Edip Adıvar (<em>Ateşten Gömlek</em>, <em>Sinekli Bakkal</em>, <em>Vurun Kahpeye</em>), Yakup Kadri Karaosmanoğlu (<em>Kiralık Konak</em>, <em>Yaban</em>, <em>Sodom ve Gomore</em>, <em>Nur Baba</em>), Reşat Nuri Güntekin (<em>Çalıkuşu</em>, <em>Yaprak Dökümü</em>, <em>Acımak</em>), Refik Halit Karay (<em>Memleket Hikâyeleri</em>, <em>Gurbet Hikâyeleri</em>, "Kirpi"), Aka Gündüz.',
+          '<strong>Bağımsız İki Dev:</strong> Mehmet Akif Ersoy (<em>Safahat</em>, aruz, manzum hikâye, İslamcılık) ve Yahya Kemal Beyatlı (<em>Kendi Gök Kubbemiz</em>, <em>Ok</em> hariç tümü aruz, "Neoklasik/Öz Şiir").'
+        ],
+        tip: '<em>Safahat</em>’ta İstiklal Marşı yer almaz (millete armağan edilmiştir)! <em>Yahya Kemal</em>’in hece ölçüsüyle yazdığı tek şiir <strong>Ok</strong>’tur.'
+      },
+      {
+        id: 't-cumhuriyet', title: 'Cumhuriyet Dönemi Türk Edebiyatı', avg: 3.0, high: true,
+        tags: ['~3,0 soru / yıl', 'En Geniş Ünite'],
+        summary: [
+          '<strong>Öz (Saf) Şiir:</strong> Ahmet Hamdi Tanpınar, Necip Fazıl Kısakürek (<em>Çile</em>, <em>Kaldırımlar</em>), Cahit Sıtkı Tarancı (<em>Otuz Beş Yaş</em>), Ahmet Muhip Dıranas (<em>Fahriye Abla</em>, <em>Olvido</em>), Asaf Halet Çelebi (mistik).',
+          '<strong>Yedi Meşaleciler (1928 — "CEVYSZM"):</strong> Sabri Esat Siyavuşgil, Ziya Osman Saba, Yaşar Nabi Nayır, Muammer Lütfi Bahşi, Vasfi Mahir Kocatürk, Cevdet Kudret Solok, Kenan Hulusi Koray (tek hikâyeci!). Slogan: <em>"Canlılık, samimiyet ve daima yenilik."</em>',
+          '<strong>Garipçiler (I. Yeni — 1941, "OMO"):</strong> Orhan Veli Kanık, Melih Cevdet Anday, Oktay Rifat. Ölçü, kafiye ve şairanelik reddedildi; günlük dil ve sıradan insan.',
+          '<strong>İkinci Yeni ("E.T. İ.Ü.C.S"):</strong> Ece Ayhan, Turgut Uyar, İlhan Berk, Ülkü Tamer, Cemal Süreya, Sezai Karakoç (aynı zamanda mistik). Soyut, imgeci, anlamı örten şiir.',
+          '<strong>Toplumcu Gerçekçi Şiir:</strong> Nâzım Hikmet (serbest nazım, Fütürizm), Rıfat Ilgaz, Attila İlhan (Maviciler), Ahmet Arif, Hasan Hüseyin. <strong>Hisarcılar:</strong> İlhan Geçer, Mehmet Çınarlı, Munis Faik Ozansoy.',
+          '<strong>Roman Eğilimleri:</strong><br>• <em>Toplumcu Gerçekçi:</em> Sabahattin Ali (<em>Kürk Mantolu Madonna</em>, <em>Kuyucaklı Yusuf</em>), Kemal Tahir (tarih/devlet: <em>Devlet Ana</em>, <em>Esir Şehrin İnsanları</em>), Orhan Kemal (Çukurova/işçi: <em>Bereketli Topraklar Üzerinde</em>), Yaşar Kemal (<em>İnce Memed</em>), Fakir Baykurt (<em>Yılanların Öcü</em>), Aziz Nesin.<br>• <em>Bireyin İç Dünyası:</em> Peyami Safa (<em>Dokuzuncu Hariciye Koğuşu</em>, <em>Fatih–Harbiye</em>), Ahmet Hamdi Tanpınar (<em>Huzur</em>, <em>Saatleri Ayarlama Enstitüsü</em>), Tarık Buğra (<em>Küçük Ağa</em>), Abdülhak Şinasi Hisar, Samiha Ayverdi.<br>• <em>Modernist / Postmodernist:</em> Oğuz Atay (<em>Tutunamayanlar</em>, <em>Tehlikeli Oyunlar</em>), Yusuf Atılgan (<em>Aylak Adam</em>, <em>Anayurt Oteli</em>), Adalet Ağaoğlu (<em>Ölmeye Yatmak</em>), Orhan Pamuk (<em>Kara Kitap</em>, <em>Benim Adım Kırmızı</em>), Bilge Karasu, İhsan Oktay Anar (<em>Puslu Kıtalar Atlası</em>), Ferit Edgü, Latife Tekin.'
+        ],
+        tip: 'Yedi Meşaleciler’de <strong>tek düzyazı/öykü yazarı Kenan Hulusi Koray</strong>; Garip’te şiirle vedalaşmadan özgün yola sapan <strong>Melih Cevdet Anday</strong> (<em>Rahatı Kaçan Ağaç</em> → <em>Kolları Bağlı Odysseus</em>) sıkça sorulur.'
+      },
+      {
+        id: 't-tiyatro', title: 'Geleneksel Türk Tiyatrosu', avg: 0.4, high: false,
+        tags: ['~0,4 soru / yıl', 'Doğaçlama & Tip'],
+        summary: [
+          '<strong>Ortak Özellikler:</strong> Yazılı metin yok (<strong>doğaçlama/tuluat</strong>), dekor yok denecek kadar az, güldürü ve yanlış anlamalara dayalı, karakter değil <strong>tip</strong>ler vardır.',
+          '<strong>Karagöz (Gölge Oyunu):</strong> Deriden tasvirler, beyaz perde, hayalî (oynatan) ve yardak. <strong>Karagöz</strong> (eğitimsiz, patavatsız, halk), <strong>Hacivat</strong> (eğitimli, süslü konuşan). Bölümler: <em>Mukaddime</em> (giriş/semai), <em>Muhavere</em> (atışma), <em>Fasıl</em> (asıl oyun), <em>Bitiş</em>.',
+          '<strong>Orta Oyunu:</strong> Çevresi seyircilerle çevrili meydan (palanga). <strong>Kavuklu</strong> (Karagöz’ün karşılığı), <strong>Pişekâr</strong> (Hacivat’ın karşılığı). Tek dekor: <em>Yeni Dünya</em> (paravan) ve <em>Dükkan</em>. Zurna eşliğinde açılır.',
+          '<strong>Meddah:</strong> Tek kişilik tiyatro. İki aksesuarı: <strong>mendil</strong> (ses/şive taklidi) ve <strong>baston</strong> (efekt). "Hak dostum hak!" ile başlar. <strong>Köy Seyirlik Oyunları:</strong> Bereket, mevsim dönümü ritüelleri. <strong>Kukla:</strong> İpli/el kukla.'
+        ],
+        tip: '<strong>Karagöz–Hacivat</strong> = <strong>Kavuklu–Pişekâr</strong>; <em>Muhavere</em> bölümü karşılıklı yanlış anlama ve söz oyunlarının yapıldığı kısımdır.'
+      },
+      {
+        id: 't-masal', title: 'Masal, Fabl, Destan & Halk Hikâyesi', avg: 1.1, high: false,
+        tags: ['~1,1 soru / yıl', 'Klasik ÖSYM Kalıbı'],
+        summary: [
+          '<strong>Masal:</strong> Olağanüstü olay/kahraman, belirsiz yer–zaman ("-miş’li geçmiş zaman"), evrensel değerler, iyiler kazanır. Bölümler: <strong>Döşeme</strong> (tekerleme), Serim, Düğüm, Çözüm, <strong>Dilek</strong> ("Onlar ermiş muradına..."). <em>Kelile ve Dimne</em> (Beydeba), <em>Billur Köşk</em> (ilk Türk masal derlemesi), Eflatun Cem Güney (Masalcı Baba).',
+          '<strong>Fabl:</strong> Kahramanları hayvan/bitki olan, <strong>ders verme (ibret)</strong> amaçlı manzum/mensur kısa öykü. Bölümler: Serim, Düğüm, Çözüm, Öğüt. (Ezop, Beydeba, La Fontaine, Türk’te Şeyhî’nin <em>Harname</em>si).',
+          '<strong>Halk Hikâyesi:</strong> Destandan romana geçiş ürünü; nazım (şiir) + nesir (düz yazı) karışık. Âşıklar tarafından anlatılır. (<em>Dede Korkut</em>, <em>Kerem ile Aslı</em>, <em>Tahir ile Zühre</em>, <em>Ferhat ile Şirin</em>, <em>Arzu ile Kamber</em>, <em>Köroğlu</em>).',
+          '<strong>Yapay Destanlar (Türk):</strong> <em>Üç Şehitler Destanı</em> (Fazıl Hüsnü Dağlarca), <em>Kuvâyi Milliye Destanı</em> (Nâzım Hikmet), <em>Çanakkale Şehitlerine</em> (M. Akif), <em>Genç Osman Destanı</em> (Kayıkçı Kul Mustafa), <em>Kurtuluş Savaşı Destanı</em> (Ceyhun Atuf Kansu).',
+          '<strong>Dünya Doğal Destanları:</strong> Yunan: <em>İlyada ve Odysseia</em> · Hint: <em>Mahabharata, Ramayana</em> · İran: <em>Şehname</em> · Fin: <em>Kalevala</em> · Alman: <em>Nibelungen</em> · Rus: <em>İgor</em> · İspanyol: <em>Le Cid</em> · Fransız: <em>Chanson de Roland</em> · Japon: <em>Şinto</em> · Sümer: <em>Gılgamış</em> · İngiliz: <em>Beowulf</em>.'
+        ],
+        tip: '<em>Yapay destan</em> yazarı bellidir ve 3 aşamadan (doğuş, yayılma, derleme) geçmez. <strong>Masal vs. Halk Hikâyesi:</strong> Masal tamamen nesirdir ve ulusal/dinî öğe taşımaz; halk hikâyesi nazım–nesir karışıktır ve aşk/kahramanlık etrafında gerçekçiliğe yaklaşır.'
+      },
+      {
+        id: 't-akim', title: 'Edebî Akımlar (Her Yıl Garanti 1 Soru!)', avg: 1.0, high: true,
+        tags: ['9 / 9 Yıl Çıktı', '%100 Garanti'],
+        summary: [
+          '<strong>Klasisizm (17. yy):</strong> Akıl ve sağduyu, eski Yunan–Latin, kuralcılık, seçkin kişiler, "sanatçı kişiliğini gizler". (Corneille, Racine, Molière, La Fontaine, Boileau; Türk: Şinasi, Ahmet Vefik Paşa).',
+          '<strong>Romantizm (18–19. yy):</strong> Duygu, hayal, coşku; Klasisizm’e tepki; iyi–kötü zıtlığı, tabiat, tarihe dönüş; "sanatçı kişiliğini gizlemez". (V. Hugo, Goethe, Schiller, Lamartine; Türk: Namık Kemal, Ahmet Mithat, A. Hâmit).',
+          '<strong>Realizm (19. yy):</strong> Gözlem, gerçekçilik, nesnellik, "roman cadde boyunca gezdirilen bir aynadır" (Stendhal); "sanatçı kişiliğini gizler". (Balzac, Flaubert, Tolstoy, Dostoyevski, Çehov, Dickens; Türk: Recaizade, Halit Ziya, Ömer Seyfettin, Yakup Kadri).',
+          '<strong>Natüralizm:</strong> Deneysel gerçekçilik, <strong>determinizm</strong>, <strong>soya çekim (kalıtım)</strong> ve çevre, çirkinlik/kötülükten kaçınmama. (Émile Zola, Maupassant; Türk: Nabizade Nazım, Hüseyin Rahmi Gürpınar).',
+          '<strong>Parnasizm:</strong> Şiirde gerçekçilik, biçim kusursuzluğu, nesnel tasvir. (Gautier, Banville, Heredia; Türk: Tevfik Fikret, Yahya Kemal).',
+          '<strong>Sembolizm:</strong> Kapalı anlam, imge, musiki, çağrışım, "anlamak için değil hissedilmek için". (Baudelaire, Mallarmé, Verlaine, Rimbaud; Türk: Ahmet Haşim, Cenap, A. Hamdi Tanpınar, Cahit Sıtkı).',
+          '<strong>Empresyonizm (İzlenimcilik):</strong> Dış dünyanın sanatçıda bıraktığı anlık izlenim. <strong>Ekspresyonizm (Dışavurumculuk):</strong> İç dünyadaki çığlığın dışa vurulması (Kafka). <strong>Fütürizm:</strong> Hız, makine, savaş, serbest nazım (Marinetti, Mayakovski; Türk: Nâzım Hikmet). <strong>Dadaizm:</strong> Her şeye isyan, kuralsızlık (Tristan Tzara). <strong>Sürrealizm:</strong> Bilinçaltı, rüya, Freud, otomatik yazı (André Breton; Türk: İkinci Yeni). <strong>Egzistansiyalizm:</strong> "Varoluş özden önce gelir", özgürlük ve bunaltı (Sartre, Camus).'
+        ],
+        tip: 'Anahtar kelime avı: <em>akıl/sağduyu</em> → Klasisizm · <em>duygu/zıtlık</em> → Romantizm · <em>gözlem/ayna</em> → Realizm · <em>soya çekim/deney</em> → Natüralizm · <em>biçim/resim gibi şiir</em> → Parnasizm · <em>musiki/kapalılık</em> → Sembolizm · <em>makine/hız</em> → Fütürizm · <em>bilinçaltı/rüya</em> → Sürrealizm.'
+      }
+    ];
+
+    /* ============================================================
+       3. TÜRK EDEBİYATINDA İLKLER (32 KRİTİK MADDE)
+    ============================================================ */
+    const ILKLER = [
+      ['İlk yazılı eser (Türkçe)', 'Göktürk (Orhun) Yazıtları (8. yy)', 'Yollug Tigin'],
+      ['İlk mesnevi, ilk siyasetname, ilk aruz eseri', 'Kutadgu Bilig (1069)', 'Yusuf Has Hacip'],
+      ['İlk Türkçe sözlük ve dil bilgisi', 'Divânu Lugâti’t-Türk (1072–74)', 'Kaşgarlı Mahmud'],
+      ['İlk tasavvuf eseri', 'Divân-ı Hikmet', 'Ahmet Yesevî'],
+      ['İlk şairler tezkiresi (Türk dünyası)', 'Mecâlisü’n-Nefâis', 'Ali Şîr Nevâî'],
+      ['Anadolu sahasında ilk tezkire', 'Heşt Behişt', 'Sehî Bey'],
+      ['İlk süslü nesir', 'Tazarrunâme', 'Sinan Paşa'],
+      ['İlk fabl / hiciv mesnevisi', 'Harname', 'Şeyhî'],
+      ['İlk edebî mektup', 'Şikâyetnâme', 'Fuzûlî'],
+      ['İlk resmî Türkçe gazete', 'Takvîm-i Vakāyi (1831)', 'Devlet yayını'],
+      ['İlk özel Türkçe gazete', 'Tercümân-ı Ahvâl (1860)', 'Şinasi & Agâh Efendi'],
+      ['İlk makale', 'Tercümân-ı Ahvâl Mukaddimesi', 'Şinasi'],
+      ['İlk şiir çevirisi', 'Tercüme-i Manzume (1859)', 'Şinasi'],
+      ['İlk yerli tiyatro (yazılan)', 'Şair Evlenmesi (1860)', 'Şinasi'],
+      ['İlk sahnelenen tiyatro', 'Vatan yahut Silistre (1873)', 'Namık Kemal'],
+      ['İlk çeviri roman', 'Telemak (Fénelon’dan, 1859)', 'Yusuf Kâmil Paşa'],
+      ['İlk yerli roman', 'Taaşşuk-ı Talat ve Fitnat (1872)', 'Şemsettin Sami'],
+      ['İlk edebî roman', 'İntibah', 'Namık Kemal'],
+      ['İlk tarihî roman', 'Cezmi', 'Namık Kemal'],
+      ['İlk realist roman', 'Araba Sevdası', 'Recaizade M. Ekrem'],
+      ['İlk köy romanı', 'Karabibik', 'Nabizade Nazım'],
+      ['İlk natüralist / psikolojik roman denemesi', 'Zehra', 'Nabizade Nazım'],
+      ['İlk psikolojik roman (Batılı)', 'Eylül (1901)', 'Mehmet Rauf'],
+      ['İlk Batılı roman örnekleri', 'Mai ve Siyah / Aşk-ı Memnu', 'Halit Ziya Uşaklıgil'],
+      ['İlk yerli hikâye denemesi', 'Letâif-i Rivâyât', 'Ahmet Mithat Efendi'],
+      ['İlk Batılı anlamda hikâye', 'Küçük Şeyler', 'Samipaşazade Sezai'],
+      ['İlk pastoral şiir', 'Sahra', 'Abdülhak Hâmit Tarhan'],
+      ['İlk uyaksız şiir', 'Vâlidem', 'Abdülhak Hâmit Tarhan'],
+      ['İlk edebî antoloji', 'Harâbât', 'Ziya Paşa'],
+      ['İlk eleştiri kitabı', 'Tahrîb-i Harâbât', 'Namık Kemal'],
+      ['İlk modern Türkçe sözlük', 'Kâmûs-ı Türkî', 'Şemsettin Sami'],
+      ['İlk dünya romanı (modern)', 'Don Kişot (1605)', 'Cervantes']
+    ];
+
+    /* ============================================================
+       4. YAZAR-ESER ATLASI (72 TEMEL SANATÇI)
+    ============================================================ */
+    const AUTHORS = [
+      // Geçiş Dönemi
+      { name: 'Yusuf Has Hacip', period: 'Geçiş Dönemi', freq: 'Çok Sık', badge: '11. yy · Karahanlı', works: 'Kutadgu Bilig (mesnevi/siyasetname)', clue: 'Kün Togdı (adalet), Ay Toldı (saadet), Ögdülmiş (akıl), Odgurmış (akıbet).' },
+      { name: 'Kaşgarlı Mahmud', period: 'Geçiş Dönemi', freq: 'Çok Sık', badge: '11. yy · Dilci', works: 'Divânu Lugâti’t-Türk (sözlük)', clue: 'Araplara Türkçe öğretmek için; ilk Türk dünyası haritası, sav/sagu/koşuk örnekleri.' },
+      { name: 'Edip Ahmet Yüknekî', period: 'Geçiş Dönemi', freq: 'Sık', badge: '12. yy', works: 'Atabetü’l-Hakayık', clue: '“Hakikatlerin Eşiği”; cömertlik, bilgelik ve ahlak öğütleri.' },
+      { name: 'Ahmet Yesevî', period: 'Geçiş Dönemi', freq: 'Sık', badge: '12. yy · İlk Mutasavvıf', works: 'Divân-ı Hikmet', clue: 'Tasavvufu sade Türkçe ve hece ölçüsüyle halka anlattı; “hikmet” nazım şekli.' },
+      // Halk Edebiyatı
+      { name: 'Yunus Emre', period: 'Halk Edebiyatı', freq: 'Çok Sık', badge: '13. yy · Tekke', works: 'Divân, Risâletü’n-Nushiyye (mesnevi)', clue: 'Sehl-i mümteni ustası; hem hece hem aruz; ilahi aşk ve hoşgörü.' },
+      { name: 'Kaygusuz Abdal', period: 'Halk Edebiyatı', freq: 'Sık', badge: '14–15. yy · Bektaşi', works: 'Budalanâme, Kitâb-ı Miglate, Vücudnâme', clue: 'Şathiyeleriyle ünlüdür; nükteli ve mizahi tasavvuf dili.' },
+      { name: 'Pir Sultan Abdal', period: 'Halk Edebiyatı', freq: 'Sık', badge: '16. yy · Tekke', works: 'Nefes ve deyişler', clue: 'Yalnızca hece ölçüsü; coşkulu ve direnişçi Bektaşi-Alevi nefesleri.' },
+      { name: 'Karacaoğlan', period: 'Halk Edebiyatı', freq: 'Çok Sık', badge: '17. yy · Âşık', works: 'Güzellemeler (hece)', clue: 'Hiç aruz kullanmadı; din dışı aşk, doğa, gurbet; Elif, Zeynep.' },
+      { name: 'Köroğlu', period: 'Halk Edebiyatı', freq: 'Sık', badge: '16. yy · Âşık', works: 'Koçaklamalar', clue: 'Bolu Beyi’ne karşı yiğitlik; “Tüfek icat oldu mertlik bozuldu.”' },
+      { name: 'Dadaloğlu', period: 'Halk Edebiyatı', freq: 'Sık', badge: '19. yy · Âşık', works: 'Koçaklamalar', clue: 'Avşar boyu isyanı; “Ferman padişahınsa dağlar bizimdir.”' },
+      { name: 'Seyranî', period: 'Halk Edebiyatı', freq: 'Çıkabilir', badge: '19. yy · Âşık', works: 'Taşlamalar', clue: 'Toplumsal bozukluklara sert taşlamalarıyla tanınır (Develi).' },
+      { name: 'Âşık Veysel Şatıroğlu', period: 'Halk Edebiyatı', freq: 'Sık', badge: '20. yy · Âşık', works: 'Dostlar Beni Hatırlasın, Sazımdan Sesler', clue: 'Ahmet Kutsi Tecer keşfetti; “Benim sadık yârim kara topraktır.”' },
+      // Divan Edebiyatı
+      { name: 'Mevlânâ Celâleddîn-i Rûmî', period: 'Divan Edebiyatı', freq: 'Sık', badge: '13. yy · Farsça', works: 'Mesnevî, Divân-ı Kebîr, Fîhi Mâ Fîh, Mecâlis-i Seb’a, Mektûbât', clue: 'Tasavvufi düşünce ve ilahi aşk; “Ne olursan ol yine gel.”' },
+      { name: 'Hoca Dehhânî', period: 'Divan Edebiyatı', freq: 'Sık', badge: '13. yy · İlk Divan Şairi', works: 'Selçuklu Şehnamesi (kayıp)', clue: 'Anadolu’da din dışı divan şiirini başlatan ilk şair.' },
+      { name: 'Gülşehrî', period: 'Divan Edebiyatı', freq: 'Sık', badge: '14. yy', works: 'Mantıku’t-Tayr (çeviri-uyarlama), Feleknâme', clue: 'Hüdhüd ve 30 kuşun Simurg’u araması; Türkçe bilinci.' },
+      { name: 'Âşık Paşa', period: 'Divan Edebiyatı', freq: 'Sık', badge: '14. yy', works: 'Garibnâme (mesnevi)', clue: '“Türk diline kimesne bakmaz idi…” Türkçe savunucusu.' },
+      { name: 'Ahmedî', period: 'Divan Edebiyatı', freq: 'Sık', badge: '14. yy', works: 'İskendernâme, Cemşîd ü Hurşîd', clue: '14. yy’da en çok eser veren şair; Osmanlı tarihine ilk değinenlerden.' },
+      { name: 'Kadı Burhaneddin', period: 'Divan Edebiyatı', freq: 'Sık', badge: '14. yy · Tuyuğ', works: 'Divân (1500+ tuyuğ)', clue: 'Divan’da tuyuğ nazım şeklinin en önemli ustası; Azeri Türkçesi.' },
+      { name: 'Şeyhî', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '15. yy · Hiciv', works: 'Harname, Hüsrev ü Şîrîn', clue: 'Boynuz umarken kulaktan olan eşek (Harname = ilk fabl/hiciv).' },
+      { name: 'Süleyman Çelebi', period: 'Divan Edebiyatı', freq: 'Sık', badge: '15. yy', works: 'Vesîletü’n-Necât (Mevlid)', clue: 'Hz. Muhammed’in hayatını anlatan en ünlü mevlid.' },
+      { name: 'Ali Şîr Nevâî', period: 'Divan Edebiyatı', freq: 'Sık', badge: '15. yy · Çağatay', works: 'Mecâlisü’n-Nefâis, Muhâkemetü’l-Lugateyn, Hamse', clue: 'İlk tezkire ve Türkçenin Farsçadan üstünlüğünü savunan eser.' },
+      { name: 'Sinan Paşa', period: 'Divan Edebiyatı', freq: 'Sık', badge: '15. yy · Süslü Nesir', works: 'Tazarrunâme, Maârifnâme, Tezkiretü’l-Evliyâ', clue: 'İlk süslü nesir örneği; secili ve sanatlı anlatım.' },
+      { name: 'Fuzûlî', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '16. yy · Izdırap Şairi', works: 'Leylâ vü Mecnûn, Şikâyetnâme, Beng ü Bâde, Hadîkatü’s-Süedâ, Türkçe Divân', clue: 'Âşıkâne gazel, Azeri Türkçesi; “Aşk derdiyle hoşem el çek ilacımdan tabîb!”' },
+      { name: 'Bâkî', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '16. yy · Sultânü’ş-Şuarâ', works: 'Divân, Kanunî Mersiyesi', clue: 'Rindâne gazel, dünyevî zevk, hiç mesnevi yazmadı! Terkib-i bent mersiye.' },
+      { name: 'Bağdatlı Ruhî', period: 'Divan Edebiyatı', freq: 'Sık', badge: '16. yy', works: 'Terkib-i Bent (Divân)', clue: 'Toplumsal aksaklık ve ikiyüzlülüğü eleştirir; Ziya Paşa nazire yazmıştır.' },
+      { name: 'Nef’î', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '17. yy · Kaside/Hiciv', works: 'Sihâm-ı Kazâ, Türkçe/Farsça Divân', clue: 'Övgü ve yergide abartı (mübalağa) ustası; fahriye bölümleriyle ünlü.' },
+      { name: 'Nâbî', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '17. yy · Hikemî Tarz', works: 'Hayriyye, Hayrâbâd, Tuhfetü’l-Harameyn', clue: 'Öğüt verici (didaktik) gazel ve mesnevi; oğlu Ebulhayr için Hayriyye.' },
+      { name: 'Evliya Çelebi', period: 'Divan Edebiyatı', freq: 'Sık', badge: '17. yy · Nesir', works: 'Seyahatnâme (10 cilt)', clue: 'Gezdiği yerleri abartılı, renkli, yer yer mizahi anlatır.' },
+      { name: 'Kâtip Çelebi', period: 'Divan Edebiyatı', freq: 'Sık', badge: '17. yy · Bilim', works: 'Keşfü’z-Zünûn, Cihânnümâ, Fezleke', clue: 'Hacı Halife; ilk kapsamlı bibliyografya ve coğrafya eseri.' },
+      { name: 'Nedim', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '18. yy · Lale Devri', works: 'Divân (şarkı ve gazeller)', clue: 'Mahallîleşme, şuhâne gazel, şarkı türünün en büyüğü; hiç mesnevi yok.' },
+      { name: 'Şeyh Galib', period: 'Divan Edebiyatı', freq: 'Çok Sık', badge: '18. yy · Sebk-i Hindî', works: 'Hüsn ü Aşk, Divân', clue: 'Divan’ın son büyük şairi; Nâbî’nin Hayrâbâd’ına tepki olarak Hüsn ü Aşk.' },
+      // Tanzimat
+      { name: 'İbrahim Şinasi', period: 'Tanzimat', freq: 'Çok Sık', badge: 'I. Dönem · İlkler', works: 'Şair Evlenmesi, Tercüme-i Manzume, Durûb-ı Emsâl-i Osmâniyye', clue: 'Klasisizm, akılcılık, noktalama işaretleri, ilk özel gazete & ilk makale.' },
+      { name: 'Namık Kemal', period: 'Tanzimat', freq: 'Çok Sık', badge: 'I. Dönem · Vatan Şairi', works: 'İntibah, Cezmi, Vatan yahut Silistre, Zavallı Çocuk, Akif Bey, Tahrîb-i Harâbât', clue: 'Romantizm; hürriyet ve vatan temaları; Hürriyet Kasidesi.' },
+      { name: 'Ziya Paşa', period: 'Tanzimat', freq: 'Sık', badge: 'I. Dönem · İkilem', works: 'Harâbât, Terkib-i Bent, Zafernâme, Şiir ve İnşa', clue: 'Eski–yeni çelişkisi; atasözüne dönüşen beyitler ("Nush ile uslanmayanı…").' },
+      { name: 'Ahmet Mithat Efendi', period: 'Tanzimat', freq: 'Çok Sık', badge: 'I. Dönem · Yazı Makinesi', works: 'Felâtun Bey ile Râkım Efendi, Letâif-i Rivâyât, Hasan Mellah', clue: 'Romantizm, okurun akışını kesip bilgi verir; yanlış Batılılaşma.' },
+      { name: 'Şemsettin Sami', period: 'Tanzimat', freq: 'Sık', badge: 'I. Dönem · Dilci', works: 'Taaşşuk-ı Talat ve Fitnat, Kâmûs-ı Türkî, Kâmûsü’l-A’lâm', clue: 'İlk yerli roman ve ilk modern Türkçe sözlük; Orhun/Kutadgu çevirisi.' },
+      { name: 'Recaizade Mahmut Ekrem', period: 'Tanzimat', freq: 'Çok Sık', badge: 'II. Dönem · Üstat', works: 'Araba Sevdası, Zemzeme, Ta’lîm-i Edebiyat, Nijad Ekrem', clue: 'Bihruz Bey (ilk realist roman); “kulak için kafiye”; Servetifünun’u kurdurdu.' },
+      { name: 'Abdülhak Hâmit Tarhan', period: 'Tanzimat', freq: 'Sık', badge: 'II. Dönem · Şair-i Âzam', works: 'Makber, Sahra, Vâlidem, Finten, Eşber, Tarık', clue: 'Metafizik, ölüm; tiyatroları sahnelemeye değil okunmaya uygundur.' },
+      { name: 'Samipaşazade Sezai', period: 'Tanzimat', freq: 'Sık', badge: 'II. Dönem · Geçiş', works: 'Sergüzeşt, Küçük Şeyler, Rumuzü’l-Edeb', clue: 'Dilber (esaret teması); Romantizm’den Realizm’e geçiş; ilk Batılı öykü.' },
+      { name: 'Nabizade Nazım', period: 'Tanzimat', freq: 'Çok Sık', badge: 'II. Dönem · Natüralist', works: 'Karabibik, Zehra', clue: 'İlk köy romanı (Antalya/Beymelek — Karabibik); ilk psikolojik/natüralist deneme (Zehra).' },
+      // Servetifünun
+      { name: 'Tevfik Fikret', period: 'Servetifünun', freq: 'Çok Sık', badge: 'Servetifünun · Şiir', works: 'Rübâb-ı Şikeste, Haluk’un Defteri, Şermin, Sis, Tarihi Kadim', clue: 'Parnasizm, manzum hikâye; tek hece eseri Şermin.' },
+      { name: 'Cenap Şahabettin', period: 'Servetifünun', freq: 'Sık', badge: 'Servetifünun · Şiir', works: 'Tâmât, Elhân-ı Şitâ, Hac Yolunda, Tiryaki Sözleri', clue: 'Sembolizm, musiki, ağır dil, yeni tamlamalar ("sâat-ı semen-fâm").' },
+      { name: 'Halit Ziya Uşaklıgil', period: 'Servetifünun', freq: 'Çok Sık', badge: 'Servetifünun · Roman', works: 'Mai ve Siyah, Aşk-ı Memnu, Kırık Hayatlar, Sefile, Kırk Yıl', clue: 'Ahmet Cemil, Bihter–Behlül–Adnan; Batılı anlamda ilk olgun romanlar.' },
+      { name: 'Mehmet Rauf', period: 'Servetifünun', freq: 'Sık', badge: 'Servetifünun · Roman', works: 'Eylül, Genç Kız Kalbi, Siyah İnciler (mensur şiir)', clue: 'Suat, Süreyya, Necip — ilk psikolojik roman.' },
+      // Fecriâti & Bağımsız
+      { name: 'Ahmet Haşim', period: 'Fecriâti / Bağımsız', freq: 'Çok Sık', badge: 'Fecriâti · Saf Şiir', works: 'Piyale, Göl Saatleri, Bize Göre, Gurebâhâne-i Laklakan', clue: 'Sembolizm/Empresyonizm, “Merdiven”, “O Belde”; akşam ve kızıllık imgeleri.' },
+      { name: 'Hüseyin Rahmi Gürpınar', period: 'Fecriâti / Bağımsız', freq: 'Çok Sık', badge: 'Bağımsız · Natüralizm', works: 'Şıpsevdi, Mürebbiye, Kuyruklu Yıldız Altında Bir İzdivaç, Gulyabani', clue: 'Sokağı ve mahalle kadınlarını romana taşıdı; Meftun Bey (Şıpsevdi).' },
+      { name: 'Ahmet Rasim', period: 'Fecriâti / Bağımsız', freq: 'Çıkabilir', badge: 'Bağımsız · Sohbet/Fıkra', works: 'Şehir Mektupları, Falaka, Gülüp Ağladıklarım, Ramazan Sohbetleri', clue: 'Sıcak İstanbul yaşamı, akıcı sade dil, fıkra ve anı ustası.' },
+      // Millî Edebiyat
+      { name: 'Ömer Seyfettin', period: 'Millî Edebiyat', freq: 'Çok Sık', badge: 'Millî Ed. · Olay Öyküsü', works: 'Kaşağı, Bomba, Pembe İncili Kaftan, Forsa, Yüksek Ökçeler, Beyaz Lale', clue: 'Yeni Lisan makalesi; Maupassant tarzı (serim–düğüm–çözüm) öykü.' },
+      { name: 'Ziya Gökalp', period: 'Millî Edebiyat', freq: 'Sık', badge: 'Millî Ed. · Fikir', works: 'Türkçülüğün Esasları, Kızıl Elma, Yeni Hayat, Altın Işık', clue: 'Türkçülüğü sistemleştirdi; halk kültürü ve sosyoloji.' },
+      { name: 'Halide Edip Adıvar', period: 'Millî Edebiyat', freq: 'Çok Sık', badge: 'Millî Ed. · Roman', works: 'Ateşten Gömlek, Vurun Kahpeye, Sinekli Bakkal, Handan, Mor Salkımlı Ev', clue: 'Kurtuluş Savaşı (Ayşe, İhsan, Peyami) ve Doğu–Batı (Rabia, Peregrini).' },
+      { name: 'Yakup Kadri Karaosmanoğlu', period: 'Millî Edebiyat', freq: 'Çok Sık', badge: 'Millî Ed. · Nehir Roman', works: 'Yaban, Kiralık Konak, Sodom ve Gomore, Nur Baba, Ankara, Zoraki Diplomat', clue: 'Aydın–köylü (Ahmet Celal / Yaban); üç kuşak çatışması (Kiralık Konak).' },
+      { name: 'Reşat Nuri Güntekin', period: 'Millî Edebiyat', freq: 'Çok Sık', badge: 'Millî Ed. · Anadolu', works: 'Çalıkuşu, Yaprak Dökümü, Acımak, Yeşil Gece, Anadolu Notları', clue: 'Feride, Ali Rıza Bey, Zehra; gerçekçi ve iyimser öğretmen romanları.' },
+      { name: 'Refik Halit Karay', period: 'Millî Edebiyat', freq: 'Sık', badge: 'Millî Ed. · “Kirpi”', works: 'Memleket Hikâyeleri, Gurbet Hikâyeleri, İstanbul’un İçyüzü, Sürgün', clue: 'Sürgünde Anadolu ve Orta Doğu gözlemleri; sade, güçlü gözlem dili.' },
+      { name: 'Faruk Nafiz Çamlıbel', period: 'Millî Edebiyat', freq: 'Sık', badge: 'Beş Hececiler', works: 'Han Duvarları, Çoban Çeşmesi, Dinle Neyden, Canavar (tiyatro)', clue: 'Memleket edebiyatının manifestosu “Sanat” şiiri.' },
+      { name: 'Mehmet Akif Ersoy', period: 'Millî Edebiyat', freq: 'Çok Sık', badge: 'Bağımsız · İslamcılık', works: 'Safahat (7 kitap), Çanakkale Şehitlerine, Küfe, Seyfi Baba', clue: 'Aruzla halk dili ve manzum hikâye; İstiklal Marşı Safahat’ta YOK!' },
+      { name: 'Yahya Kemal Beyatlı', period: 'Millî Edebiyat', freq: 'Çok Sık', badge: 'Bağımsız · Öz Şiir', works: 'Kendi Gök Kubbemiz, Eski Şiirin Rüzgârıyle, Aziz İstanbul, Eğil Dağlar', clue: '“Ok” hariç tüm şiirler aruz; Parnasizm + Osmanlı tarih bilinci.' },
+      // Cumhuriyet Şiir
+      { name: 'Nâzım Hikmet Ran', period: 'Cumhuriyet Şiir', freq: 'Sık', badge: 'Toplumcu · Serbest', works: 'Memleketimden İnsan Manzaraları, Kuvâyi Milliye Destanı, 835 Satır', clue: 'Fütürizm, Mayakovski etkisi, basamaklı dizeler.' },
+      { name: 'Necip Fazıl Kısakürek', period: 'Cumhuriyet Şiir', freq: 'Çok Sık', badge: 'Öz Şiir · Mistik', works: 'Çile, Kaldırımlar, Örümcek Ağı, Bir Adam Yaratmak (tiyatro)', clue: 'Büyük Doğu, metafizik korku, ruh–madde çatışması.' },
+      { name: 'Cahit Sıtkı Tarancı', period: 'Cumhuriyet Şiir', freq: 'Sık', badge: 'Öz Şiir · 35 Yaş', works: 'Otuz Beş Yaş, Ömrümde Sükût, Düşten Güzel, Ziya’ya Mektuplar', clue: 'Ölüm korkusu ve yaşama sevinci; sade hece/serbest.' },
+      { name: 'Ahmet Hamdi Tanpınar', period: 'Cumhuriyet Şiir', freq: 'Çok Sık', badge: 'Öz Şiir · Roman/Deneme', works: 'Huzur, Saatleri Ayarlama Enstitüsü, Beş Şehir, Bursa’da Zaman', clue: 'Zaman, rüya, musiki, Doğu–Batı sentezi (Mümtaz, Nuran, Hayri İrdal).' },
+      { name: 'Orhan Veli Kanık', period: 'Cumhuriyet Şiir', freq: 'Çok Sık', badge: 'Garip (I. Yeni)', works: 'Garip, Vazgeçemediğim, Destan Gibi, Yenisi, Karşı', clue: '“İstanbul’u Dinliyorum”, “Kitabe-i Seng-i Mezar”; ölçü/kafiye yok.' },
+      { name: 'Cemal Süreya', period: 'Cumhuriyet Şiir', freq: 'Sık', badge: 'İkinci Yeni', works: 'Üvercinka, Göçebe, Beni Öp Sonra Doğur Beni, Sevda Sözleri', clue: 'İmgeci, erotik ve ironik lirizm; “Sizin hiç babanız öldü mü?”' },
+      { name: 'Turgut Uyar', period: 'Cumhuriyet Şiir', freq: 'Sık', badge: 'İkinci Yeni', works: 'Dünyanın En Güzel Arabistanı, Tütünler Islak, Büyük Saat', clue: '“Göğe Bakma Durağı”; kentli insanın yalnızlığı ve destansı imge.' },
+      // Cumhuriyet Roman & Öykü
+      { name: 'Sait Faik Abasıyanık', period: 'Cumhuriyet Roman', freq: 'Çok Sık', badge: 'Durum Öyküsü', works: 'Semaver, Sarnıç, Alemdağ’da Var Bir Yılan, Lüzumsuz Adam, Son Kuşlar', clue: 'Çehov tarzı durum öyküsü; Burgazada, balıkçılar, doğa sevgisi.' },
+      { name: 'Memduh Şevket Esendal', period: 'Cumhuriyet Roman', freq: 'Sık', badge: 'Durum Öyküsü', works: 'Ayaşlı ile Kiracıları (roman), Otlakçı, Mendil Altında', clue: 'Türk edebiyatında durum (kesit) öyküsünün öncüsü.' },
+      { name: 'Sabahattin Ali', period: 'Cumhuriyet Roman', freq: 'Çok Sık', badge: 'Toplumcu Gerçekçi', works: 'Kürk Mantolu Madonna, Kuyucaklı Yusuf, İçimizdeki Şeytan, Değirmen', clue: 'Raif Efendi & Maria Puder; lirik gerçekçilik ve taşra eleştirisi.' },
+      { name: 'Peyami Safa', period: 'Cumhuriyet Roman', freq: 'Çok Sık', badge: 'Bireyin İç Dünyası', works: 'Dokuzuncu Hariciye Koğuşu, Fatih–Harbiye, Yalnızız, Matmazel Noraliya’nın Koltuğu', clue: 'Ruh çözümlemeleri; Neriman (Doğu–Batı); Server Bedi takma adı.' },
+      { name: 'Yaşar Kemal', period: 'Cumhuriyet Roman', freq: 'Çok Sık', badge: 'Toplumcu · Çukurova', works: 'İnce Memed, Yer Demir Gök Bakır, Teneke, Yılanı Öldürseler', clue: 'Destansı anlatım, Abdi Ağa’ya başkaldıran eşkıya İnce Memed.' },
+      { name: 'Kemal Tahir', period: 'Cumhuriyet Roman', freq: 'Sık', badge: 'Toplumcu · Tarih', works: 'Devlet Ana, Esir Şehrin İnsanları, Yorgun Savaşçı, Rahmet Yolları Kesti', clue: 'Osmanlı tarih tezi ve Kurtuluş Savaşı; Cemil (Yorgun Savaşçı).' },
+      { name: 'Oğuz Atay', period: 'Cumhuriyet Roman', freq: 'Çok Sık', badge: 'Postmodernist', works: 'Tutunamayanlar, Tehlikeli Oyunlar, Bir Bilim Adamının Romanı, Korkuyu Beklerken', clue: 'Selim Işık, Turgut Özben, Hikmet Benol; ironi, üstkurmaca, bilinç akışı.' },
+      { name: 'Yusuf Atılgan', period: 'Cumhuriyet Roman', freq: 'Sık', badge: 'Modernist', works: 'Aylak Adam, Anayurt Oteli, Canistan', clue: 'Bay C. (Aylak Adam) ve Zebercet (Anayurt Oteli); yalnızlık ve yabancılaşma.' },
+      { name: 'Orhan Pamuk', period: 'Cumhuriyet Roman', freq: 'Sık', badge: 'Postmodern · Nobel 2006', works: 'Kara Kitap, Benim Adım Kırmızı, Beyaz Kale, Kar, Cevdet Bey ve Oğulları', clue: 'Nobel Edebiyat Ödülü alan ilk Türk yazar; üstkurmaca ve kimlik.' },
+      // Cumhuriyet Tiyatro & Öğretici
+      { name: 'Haldun Taner', period: 'Cumhuriyet Tiyatro/Öğretici', freq: 'Çok Sık', badge: 'Epik Tiyatro', works: 'Keşanlı Ali Destanı, Gözlerimi Kaparım Vazifemi Yaparım, Fazilet Eczanesi', clue: 'İlk epik tiyatro (Keşanlı Ali); kabare tiyatrosunun kurucusu.' },
+      { name: 'Nurullah Ataç', period: 'Cumhuriyet Tiyatro/Öğretici', freq: 'Sık', badge: 'Deneme · Eleştiri', works: 'Günlerin Getirdiği, Karalama Defteri, Sözden Söze, Okuruma Mektuplar', clue: 'Öz Türkçe tutkunu; devrik cümle; öznel eleştiri.' },
+      // Dünya Edebiyatı
+      { name: 'Miguel de Cervantes', period: 'Dünya Edebiyatı', freq: 'Sık', badge: 'İspanyol · 17. yy', works: 'Don Kişot', clue: 'Dünya edebiyatının ilk modern romanı (Sancho Panza).' },
+      { name: 'Victor Hugo', period: 'Dünya Edebiyatı', freq: 'Sık', badge: 'Fransız · Romantizm', works: 'Sefiller, Notre Dame’ın Kamburu, Hernani, Cromwell', clue: 'Cromwell önsözü Romantizmin bildirgesidir.' },
+      { name: 'Gustave Flaubert', period: 'Dünya Edebiyatı', freq: 'Sık', badge: 'Fransız · Realizm', works: 'Madame Bovary, Duygusal Eğitim', clue: 'Romantizmin sonu, Realizmin büyük zaferi (Emma Bovary).' },
+      { name: 'Émile Zola', period: 'Dünya Edebiyatı', freq: 'Sık', badge: 'Fransız · Natüralizm', works: 'Germinal, Nana, Meyhane', clue: 'Deneysel roman ve soya çekim kuramının babası.' },
+      { name: 'Fyodor Dostoyevski', period: 'Dünya Edebiyatı', freq: 'Sık', badge: 'Rus · Realizm', works: 'Suç ve Ceza, Karamazov Kardeşler, Budala, Yeraltından Notlar', clue: 'Raskolnikov; psikolojik derinlik.' }
+    ];
+
+    /* ============================================================
+       5. EZBER KARTLARI (60 KART — 5 DESTE)
+    ============================================================ */
+    const FLASHCARDS = [
+      // Yazar-Eser (12)
+      { id:'f1', deck:'Yazar-Eser', front:'Hüsn ü Aşk', back:'Şeyh Galib', note:'18. yy Divan · Sebk-i Hindî · Nâbî’nin Hayrâbâd’ına tepki olarak yazıldı.' },
+      { id:'f2', deck:'Yazar-Eser', front:'Tazarrunâme', back:'Sinan Paşa', note:'15. yy · Türk edebiyatında ilk süslü nesir örneği.' },
+      { id:'f3', deck:'Yazar-Eser', front:'Sihâm-ı Kazâ', back:'Nef’î', note:'17. yy · Hiciv (yergi) türünün en keskin divan eseri.' },
+      { id:'f4', deck:'Yazar-Eser', front:'Hayriyye & Hayrâbâd', back:'Nâbî', note:'17. yy · Hikemî tarzın (öğüt şiiri) temsilcisi.' },
+      { id:'f5', deck:'Yazar-Eser', front:'Saatleri Ayarlama Enstitüsü', back:'Ahmet Hamdi Tanpınar', note:'Modernizm & ironi · Hayri İrdal ve Halit Ayarcı.' },
+      { id:'f6', deck:'Yazar-Eser', front:'Dokuzuncu Hariciye Koğuşu', back:'Peyami Safa', note:'Otobiyografik psikolojik roman · Nüzhet ve adsız genç.' },
+      { id:'f7', deck:'Yazar-Eser', front:'Devlet Ana & Yorgun Savaşçı', back:'Kemal Tahir', note:'Osmanlı’nın kuruluşu ve Kurtuluş Savaşı temalı tezli romanlar.' },
+      { id:'f8', deck:'Yazar-Eser', front:'Memleket Hikâyeleri & Gurbet Hikâyeleri', back:'Refik Halit Karay', note:'“Kirpi” takma adıyla mizahi yazılar; sade ve gözlemci öykü.' },
+      { id:'f9', deck:'Yazar-Eser', front:'Keşanlı Ali Destanı', back:'Haldun Taner', note:'Türk edebiyatındaki ilk epik tiyatro eseri.' },
+      { id:'f10', deck:'Yazar-Eser', front:'Alemdağ’da Var Bir Yılan', back:'Sait Faik Abasıyanık', note:'Sürrealist eğilim taşıyan durum (kesit) öyküleri.' },
+      { id:'f11', deck:'Yazar-Eser', front:'Tutunamayanlar', back:'Oğuz Atay', note:'Postmodernist başyapıt · Selim Işık ve Turgut Özben.' },
+      { id:'f12', deck:'Yazar-Eser', front:'Göl Saatleri & Piyale', back:'Ahmet Haşim', note:'Fecriâti / Saf Şiir · Sembolizm ve Empresyonizm.' },
+      // Kahraman (12)
+      { id:'f13', deck:'Kahraman', front:'Bihruz Bey · Periveş · Keşfi Bey', back:'Araba Sevdası (Recaizade M. Ekrem)', note:'İlk realist roman; yanlış Batılılaşma.' },
+      { id:'f14', deck:'Kahraman', front:'Suat · Süreyya · Necip', back:'Eylül (Mehmet Rauf)', note:'Türk edebiyatının ilk psikolojik romanı.' },
+      { id:'f15', deck:'Kahraman', front:'Ali Bey · Mahpeyker · Dilaşup', back:'İntibah (Namık Kemal)', note:'İlk edebî roman; “Son Pişmanlık” alt başlığıyla.' },
+      { id:'f16', deck:'Kahraman', front:'Ahmet Cemil · Hüseyin Nazmi · Lâmia', back:'Mai ve Siyah (Halit Ziya Uşaklıgil)', note:'Hayal (mai) – hakikat (siyah) çatışması; Servetifünun.' },
+      { id:'f17', deck:'Kahraman', front:'Ahmet Celal · Emine · Salih Ağa', back:'Yaban (Yakup Kadri)', note:'Kurtuluş Savaşı’nda aydın–köylü çatışması.' },
+      { id:'f18', deck:'Kahraman', front:'Kün Togdı · Ay Toldı · Ögdülmiş · Odgurmış', back:'Kutadgu Bilig (Yusuf Has Hacip)', note:'Adalet, mutluluk, akıl ve akıbet sembolleri.' },
+      { id:'f19', deck:'Kahraman', front:'Müştak Bey · Kumru · Sakine · Ziba Dudu', back:'Şair Evlenmesi (Şinasi)', note:'İlk yerli tiyatro; görücü usulü evlilik eleştirisi.' },
+      { id:'f20', deck:'Kahraman', front:'Naim Efendi · Seniha · Hakkı Celis', back:'Kiralık Konak (Yakup Kadri)', note:'Tanzimat’tan Çanakkale’ye üç kuşak çatışması.' },
+      { id:'f21', deck:'Kahraman', front:'Rabia · Kız Tevfik · Peregrini (Osman)', back:'Sinekli Bakkal (Halide Edip Adıvar)', note:'II. Abdülhamit devri; Doğu–Batı sentezi.' },
+      { id:'f22', deck:'Kahraman', front:'Zebercet', back:'Anayurt Oteli (Yusuf Atılgan)', note:'Yalnızlık ve takıntı; psikolojik/modernist roman.' },
+      { id:'f23', deck:'Kahraman', front:'Raif Efendi · Maria Puder', back:'Kürk Mantolu Madonna (Sabahattin Ali)', note:'Berlin’de başlayan imkânsız ve derin aşk.' },
+      { id:'f24', deck:'Kahraman', front:'İslam Bey · Zekiye · Abdullah Çavuş', back:'Vatan yahut Silistre (Namık Kemal)', note:'İlk sahnelenen tiyatro (1873).' },
+      // Nazım (12)
+      { id:'f25', deck:'Nazım', front:'Türklerin Divan edebiyatına kazandırdığı iki nazım şekli nedir?', back:'Tuyuğ ve Şarkı', note:'Tuyuğ tek dörtlük (fâilâtün×3); Şarkı bestelenmek için bentlerle.' },
+      { id:'f26', deck:'Nazım', front:'Kasidenin bölümleri sırasıyla nelerdir?', back:'Nesib (Teşbib) – Girizgâh – Methiye – Tegazzül – Fahriye – Dua', note:'Şairin kendini övdüğü bölüm: Fahriye.' },
+      { id:'f27', deck:'Nazım', front:'Gazelde ilk beyit, son beyit ve en güzel beyte ne denir?', back:'Matla · Makta · Beytü’l-gazel', note:'Mahlasın geçtiği beyit: Taç beyit.' },
+      { id:'f28', deck:'Nazım', front:'Terkib-i bent ile Terci-i bent arasındaki tek biçimsel fark nedir?', back:'Vasıta beytinin değişip değişmemesi', note:'Terkib-i bentte değişir; Terci-i bentte her bent sonunda aynen tekrarlanır.' },
+      { id:'f29', deck:'Nazım', front:'8’li hece ölçüsüyle yazılan ve “bre, hey, behey” ünlemi içeren tür?', back:'Varsağı', note:'Toroslarda yaşayan Varsak Türklerinden; Karacaoğlan ve Dadaloğlu.' },
+      { id:'f30', deck:'Nazım', front:'Aşık edebiyatında şiirlerin toplandığı, aşağıdan yukarı açılan defter?', back:'Cönk (Sığır Dili)', note:'Divan şairlerinin şiirlerini topladığı eser ise Divân’dır.' },
+      { id:'f31', deck:'Nazım', front:'Mesnevilerin 5 tanesinin bir araya gelmesiyle oluşan külliyata ne denir?', back:'Hamse', note:'İlk hamse: Ali Şîr Nevâî; Anadolu’da ilk: Hamdullah Hamdi.' },
+      { id:'f32', deck:'Nazım', front:'“aaxa” uyak şeması ve 7’li hece ölçüsüyle kurulan anonim nazım şekli?', back:'Mâni', note:'İlk iki dize doldurma; asıl düşünce son iki dizede.' },
+      { id:'f33', deck:'Nazım', front:'Tekke edebiyatında görünürde saçma/mizahi ama derinde tasavvufi şiir?', back:'Şathiye', note:'En önemli temsilcisi Kaygusuz Abdal.' },
+      { id:'f34', deck:'Nazım', front:'Halk edebiyatında İslamiyet öncesi “sagu” ve Divan’daki “mersiye”nin karşılığı?', back:'Ağıt', note:'Ölenin ardından duyulan acıyı dile getirir.' },
+      { id:'f35', deck:'Nazım', front:'Bir gazelin her dizesinin altına kısa (ziyade) dize eklenerek oluşturulan şekil?', back:'Müstezat', note:'Servetifünun’da kalıpları bozulup “serbest müstezat” olmuştur.' },
+      { id:'f36', deck:'Nazım', front:'İki farklı şairin şiirinde aynı ölçü ve uyakla “cevap” yazma geleneği?', back:'Nazire (Tezîl / Nakiza)', note:'Ziya Paşa’nın Bağdatlı Ruhî’ye yazdığı Terkib-i Bent ünlü bir naziredir.' },
+      // Söz Sanatları (12)
+      { id:'f37', deck:'Sanat', front:'“Ey benim sarı tamburam / Sen ne için inilersin?” (Pir Sultan Abdal)', back:'Tecahül-i Arif (+ Teşhis)', note:'Cevabını bildiği bir şeyi bilmezden gelerek sorma.' },
+      { id:'f38', deck:'Sanat', front:'“Sen gittin yaslara büründü cihan / Soluyor dallarda gül dertli dertli”', back:'Hüsn-i Talil', note:'Doğa olayını (gülün solması) sevgilinin gidişine bağlama.' },
+      { id:'f39', deck:'Sanat', front:'“Ağlarım hatıra geldikçe gülüştüklerimiz” (Mâhir Baba)', back:'Tezat (Karşıtlık)', note:'Ağlamak ve gülüşmek kavramlarının bir arada kullanılması.' },
+      { id:'f40', deck:'Sanat', front:'“Yuvayı yapan dişi kuştur.” / “Mum dibine ışık vermez.”', back:'Kinaye', note:'Hem gerçek hem mecaz anlamı vardır; asıl kastedilen mecazdır.' },
+      { id:'f41', deck:'Sanat', front:'“Ulusun, korkma! Nasıl böyle bir imânı boğar?” (M. Akif)', back:'Tevriye', note:'“Ulusun”: hem “yücesin” hem “hayvan gibi ulusun” (uzak/yakın gerçek anlam).' },
+      { id:'f42', deck:'Sanat', front:'“Bir hilâl uğruna yâ Rab ne güneşler batıyor!” (M. Akif)', back:'Açık İstiare (+ Mecaz-ı Mürsel)', note:'Güneş = şehit olan askerler (benzetilen var, benzeyen yok); hilâl = bayrak (mecaz-ı mürsel).' },
+      { id:'f43', deck:'Sanat', front:'“Ankara bu yeni karara tepki gösterdi.”', back:'Mecaz-ı Mürsel (Ad Aktarması)', note:'Benzetme amacı olmadan yer söylenip insan/hükûmet kastedildi.' },
+      { id:'f44', deck:'Sanat', front:'“Ben bir ceviz ağacıyım Gülhane Parkı’nda / Ne sen bunun farkındasın ne de polis farkında”', back:'İntak (Konuşturma)', note:'İnsan dışı varlığın (ceviz ağacı) konuşturulması.' },
+      { id:'f45', deck:'Sanat', front:'“Ne büyüksün ki kanın kurtarıyor tevhidi / Bedr’in aslanları ancak bu kadar şanlı idi”', back:'Telmih (Hatırlatma)', note:'Tarihî Bedir Savaşı’na gönderme yapılıyor.' },
+      { id:'f46', deck:'Sanat', front:'“Kirpikleri uzundur yârin hayale sığmaz / Meşhur bir meseldir mızrak çuvala sığmaz”', back:'İrsal-i Mesel', note:'Beyit içinde “Mızrak çuvala sığmaz” atasözünün kullanılması.' },
+      { id:'f47', deck:'Sanat', front:'“Bir âh çeksem dağı taşı eritir / Gözüm yaşı değirmeni yürütür”', back:'Mübalağa (Abartma)', note:'Bir durumun gerçekte olamayacak ölçüde büyütülmesi.' },
+      { id:'f48', deck:'Sanat', front:'“Gül, bülbül, bahar, diken, bâğ, çimen” aynı beyitte yer alıyorsa?', back:'Tenasüp (Uygunluk)', note:'Aralarında anlam ilgisi bulunan sözcüklerin bir arada kullanımı.' },
+      // İlkler & Akımlar (12)
+      { id:'f49', deck:'İlkler-Akım', front:'İlk psikolojik roman ve ilk psikolojik roman denemesi?', back:'Eylül (M. Rauf) / Zehra (Nabizade Nazım)', note:'Zehra aynı zamanda ilk natüralist roman olarak kabul edilir.' },
+      { id:'f50', deck:'İlkler-Akım', front:'“Sanat şahsi ve muhteremdir.” hangi topluluğun sloganıdır?', back:'Fecriâti (1909)', note:'İlk edebî bildiriyi yayımlayan topluluk; en güçlü ismi Ahmet Haşim.' },
+      { id:'f51', deck:'İlkler-Akım', front:'“Canlılık, samimiyet ve daima yenilik” kimin sloganıdır?', back:'Yedi Meşaleciler (1928)', note:'Cumhuriyet döneminin ilk edebî topluluğu.' },
+      { id:'f52', deck:'İlkler-Akım', front:'Determinizm, soya çekim ve deneysel gözlem hangi akımdır?', back:'Natüralizm', note:'Öncüsü Émile Zola; Türk’te Nabizade Nazım ve Hüseyin Rahmi Gürpınar.' },
+      { id:'f53', deck:'İlkler-Akım', front:'“Şiirde anlam aramak, bülbülü eti için öldürmektir.” → hangi akım?', back:'Sembolizm (Ahmet Haşim)', note:'Musiki, kapalı anlam, çağrışım.' },
+      { id:'f54', deck:'İlkler-Akım', front:'Otomatik yazı, bilinçaltı, rüya ve Freud’un etkisi hangi akımdır?', back:'Sürrealizm (Gerçeküstücülük)', note:'André Breton; Türk’te İkinci Yeni şairlerinde belirgindir.' },
+      { id:'f55', deck:'İlkler-Akım', front:'Makine, hız, sanayi ve basamaklı serbest nazım hangi akımdır?', back:'Fütürizm (Gelecekçilik)', note:'Marinetti, Mayakovski; Türk’te Nâzım Hikmet.' },
+      { id:'f56', deck:'İlkler-Akım', front:'“Roman cadde boyunca gezdirilen bir aynadır.” kimin sözü, hangi akım?', back:'Stendhal — Realizm', note:'Gözlem, nesnellik, sanatçının kişiliğini gizlemesi.' },
+      { id:'f57', deck:'İlkler-Akım', front:'Türk edebiyatında ilk köy romanı?', back:'Karabibik (Nabizade Nazım, 1890)', note:'Antalya’nın Kaş ilçesine bağlı Beymelek köyünde geçer.' },
+      { id:'f58', deck:'İlkler-Akım', front:'Mehmet Akif’in İstiklal Marşı hangi kitabındadır?', back:'Hiçbirinde! (Safahat’ta YOKTUR)', note:'“O benim değil, milletimin malıdır” diyerek Safahat’a almamıştır.' },
+      { id:'f59', deck:'İlkler-Akım', front:'Yahya Kemal’in hece ölçüsüyle yazdığı tek şiir?', back:'Ok', note:'Diğer tüm şiirlerini aruz ölçüsüyle yazmıştır.' },
+      { id:'f60', deck:'İlkler-Akım', front:'Servet-i Fünûn dergisinin 1901’de kapatılmasına yol açan çeviri makale?', back:'Edebiyat ve Hukuk (Hüseyin Cahit Yalçın)', note:'Fransızcadan çevrilen bu makale sonrası topluluk dağılmıştır.' }
+    ];
+
+    /* ============================================================
+       6. ÖZGÜN SORU BANKASI (60 SORU — A–E, AÇIKLAMALI)
+       Her konudan tam 24'lük denemeyi oluşturacak kadar dengeli!
+    ============================================================ */
+    const QUESTIONS = [
+      // --- ANLAM BİLGİSİ (6+ soru = 8 soru) ---
+      { id:'q1', topic:'Anlam Bilgisi',
+        passage:'Modern kentlerde insanın zamanla kurduğu ilişki, yalnızca takvim yapraklarını koparmaktan ibaret değildir; telaşın içinde nefes alacak küçücük boşluklar açabilmek asıl meseledir.',
+        stem:'Bu cümlede geçen “nefes alacak küçücük boşluklar açabilmek” sözüyle anlatılmak istenen aşağıdakilerden hangisidir?',
+        opts:['Kent yaşamının gürültüsünden tamamen uzaklaşarak kıra yerleşmek','Yoğun gündelik koşuşturma içinde zihinsel dinlenme ve durma anları yaratmak','Çalışma saatlerini kısaltıp mesleki sorumlulukları başkalarına devretmek','Geçmişe duyulan özlemi sanatsal üretim yoluyla dışa vurmak','Zaman kavramını bütünüyle reddederek plansız bir hayat sürmek'],
+        ans:1, exp:'Bağlamda “telaşın içinde nefes alacak boşluk” ifadesi, günlük yoğunluktan tamamen kaçmayı değil, onun içinde kısa dinlenme ve soluklanma fırsatları oluşturmayı anlatır.' },
+      { id:'q2', topic:'Anlam Bilgisi',
+        passage:'I. Romanı bitirdiğinde eleştirmenler onu alışıldık kalıpların dışına çıktığı için alkışladı.\nII. Yazar, önceki yapıtlarındaki ağır üslubu bırakarak okurla daha sıcak bir bağ kurdu.\nIII. Bu değişim, yalnızca okur sayısını artırmakla kalmadı; genç kalemlere de cesaret verdi.',
+        stem:'Numaralanmış cümlelerle ilgili aşağıdakilerden hangisi söylenemez?',
+        opts:['I. cümlede bir gerekçe (neden–sonuç) ilişkisi vardır.','II. cümlede karşılaştırma yapılmıştır.','III. cümlede aşamalı bir durum söz konusudur.','I. cümlede yazarın özgünlüğü vurgulanmıştır.','III. cümlede olumlu bir etkilenmeden söz edilmiştir.'],
+        ans:2, exp:'III. cümlede “giderek, zamanla, gün geçtikçe” gibi kademeli değişim bildiren aşamalı bir durum yoktur; yalnızca “yalnızca… değil… de” bağlacıyla ekleme (çok yönlü etki) yapılmıştır.' },
+      { id:'q3', topic:'Anlam Bilgisi',
+        passage:'Bir çevirmenin başarısı, kaynak metindeki her sözcüğü sözlükteki ilk karşılığıyla aktarmasına değil; o metnin taşıdığı duygu yükünü, ritmini ve kültürel çağrışımlarını hedef dilde yeniden nefes alır hâle getirmesine bağlıdır. Aksi durumda ortaya çıkan metin, iskeleti sağlam ama ruhu eksik bir kopyadan öteye geçemez.',
+        stem:'Bu parçadan hareketle iyi bir çevirmenle ilgili aşağıdakilerden hangisi söylenebilir?',
+        opts:['Kaynak metni tamamen değiştirip bağımsız bir eser ortaya koymalıdır.','Sözcüklerin birebir karşılığını kullanmayı estetik kaygının önünde tutmalıdır.','Özgün metnin biçim ve anlam ruhunu hedef dilde canlı biçimde yeniden kurmalıdır.','Yalnızca kendi kültüründeki deyimlere yer vererek yabancı öğeleri silmelidir.','Metnin ritmini korumak için olay örgüsünü kısaltmaktan çekinmemelidir.'],
+        ans:2, exp:'Metin “duygu yükünü, ritmini ve kültürel çağrışımlarını hedef dilde yeniden nefes alır hâle getirmek” diyerek C seçeneğini doğrudan destekler.' },
+      { id:'q4', topic:'Anlam Bilgisi',
+        passage:'Unutmak, çoğu zaman bir eksiklik ya da zihin zayıflığı gibi görülür. Oysa belleğin sağlıklı işleyebilmesi için gereksiz ayrıntıları süzgeçten geçirip elemesi şarttır. Her anıyı aynı canlılıkta saklayan bir zihin, bugüne odaklanmakta zorlanır ve geçmişin gürültüsü altında ezilir.',
+        stem:'Bu parçada asıl anlatılmak istenen düşünce aşağıdakilerden hangisidir?',
+        opts:['İnsan beyni yaşlandıkça geçmişe ait güzel anıları daha kolay hatırlar.','Unutmak, zihnin bugüne uyum sağlamasını kolaylaştıran gerekli bir işlevdir.','Güçlü bir hafızaya sahip olmak yaratıcı düşünmenin ön koşuludur.','Kötü anıların hatırlanmaması için bilinçli egzersizler yapılmalıdır.','Bellek eğitimi çocukluk döneminden itibaren başlatılmalıdır.'],
+        ans:1, exp:'Yazar, unutmanın eksiklik değil, belleğin gereksiz ayrıntıları eleyerek bugüne odaklanmasını sağlayan gerekli bir mekanizma olduğunu savunuyor.' },
+      { id:'q5', topic:'Anlam Bilgisi',
+        passage:'Teknoloji tarihini yalnızca makinelerin icadı olarak okumak eksiktir. Matbaa, telgraf ya da dijital ağlar; her biri insanın yalnızlığını, hatırlama biçimini ve otoriteyle kurduğu ilişkiyi kökten değiştirmiştir. Dolayısıyla bir buluşun asıl ölçüsü hızı değil, toplumun zihinsel haritasında açtığı yeni yollardır.',
+        stem:'Bu parçada aşağıdakilerin hangisine değinilmemiştir?',
+        opts:['Teknoloji tarihinin salt araç odaklı okunmasının yetersizliğine','İletişim araçlarının insanın bellek biçimini etkilediğine','Buluşların toplumsal algı ve düşünce düzenini dönüştürdüğüne','Bilimsel ilerlemenin her dönemde ekonomik eşitsizlik yarattığına','Bir icadın değerinin hızından çok etkisinde aranması gerektiğine'],
+        ans:3, exp:'Parçada ekonomik eşitsizlikten hiç söz edilmemiştir; diğer dört yargı metinde doğrudan yer almaktadır.' },
+      { id:'q6', topic:'Anlam Bilgisi',
+        passage:'Sanat eserinin değeri, ilk yayımlandığı gün gördüğü gürültülü alkışla ölçülmez. Asıl sınav, moda akımlarının tozu dindikten sonra eserin hâlâ yeni bir okura dokunabilmesidir. Zamanın süzgecinden geçemeyen parlak cümleler, yalnızca kendi çağının dekoru olarak kalır.',
+        stem:'Bu parçanın anlatımında aşağıdakilerden hangisi ağır basmaktadır?',
+        opts:['Öyküleme','Betimleme','Tartışma','Tanımlama','Sayısal verilerden yararlanma'],
+        ans:2, exp:'Yazar yaygın bir ölçüte (“ilk günkü alkış”) itiraz edip kendi görüşünü (“zamanın süzgeci”) savunduğu için tartışmacı anlatım ağır basmaktadır.' },
+      { id:'q7', topic:'Anlam Bilgisi',
+        passage:'“Dün gece yağan kar, şehrin bütün pürüzlerini beyaz bir sessizlikle örttü.”',
+        stem:'Bu cümlede “beyaz bir sessizlikle” söz öbeğiyle aşağıdakilerden hangisi sağlanmıştır?',
+        opts:['Eş anlamlı sözcüklerin tekrarıyla pekiştirme','Duyular arası aktarma (görme ve işitme)','Somutlama amacıyla atasözünden yararlanma','Dolaylama yoluyla kavramı gizleme','Karşıt kavramların çatışması'],
+        ans:1, exp:'“Beyaz” görme duyusuna, “sessizlik” işitme duyusuna aittir. Görmeye ait bir niteliğin işitme kavramına verilmesi duyular arası aktarmadır.' },
+      { id:'q8', topic:'Anlam Bilgisi',
+        passage:'Edebiyat dergileri, yalnızca yayımlanmış öykü ve şiirlerin vitrini değildir. Genç bir yazarın ilk cesur adımı, ustaların sert ama yapıcı eleştirisiyle orada buluşur. Bir bakıma dergiler, büyük kitapların sessizce mayalandığı mutfaklardır.',
+        stem:'Bu parçadaki “büyük kitapların sessizce mayalandığı mutfaklardır” benzetmesiyle dergilerin hangi yönü vurgulanmıştır?',
+        opts:['Okurlara ucuz ve hızlı eğlence sunması','Edebiyat dünyasının ticari rekabetini yönetmesi','Nitelikli eserlerin olgunlaşıp hazırlandığı üretim alanı olması','Yalnızca köklü sanatçıların eserlerine yer vermesi','Yayınevlerinin reklam kampanyalarını üstlenmesi'],
+        ans:2, exp:'“Mayalanmak” ve “mutfak” ifadeleri, dergilerin büyük eserlerin pişip olgunlaştığı bir hazırlık/üretim ortamı olduğunu vurgular.' },
+
+      // --- ŞİİR BİLGİSİ (5 soru) ---
+      { id:'q9', topic:'Şiir Bilgisi',
+        passage:'Gözlerim yollarda bekler dururum\nHer gelen yolcudan seni sorurum\nBir selâm gelse de gönlüm avunur\nSensiz geçen günü ömürden saymam',
+        stem:'Bu dörtlüğün ilk iki dizesindeki uyak ve redif aşağıdakilerin hangisinde doğru verilmiştir?',
+        opts:['-rum redif · -u tam uyak','-(u)rum redif · -or/-ur tam uyak','-rurum zengin uyak · redif yok','-um redif · -ur tam uyak','-urum redif · -r yarım uyak'],
+        ans:4, exp:'“dur-ur-um” ve “sor-ur-um” sözcüklerinde -ur (geniş zaman) ve -um (1. tekil kişi) ekleri görevce aynı olduğundan “-urum” rediftir. Köklerde kalan “dur-” ve “sor-” yalnızca “r” sesinde benzeştiği için yarım uyak vardır.' },
+      { id:'q10', topic:'Şiir Bilgisi',
+        passage:'Bre ağalar bre beyler\nÖlmeden bir dem sürelim\nGözümüze kara toprak\nDolmadan bir dem sürelim',
+        stem:'Bu dörtlüğün nazım şekli aşağıdakilerden hangisidir?',
+        opts:['Koşma','Mâni','Varsağı','Türkü','Destan'],
+        ans:2, exp:'8’li hece ölçüsüyle yazılması ve ilk dizedeki “Bre” ünlemiyle yiğitçe, meydan okuyan bir eda taşıması nedeniyle bu dörtlük varsağıdır.' },
+      { id:'q11', topic:'Şiir Bilgisi',
+        passage:'İçin için ağlar gurbette kalan\nSözleri gönlünde saklıdır yârin\nBir rüzgâr savurur yaprağı yoldan\nUmutları solmuş, kırılır yârin',
+        stem:'Bu dörtlüğün kafiye düzeni aşağıdakilerden hangisidir?',
+        opts:['Düz kafiye (aaaa)','Çapraz kafiye (abab)','Sarmal kafiye (abba)','Mâni tipi kafiye (aaxa)','Örüşük kafiye (aba bcb)'],
+        ans:1, exp:'kalan (a) – yârin (b) – yoldan (a) – yârin (b) biçiminde sıralandığı için çapraz kafiyedir.' },
+      { id:'q12', topic:'Şiir Bilgisi',
+        passage:'Çobanlar sürüsün yamaçta güder\nKavalın yankısı vadiye gider\nNe güzeldir kırda baharın tadı\nGüneş batarken de serinler rüzgâr',
+        stem:'İçeriği dikkate alındığında bu dizeler hangi şiir türüne örnektir?',
+        opts:['Epik','Satirik','Pastoral','Didaktik','Dramatik'],
+        ans:2, exp:'Çoban, sürü, kaval, vadi ve kır yaşamını betimleyen şiirlere pastoral şiir denir.' },
+      { id:'q13', topic:'Şiir Bilgisi',
+        stem:'Aşağıdakilerden hangisi nazım biçimiyle ilgili bir özellik <u>değildir</u>?',
+        opts:['Hece veya aruz ölçüsüyle yazılması','Beyit ya da dörtlük biriminden oluşması','Kafiye şemasının belirli bir düzene dayanması','Duygu ve konunun övgü ya da yergi üzerine kurulması','Bent sayısının sabit ya da değişken olması'],
+        ans:3, exp:'Konu (övgü, yergi, aşk, ölüm) nazım <em>türünü</em> belirler; nazım <em>şekli</em> (biçimi) ise birim, ölçü ve uyak düzeniyle ilgilidir.' },
+
+      // --- SÖZ SANATLARI (4 soru) ---
+      { id:'q14', topic:'Söz Sanatları',
+        passage:'Sular mı yandı, neden tunca benziyor mermer?\n(Ahmet Haşim)',
+        stem:'Bu dizede şairin başvurduğu başlıca edebî sanat aşağıdakilerden hangisidir?',
+        opts:['İrsal-i mesel','Tevriye','Tecahül-i arif','Kinaye','Telmih'],
+        ans:2, exp:'Şair, akşam güneşinin kızıllığından dolayı mermerin tunca benzediğini bildiği hâlde bilmezlikten gelip “sular mı yandı?” diye sormaktadır (tecahül-i arif).' },
+      { id:'q15', topic:'Söz Sanatları',
+        stem:'Aşağıdaki dizelerin hangisinde <u>hüsn-i talil</u> (güzel nedene bağlama) sanatı vardır?',
+        opts:['Sen geldin diye güller açtı bahçede, bülbüller sustu.','Ağlarım hatıra geldikçe gülüştüklerimiz.','Koca bir şehir uyandı birden güneşin ilk ışığıyla.','Gözleri yıldız gibi parlıyordu karanlık odada.','Bu dünya fânidir, baki kalan ancak bir hoş sadâdır.'],
+        ans:0, exp:'Güllerin açması gibi doğal bir olayın sevgilinin gelişi gibi güzel ama gerçek dışı bir nedene bağlanması hüsn-i talil sanatıdır.' },
+      { id:'q16', topic:'Söz Sanatları',
+        passage:'“Hattatlar bu gece bütün İstanbul’u okuyor;\nMasada açık duran Safahat’ın kokusu odaya sinmiş.”',
+        stem:'Bu dizelerde geçen “İstanbul’u” sözcüğünde kullanılan söz sanatı aşağıdakilerden hangisidir?',
+        opts:['Açık istiare','Mecaz-ı mürsel','Kinaye','Teşbih-i beliğ','Tezat'],
+        ans:1, exp:'“İstanbul” sözcüğüyle benzetme amacı olmadan şehirdeki insanlar / İstanbullular (ya da şehirdeki yazılar/eserler) kastedildiği için ad aktarması (mecaz-ı mürsel) vardır.' },
+      { id:'q17', topic:'Söz Sanatları',
+        passage:'“Ey benim sarı tamburam\nSen ne için inilersin?\n— İçim oyuk, derdim büyük\nBen onunçün inilerim.”',
+        stem:'Bu dizelerde tamburanın konuşturulmasıyla aşağıdaki söz sanatlarından hangisi yapılmıştır?',
+        opts:['Tevriye','Kinaye','İntak','Telmih','İrsal-i mesel'],
+        ans:2, exp:'İnsan dışındaki bir varlığın (sarı tambura) insan gibi konuşturulması intak sanatıdır. Her intak aynı zamanda kişileştirme (teşhis) içerir.' },
+
+      // --- NESİR BİLGİSİ (4 soru) ---
+      { id:'q18', topic:'Nesir Bilgisi',
+        stem:'Bir yazarın herhangi bir konudaki kişisel görüşlerini kanıtlama kaygısı gütmeden, kendisiyle konuşuyormuş gibi içten ve özgür bir üslupla kaleme aldığı öğretici metin türü aşağıdakilerden hangisidir?',
+        opts:['Makale','Deneme','Biyografi','Röportaj','Nutuk'],
+        ans:1, exp:'Kanıtlama zorunluluğu olmayan, “ben” merkezli ve içten anlatımlı tür denemedir. Makalede kanıtlama ve nesnellik esastır.' },
+      { id:'q19', topic:'Nesir Bilgisi',
+        passage:'“Odanın loş ışığı duvardaki eski saate vuruyor. Masanın başında oturan adam gözlüğünü çıkarıp parmaklarını şakaklarına bastırıyor. Dışarıdan tramvayın uzayan sesi duyuluyor.”',
+        stem:'Bu parçada kullanılan bakış açısı aşağıdakilerden hangisidir?',
+        opts:['Kahraman (1. kişi) bakış açısı','Hâkim (ilâhî) bakış açısı','Gözlemci (müşahit) bakış açısı','İç monolog tekniği','Bilinç akışı tekniği'],
+        ans:2, exp:'Anlatıcı yalnızca dışarıdan görülebilen ve duyulabilen ayrıntıları bir kamera gibi aktarmış; karakterin iç dünyasına veya geçmişine girmemiştir.' },
+      { id:'q20', topic:'Nesir Bilgisi',
+        stem:'Bir romanda, kahramanın zihninden geçen çağrışımların dil bilgisi kurallarına ve mantık sırasına bağlı kalınmaksızın dağınık biçimde aktarılması tekniğine ne ad verilir?',
+        opts:['İç çözümleme','Geriye dönüş','Bilinç akışı','Pastiş','Leitmotif'],
+        ans:2, exp:'Dil bilgisi ve mantık bağı gevşemiş, sıçramalı zihin çağrışımları bilinç akışı tekniğinin belirleyici özelliğidir.' },
+      { id:'q21', topic:'Nesir Bilgisi',
+        stem:'Aşağıdakilerden hangisi “olay çevresinde oluşan anlatmaya bağlı metinler” arasında yer <u>almaz</u>?',
+        opts:['Mesnevi','Destan','Halk hikâyesi','Fıkra (köşe yazısı)','Manzum hikâye'],
+        ans:3, exp:'Fıkra (köşe yazısı) güncel konuları işleyen bir öğretici (gazete çevresinde oluşan) metin türüdür; olay çevresinde kurmaca metin değildir.' },
+
+      // --- İSLAMİYET ÖNCESİ / GEÇİŞ (3 soru) ---
+      { id:'q22', topic:'İslamiyet Öncesi / Geçiş',
+        stem:'Türk edebiyatında ilk mesnevi, ilk siyasetname ve aruz ölçüsünün kullanıldığı ilk eser olan <em>Kutadgu Bilig</em>’de “akıl” kavramını temsil eden sembolik kahraman aşağıdakilerden hangisidir?',
+        opts:['Kün Togdı','Ay Toldı','Ögdülmiş','Odgurmış','Yollug Tigin'],
+        ans:2, exp:'Kün Togdı (adalet/töre), Ay Toldı (mutluluk/devlet), Ögdülmiş (akıl), Odgurmış (akıbet/hayatın sonu). Yollug Tigin ise Orhun Yazıtları’nın yazarıdır.' },
+      { id:'q23', topic:'İslamiyet Öncesi / Geçiş',
+        stem:'Kaşgarlı Mahmud tarafından 1072–1074 yılları arasında kaleme alınan <em>Divânu Lugâti’t-Türk</em>’ün en temel yazılış amacı aşağıdakilerden hangisidir?',
+        opts:['İslami tasavvuf ilkelerini göçebe boylara öğretmek','Araplara Türkçeyi öğretmek ve Türkçenin zenginliğini kanıtlamak','Karahanlı hükümdarına devlet yönetimi hakkında öğüt vermek','Anadolu’daki şairlerin hayat hikâyelerini toplamak','Köktürk alfabesinin kullanımını yeniden yaygınlaştırmak'],
+        ans:1, exp:'Eser Arapça yazılmış ilk Türkçe sözlük ve dil bilgisidir; Araplara Türkçe öğretmek amacıyla Abbasi halifesine sunulmuştur.' },
+      { id:'q24', topic:'İslamiyet Öncesi / Geçiş',
+        stem:'İslamiyet öncesi sözlü edebiyat dönemindeki “koşuk, sagu, sav” ürünlerinin halk edebiyatındaki doğru karşılıkları aşağıdakilerden hangisidir?',
+        opts:['Mâni – Türkü – Bilmece','Koşma – Ağıt – Atasözü','Varsağı – İlahi – Tekerleme','Destan – Nefes – Deyim','Semai – Şathiye – Fıkra'],
+        ans:1, exp:'Koşuk → Koşma (aşk/doğa), Sagu → Ağıt (yas/ölüm; Divan’da mersiye), Sav → Atasözü.' },
+
+      // --- HALK EDEBİYATI (3 soru) ---
+      { id:'q25', topic:'Halk Edebiyatı',
+        stem:'Yalnızca hece ölçüsüyle şiirler söyleyen, hiç aruz kullanmayan, aşk ve doğayı duru bir Türkçeyle işleyip güzellemeleriyle öne çıkan 17. yüzyıl âşık edebiyatı sanatçısı aşağıdakilerden hangisidir?',
+        opts:['Gevherî','Âşık Ömer','Karacaoğlan','Bayburtlu Zihnî','Dertli'],
+        ans:2, exp:'Karacaoğlan 17. yüzyılın en güçlü halk şairidir ve hiç aruz ölçüsü kullanmamıştır. Diğer şıklar aruzla da yazan kalem şairlerindendir.' },
+      { id:'q26', topic:'Halk Edebiyatı',
+        stem:'Tekke–tasavvuf edebiyatında görünürde inançla alay ediyor ya da saçma konuşuyor gibi duran, ancak derininde tasavvufi anlamlar barındıran nazım türü ve en önemli temsilcisi hangisidir?',
+        opts:['Devriye – Yunus Emre','Şathiye – Kaygusuz Abdal','Nutuk – Pir Sultan Abdal','Nefes – Eşrefoğlu Rûmî','İlâhi – Dadaloğlu'],
+        ans:1, exp:'Mizahi, görünürde aykırı ama simgesel tasavvuf şiirleri şathiyedir; en ünlü ustası Kaygusuz Abdal’dır.' },
+      { id:'q27', topic:'Halk Edebiyatı',
+        stem:'Âşıkların şiirlerini kaydettikleri, genellikle deri kaplı ve aşağıdan yukarı doğru açılan geleneksel defterlere ne ad verilir?',
+        opts:['Hamse','Tezkire','Cönk','Lugat','Mecmua-i Resail'],
+        ans:2, exp:'Halk şairlerinin şiir defterine “cönk” (biçiminden dolayı sığır dili) denir.' },
+
+      // --- DİVAN EDEBİYATI (8 soru — 24'lük denemede 4 soru buradan!) ---
+      { id:'q28', topic:'Divan Edebiyatı',
+        stem:'Türklerin Divan edebiyatına kazandırdığı iki nazım şekli aşağıdakilerin hangisinde birlikte verilmiştir?',
+        opts:['Gazel – Kaside','Rubai – Mesnevi','Tuyuğ – Şarkı','Müstezat – Kıt’a','Terkib-i Bent – Terci-i Bent'],
+        ans:2, exp:'Tuyuğ (rubaiye benzeyen tek dörtlük, fâilâtün×3) ve Şarkı (bestelenmek için bentlerle yazılan, nakaratlı) Türklerin Divan edebiyatına armağanıdır.' },
+      { id:'q29', topic:'Divan Edebiyatı',
+        stem:'Kasidede şairin kendi şairlik gücünü ve sanatını abartılı bir dille övdüğü bölüm aşağıdakilerden hangisidir?',
+        opts:['Nesib (Teşbib)','Girizgâh','Methiye','Fahriye','Dua'],
+        ans:3, exp:'Fahriye şairin kendini övdüğü bölümdür. Methiye kasidenin sunulduğu kişiyi över; nesib giriş betimlemesidir.' },
+      { id:'q30', topic:'Divan Edebiyatı',
+        stem:'16. yüzyılda yaşamış, “Sultânü’ş-Şuarâ” unvanını almış, hiç mesnevi yazmamış, rindâne gazelleri ve Kanunî Mersiyesi ile tanınmış divan şairi aşağıdakilerden hangisidir?',
+        opts:['Fuzûlî','Bâkî','Nef’î','Nâbî','Nedim'],
+        ans:1, exp:'Bâkî (16. yy), din dışı ve dünyevi konulu rindâne gazelleri ile ünlüdür; hiç mesnevi yazmamıştır ve Kanunî Mersiyesi’ni terkib-i bent biçiminde yazmıştır.' },
+      { id:'q31', topic:'Divan Edebiyatı',
+        stem:'17. yüzyılda öğüt verici (hikemî) tarzın öncüsü olan, oğlu Ebulhayr için <em>Hayriyye</em>’yi yazan divan şairi aşağıdakilerden hangisidir?',
+        opts:['Nef’î','Nâbî','Neşâtî','Nailî','Şeyh Galib'],
+        ans:1, exp:'Nâbî, hikemî (didaktik, atasözüne yakın) şiirin ustasıdır; Hayriyye, Hayrâbâd ve Tuhfetü’l-Harameyn başlıca eserleridir.' },
+      { id:'q32', topic:'Divan Edebiyatı',
+        stem:'18. yüzyılda Sebk-i Hindî akımının en büyük temsilcisi olarak kabul edilen ve Nâbî’nin <em>Hayrâbâd</em>’ından daha güzelini yazabileceğini göstermek için <em>Hüsn ü Aşk</em>’ı kaleme alan şair kimdir?',
+        opts:['Nedim','Şeyh Galib','Sünbülzâde Vehbî','Enderunlu Fâzıl','Keçecizâde İzzet Molla'],
+        ans:1, exp:'Şeyh Galib, Divan edebiyatının son büyük şairi olup tasavvufi-sembolik mesnevisi Hüsn ü Aşk’ı 26 yaşında yazmıştır.' },
+      { id:'q33', topic:'Divan Edebiyatı',
+        stem:'“Bir eşek boynuz umarken kulağından olur” özünü işleyen 126 beyitlik <em>Harname</em> mesnevisi aşağıdaki şairlerden hangisinindir?',
+        opts:['Ahmedî','Şeyhî','Gülşehrî','Âşık Paşa','Necâtî'],
+        ans:1, exp:'15. yüzyıl şairi Şeyhî, kendisine verilen timar köyüne giderken saldırıya uğramasını hicvederek ilk fabl/hiciv mesnevisi Harname’yi yazmıştır.' },
+      { id:'q34', topic:'Divan Edebiyatı',
+        stem:'Aşağıdaki divan edebiyatı sanatçı–eser eşleştirmelerinden hangisi <u>yanlıştır</u>?',
+        opts:['Sinan Paşa – Tazarrunâme','Fuzûlî – Şikâyetnâme','Ali Şîr Nevâî – Mecâlisü’n-Nefâis','Kâtip Çelebi – Seyahatnâme','Nef’î – Sihâm-ı Kazâ'],
+        ans:3, exp:'Seyahatnâme <strong>Evliya Çelebi</strong>’nindir. Kâtip Çelebi’nin başlıca eserleri Keşfü’z-Zünûn ve Cihânnümâ’dır.' },
+      { id:'q35', topic:'Divan Edebiyatı',
+        stem:'Terkib-i bent ve terci-i bent arasındaki temel biçimsel fark aşağıdakilerden hangisidir?',
+        opts:['Biri beyitlerle, diğeri dörtlüklerle kurulur.','Terkib-i bentte vasıta beyti değişir; terci-i bentte aynen tekrarlanır.','Terkib-i bent yalnızca heceyle yazılır.','Terci-i bentte kafiye bulunmaz.','Terkib-i bentte mahlas kullanılmaz.'],
+        ans:1, exp:'İkisi de bentlerle (hane + vasıta) kurulur. Terkib-i bentte her bendin vasıta beyti değişirken, terci-i bentte tüm bentlerde vasıta beyti aynen yinelenir.' },
+
+      // --- TANZİMAT (4 soru) ---
+      { id:'q36', topic:'Tanzimat',
+        stem:'Aşağıdaki eserlerden hangisi Türk edebiyatının ilk <u>yerli tiyatro</u> eseri olup görücü usulüyle evlenme geleneğini mizahi bir dille eleştirir?',
+        opts:['Vatan yahut Silistre','Şair Evlenmesi','Zavallı Çocuk','Akif Bey','İçli Kız'],
+        ans:1, exp:'Şinasi’nin 1860’ta yazdığı tek perdelik komedi <em>Şair Evlenmesi</em> ilk yerli tiyatrodur. İlk sahnelenen ise Namık Kemal’in <em>Vatan yahut Silistre</em>’sidir.' },
+      { id:'q37', topic:'Tanzimat',
+        stem:'Tanzimat II. Dönem’de “kulak için kafiye” anlayışını savunarak Muallim Naci ile <em>Abes–Muktebes</em> tartışmasına giren ve ilk realist roman <em>Araba Sevdası</em>’nı yazan sanatçı kimdir?',
+        opts:['Samipaşazade Sezai','Abdülhak Hâmit Tarhan','Recaizade Mahmut Ekrem','Nabizade Nazım','Ahmet Mithat Efendi'],
+        ans:2, exp:'Recaizade Mahmut Ekrem “Üstat” olarak bilinir; Araba Sevdası’nda (Bihruz Bey) yanlış Batılılaşmayı realist gözlemle anlatmıştır.' },
+      { id:'q38', topic:'Tanzimat',
+        stem:'Türk edebiyatındaki ilk köy romanı olan <em>Karabibik</em> ile ilk psikolojik ve natüralist roman denemesi kabul edilen <em>Zehra</em>’nın yazarı aşağıdakilerden hangisidir?',
+        opts:['Şemsettin Sami','Nabizade Nazım','Namık Kemal','Ziya Paşa','Ahmet Vefik Paşa'],
+        ans:1, exp:'Nabizade Nazım, Antalya’nın Beymelek köyünde geçen <em>Karabibik</em>’i ve kıskançlık temasını işleyen <em>Zehra</em>’yı yazmıştır.' },
+      { id:'q39', topic:'Tanzimat',
+        stem:'Tanzimat I. Dönem edebiyatçılarıyla ilgili aşağıdakilerden hangisi <u>söylenemez</u>?',
+        opts:['“Sanat toplum içindir” anlayışı benimsenmiştir.','Gazete, halkı eğitmenin en etkili aracı görülmüştür.','Biçimde eski nazım şekilleri (gazel, kaside) korunmuştur.','Siyasi baskı nedeniyle vatan ve hürriyet temaları bütünüyle terk edilmiştir.','Romanlarda çoğunlukla Romantizm akımının etkisi görülür.'],
+        ans:3, exp:'Vatan ve hürriyet temalarının bırakılıp bireysel konulara dönülmesi <strong>Tanzimat II. Dönem</strong>’in özelliğidir (istibdat dönemi).' },
+
+      // --- SERVETİFÜNUN / FECRİÂTİ (4 soru) ---
+      { id:'q40', topic:'Servetifünun / Fecriâti',
+        stem:'Tevfik Fikret’in çocuklara yönelik olarak ve <u>hece ölçüsüyle</u> yazdığı tek şiir kitabı aşağıdakilerden hangisidir?',
+        opts:['Rübâb-ı Şikeste','Haluk’un Defteri','Şermin','Sis','Tarih-i Kadim'],
+        ans:2, exp:'Tevfik Fikret tüm diğer şiirlerini aruzla yazmış, yalnızca çocuklar için hazırladığı <em>Şermin</em>’de hece ölçüsünü kullanmıştır.' },
+      { id:'q41', topic:'Servetifünun / Fecriâti',
+        stem:'<em>Mai ve Siyah</em>’ta Ahmet Cemil’in hayal–hakikat çatışmasını, <em>Aşk-ı Memnu</em>’da ise yasak aşkı işleyerek Batılı anlamda ilk olgun Türk romanlarını veren sanatçı kimdir?',
+        opts:['Mehmet Rauf','Halit Ziya Uşaklıgil','Hüseyin Cahit Yalçın','Ahmet Hikmet Müftüoğlu','Hüseyin Rahmi Gürpınar'],
+        ans:1, exp:'Halit Ziya Uşaklıgil, Servetifünun döneminin en büyük romancısıdır; Realizm ve Natüralizmi teknik ustalıkla uygulamıştır.' },
+      { id:'q42', topic:'Servetifünun / Fecriâti',
+        stem:'1909’da yayımladığı bildiriyle “Sanat şahsi ve muhteremdir.” ilkesini benimseyen Fecriâti topluluğunun dağıldıktan sonra da çizgisini sürdüren en güçlü şairi aşağıdakilerden hangisidir?',
+        opts:['Cenap Şahabettin','Ahmet Haşim','Refik Halit Karay','Yahya Kemal Beyatlı','Ali Canip Yöntem'],
+        ans:1, exp:'Ahmet Haşim (Piyale, Göl Saatleri), Sembolizm ve Empresyonizm’in Türk şiirindeki öncülerindendir.' },
+      { id:'q43', topic:'Servetifünun / Fecriâti',
+        stem:'Servetifünun döneminde yaşadığı hâlde topluluğa katılmayıp bağımsız kalan, sokağı ve İstanbul kenar mahallelerini Natüralizm etkisiyle romana taşıyan yazar aşağıdakilerden hangisidir?',
+        opts:['Ahmet Rasim','Hüseyin Rahmi Gürpınar','Süleyman Nazif','Celâl Sahir Erozan','Faik Âli Ozansoy'],
+        ans:1, exp:'Hüseyin Rahmi Gürpınar (Şıpsevdi, Mürebbiye, Kuyruklu Yıldız Altında Bir İzdivaç) “sokağı romana taşıyan yazar” olarak bilinir.' },
+
+      // --- MİLLÎ EDEBİYAT (3 soru) ---
+      { id:'q44', topic:'Millî Edebiyat',
+        stem:'1911’de Selânik’te <em>Genç Kalemler</em> dergisinde yayımlanan ve Millî Edebiyat’ın dil anlayışının bildirgesi sayılan <em>Yeni Lisan</em> makalesi kime aittir?',
+        opts:['Ziya Gökalp','Ömer Seyfettin','Ali Canip Yöntem','Mehmet Emin Yurdakul','Yusuf Akçura'],
+        ans:1, exp:'<em>Yeni Lisan</em> makalesi Ömer Seyfettin tarafından (imzasız ama onun kalemiyle) yayımlanmış, İstanbul Türkçesi esas alınmıştır.' },
+      { id:'q45', topic:'Millî Edebiyat',
+        stem:'Aşağıdaki yazar–eser–karakter eşleştirmelerinden hangisi <u>yanlıştır</u>?',
+        opts:['Yakup Kadri – Yaban – Ahmet Celal','Reşat Nuri – Çalıkuşu – Feride','Halide Edip – Sinekli Bakkal – Rabia','Mehmet Akif – Safahat – İstiklal Marşı','Yakup Kadri – Kiralık Konak – Seniha'],
+        ans:3, exp:'Mehmet Akif Ersoy, <strong>İstiklal Marşı</strong>’nı “millete armağan edildiği için” <em>Safahat</em> adlı eserine almamıştır.' },
+      { id:'q46', topic:'Millî Edebiyat',
+        stem:'Yahya Kemal Beyatlı’nın aruz ölçüsünden ayrılarak <u>hece ölçüsüyle</u> yazdığı tek şiiri aşağıdakilerden hangisidir?',
+        opts:['Sessiz Gemi','Süleymaniye’de Bayram Sabahı','Ok','Akıncı','Mehlika Sultan'],
+        ans:2, exp:'Yahya Kemal’in “Ok” dışındaki tüm şiirleri aruz ölçüsüyle kaleme alınmıştır.' },
+
+      // --- CUMHURİYET DÖNEMİ (6 soru) ---
+      { id:'q47', topic:'Cumhuriyet',
+        stem:'“Canlılık, samimiyet ve daima yenilik” sloganıyla 1928’de bir araya gelen Yedi Meşaleciler topluluğunun <u>tek hikâyecisi</u> aşağıdakilerden hangisidir?',
+        opts:['Ziya Osman Saba','Kenan Hulusi Koray','Yaşar Nabi Nayır','Cevdet Kudret Solok','Sabri Esat Siyavuşgil'],
+        ans:1, exp:'Yedi Meşaleciler’deki diğer altı isim şairlik yönüyle öne çıkarken Kenan Hulusi Koray korku/fantastik ögeler de barındıran hikâyeleriyle tek düzyazı/öykü yazarıdır.' },
+      { id:'q48', topic:'Cumhuriyet',
+        stem:'Ölçü, uyak ve şairaneliği reddedip sıradan insanı ve gündelik konuşma dilini şiire taşıyan, 1941’de ortak kitapla çıkış yapan topluluk ve kurucu üçlüsü aşağıdakilerden hangisidir?',
+        opts:['İkinci Yeni — Cemal Süreya, Turgut Uyar, Edip Cansever','Garip (I. Yeni) — Orhan Veli, Melih Cevdet, Oktay Rifat','Hisarcılar — İlhan Geçer, Mehmet Çınarlı, Munis Faik','Beş Hececiler — Faruk Nafiz, Yusuf Ziya, Orhan Seyfi','Maviciler — Attila İlhan, Ferit Edgü, Ahmet Oktay'],
+        ans:1, exp:'Garip (I. Yeni) hareketi 1941’de Orhan Veli Kanık, Melih Cevdet Anday ve Oktay Rifat tarafından başlatılmıştır.' },
+      { id:'q49', topic:'Cumhuriyet',
+        stem:'Bireyin zaman, rüya, musiki ve Doğu–Batı sentezi arasındaki sıkışmışlığını işleyen; <em>Huzur</em> ve <em>Saatleri Ayarlama Enstitüsü</em> romanlarıyla tanınan sanatçı kimdir?',
+        opts:['Peyami Safa','Ahmet Hamdi Tanpınar','Tarık Buğra','Abdülhak Şinasi Hisar','Samiha Ayverdi'],
+        ans:1, exp:'Mümtaz–Nuran (Huzur) ve Hayri İrdal–Halit Ayarcı (Saatleri Ayarlama Enstitüsü) Ahmet Hamdi Tanpınar’ın ölümsüz karakterleridir.' },
+      { id:'q50', topic:'Cumhuriyet',
+        stem:'İntihar eden arkadaşı Selim Işık’ın izini süren Turgut Özben üzerinden küçük burjuva aydınını ironi, üstkurmaca ve bilinç akışıyla eleştiren postmodern roman ve yazarı aşağıdakilerden hangisidir?',
+        opts:['Aylak Adam – Yusuf Atılgan','Tutunamayanlar – Oğuz Atay','Kara Kitap – Orhan Pamuk','Ölmeye Yatmak – Adalet Ağaoğlu','Puslu Kıtalar Atlası – İhsan Oktay Anar'],
+        ans:1, exp:'Oğuz Atay’ın 1972’de yayımlanan <em>Tutunamayanlar</em> romanı Türk postmodern edebiyatının dönüm noktasıdır.' },
+      { id:'q51', topic:'Cumhuriyet',
+        stem:'Olay örgüsünden çok gündelik kesitlere ve insan ruhunun anlık durumlarına odaklanan “durum (Çehov tarzı) öyküsü”nün Türk edebiyatındaki iki büyük temsilcisi aşağıdakilerden hangisidir?',
+        opts:['Ömer Seyfettin – Refik Halit Karay','Memduh Şevket Esendal – Sait Faik Abasıyanık','Sabahattin Ali – Orhan Kemal','Yakup Kadri – Halide Edip','Reşat Nuri – Kemal Tahir'],
+        ans:1, exp:'Durum öyküsünün öncüsü Memduh Şevket Esendal, en büyük ustası ise Burgazada hikâyeleriyle Sait Faik Abasıyanık’tır.' },
+      { id:'q52', topic:'Cumhuriyet',
+        stem:'Türk edebiyatında ilk <u>epik tiyatro</u> örneği kabul edilen <em>Keşanlı Ali Destanı</em>’nın yazarı kimdir?',
+        opts:['Turgut Özakman','Haldun Taner','Güngör Dilmen','Refik Erduran','Recep Bilginer'],
+        ans:1, exp:'Haldun Taner, Bertolt Brecht’in epik tiyatro anlayışını geleneksel Türk tiyatrosuyla birleştirerek <em>Keşanlı Ali Destanı</em>’nı yazmıştır.' },
+
+      // --- MASAL / DESTAN / TİYATRO (4 soru) ---
+      { id:'q53', topic:'Masal / Destan / Tiyatro',
+        stem:'Geleneksel Türk tiyatrosunda çevresi seyircilerle çevrili bir meydanda (palanga) oynanan, başlıca iki tipi <strong>Kavuklu</strong> ile <strong>Pişekâr</strong> olan ve dekor olarak yalnızca “Yeni Dünya” ile “Dükkan” kullanılan oyun aşağıdakilerden hangisidir?',
+        opts:['Karagöz','Orta Oyunu','Meddah','Köy Seyirlik Oyunu','Kukla'],
+        ans:1, exp:'Orta oyunu, gölge oyunu Karagöz’ün canlı oyuncularla meydana taşınmış biçimidir (Kavuklu ≈ Karagöz, Pişekâr ≈ Hacivat).' },
+      { id:'q54', topic:'Masal / Destan / Tiyatro',
+        stem:'Aşağıdaki doğal destan – millet eşleştirmelerinden hangisi <u>yanlıştır</u>?',
+        opts:['Kalevala – Fin','Nibelungen – Alman','Şehname – İran','İgor – İngiliz','Gılgamış – Sümer'],
+        ans:3, exp:'<em>İgor Destanı</em> <strong>Rus</strong> destanıdır. İngilizlerin ünlü doğal destanı <em>Beowulf</em>’tur.' },
+      { id:'q55', topic:'Masal / Destan / Tiyatro',
+        stem:'Yazarı belli olan ve “oluşum, yayılma, derleme” aşamalarından geçmeyen <u>yapay destan</u> örneklerinden biri aşağıdakilerden hangisidir?',
+        opts:['Ergenekon','Türeyiş','Oğuz Kağan','Üç Şehitler Destanı','Alp Er Tunga'],
+        ans:3, exp:'<em>Üç Şehitler Destanı</em> Fazıl Hüsnü Dağlarca’nın yazdığı bir yapay destandır; diğer dört şık Türk doğal destanlarıdır.' },
+      { id:'q56', topic:'Masal / Destan / Tiyatro',
+        stem:'Masal ve fabl türleriyle ilgili aşağıdaki bilgilerden hangisi <u>yanlıştır</u>?',
+        opts:['Masallar genellikle tekerleme (döşeme) bölümüyle başlar.','Fabllar çoğunlukla ders (ibret) verme amacıyla yazılır.','Masallarda zaman ve mekân belirsizdir, -miş’li geçmiş zaman hâkimdir.','Halk hikâyeleri gibi masallar da baştan sona nazım biçiminde yazılır.','Beydeba’nın Kelile ve Dimne’si önemli bir fabl örneğidir.'],
+        ans:3, exp:'Masallar <strong>mensur (düzyazı)</strong> metinlerdir; halk hikâyeleri ise nazım–nesir karışıktır.' },
+
+      // --- EDEBÎ AKIMLAR (4 soru — Her yıl 1 garanti!) ---
+      { id:'q57', topic:'Edebî Akımlar',
+        stem:'“İnsan karakterini yalnızca toplumsal çevre değil, <strong>soya çekim (kalıtım)</strong> ve fizyolojik özellikler de belirler. Sanatçı bir laboratuvar bilimcisi gibi deneysel gözlem yapmalıdır.” diyen edebî akım hangisidir?',
+        opts:['Romantizm','Natüralizm','Sembolizm','Klasisizm','Sürrealizm'],
+        ans:1, exp:'Determinizm, soya çekim ve deneysel roman ilkeleri <strong>Natüralizm</strong>’in (Émile Zola) temelidir.' },
+      { id:'q58', topic:'Edebî Akımlar',
+        stem:'“Şiirde kusursuz biçim, mermer gibi soğukkanlı bir işçilik ve dış dünyanın nesnel, fotoğrafik tasviri esastır.” görüşünü benimseyen ve Türk edebiyatında Tevfik Fikret ile Yahya Kemal’de etkisini gösteren akım hangisidir?',
+        opts:['Parnasizm','Dadaizm','Fütürizm','Sürrealizm','Empresyonizm'],
+        ans:0, exp:'Parnasizm, “şiirde realizm” olarak bilinir; biçim mükemmelliği ve nesnel tasvir üzerine kuruludur.' },
+      { id:'q59', topic:'Edebî Akımlar',
+        stem:'Rüyalar, bilinçaltı çağrışımları ve aklın denetiminden kurtulmuş “otomatik yazı” tekniğini edebiyata taşıyarak Freud’un psikanalizinden yararlanan akım aşağıdakilerden hangisidir?',
+        opts:['Klasisizm','Realizm','Sürrealizm','Parnasizm','Egzistansiyalizm'],
+        ans:2, exp:'André Breton öncülüğündeki Sürrealizm (Gerçeküstücülük), bilinçaltını ve rüyayı sanatın asıl kaynağı sayar.' },
+      { id:'q60', topic:'Edebî Akımlar',
+        stem:'Hız, makine, gürültü ve modern sanayi yaşamını yücelterek geleneksel şiir biçimini ve noktalama işaretlerini yıkan; Türk edebiyatında Nâzım Hikmet’i etkileyen akım aşağıdakilerden hangisidir?',
+        opts:['Fütürizm','Sembolizm','Klasisizm','Romantizm','Natüralizm'],
+        ans:0, exp:'Fütürizm (Gelecekçilik), Marinetti ve Mayakovski ile öne çıkar; Nâzım Hikmet’in serbest ve basamaklı şiirlerinde belirgin etki bırakmıştır.' }
+    ];
+
+    /* ============================================================
+       7. EŞLEŞTİRME OYUNU HAVUZLARI
+    ============================================================ */
+    const MATCH_POOLS = {
+      'work-author': [
+        ['Kutadgu Bilig', 'Yusuf Has Hacip'],
+        ['Divânu Lugâti’t-Türk', 'Kaşgarlı Mahmud'],
+        ['Harname', 'Şeyhî'],
+        ['Şikâyetnâme', 'Fuzûlî'],
+        ['Sihâm-ı Kazâ', 'Nef’î'],
+        ['Hayriyye', 'Nâbî'],
+        ['Hüsn ü Aşk', 'Şeyh Galib'],
+        ['Tazarrunâme', 'Sinan Paşa'],
+        ['Şair Evlenmesi', 'Şinasi'],
+        ['Araba Sevdası', 'Recaizade M. Ekrem'],
+        ['Karabibik', 'Nabizade Nazım'],
+        ['Eylül', 'Mehmet Rauf'],
+        ['Mai ve Siyah', 'Halit Ziya'],
+        ['Göl Saatleri', 'Ahmet Haşim'],
+        ['Şıpsevdi', 'Hüseyin Rahmi'],
+        ['Saatleri Ayarlama Enstitüsü', 'Ahmet Hamdi Tanpınar'],
+        ['Tutunamayanlar', 'Oğuz Atay'],
+        ['Keşanlı Ali Destanı', 'Haldun Taner'],
+        ['Kürk Mantolu Madonna', 'Sabahattin Ali'],
+        ['İnce Memed', 'Yaşar Kemal']
+      ],
+      'hero-work': [
+        ['Kün Togdı & Ögdülmiş', 'Kutadgu Bilig'],
+        ['Bihruz Bey & Periveş', 'Araba Sevdası'],
+        ['Suat, Süreyya & Necip', 'Eylül'],
+        ['Ali Bey & Mahpeyker', 'İntibah'],
+        ['Ahmet Cemil & Lâmia', 'Mai ve Siyah'],
+        ['Ahmet Celal', 'Yaban'],
+        ['Müştak Bey & Ziba Dudu', 'Şair Evlenmesi'],
+        ['Rabia & Peregrini', 'Sinekli Bakkal'],
+        ['Zebercet', 'Anayurt Oteli'],
+        ['Selim Işık & Turgut Özben', 'Tutunamayanlar'],
+        ['Raif Efendi & Maria Puder', 'Kürk Mantolu Madonna'],
+        ['Hayri İrdal', 'Saatleri Ayarlama Enstitüsü'],
+        ['Feride', 'Çalıkuşu'],
+        ['İslam Bey & Zekiye', 'Vatan yahut Silistre']
+      ],
+      'term-def': [
+        ['Klasisizm', 'Akıl, sağduyu ve Antik Yunan'],
+        ['Romantizm', 'Duygu, coşku ve iyi-kötü zıtlığı'],
+        ['Realizm', 'Gözlem ve nesnel ayna'],
+        ['Natüralizm', 'Soya çekim ve deneysel roman'],
+        ['Parnasizm', 'Şiirde kusursuz biçim ve tasvir'],
+        ['Sembolizm', 'Musiki, kapalı anlam, çağrışım'],
+        ['Sürrealizm', 'Bilinçaltı, rüya, otomatik yazı'],
+        ['Fütürizm', 'Hız, makine, serbest nazım'],
+        ['Tuyuğ', 'Türklerin kattığı fâilâtün dörtlük'],
+        ['Şathiye', 'Görünürde mizahi tasavvufi şiir'],
+        ['Tevriye', 'İki gerçek anlamı da kullanan sanat'],
+        ['Hüsn-i Talil', 'Olayı güzel/hayalî nedene bağlama']
+      ]
+    };
+
+    /* ============================================================
+       8. DURUM & LOCALSTORAGE YÖNETİMİ
+    ============================================================ */
+    const STORE_KEY = 'ayt_edebiyat_24_24_v1';
+    const DEFAULT_STATE = {
+      completedTopics: [],
+      cardStatus: {},      // id -> 'again' | 'hard' | 'known'
+      wrongIds: [],        // question ids
+      totalAnswered: 0,
+      totalCorrect: 0,
+      topicStats: {},      // topic -> { right, wrong }
+      history: [],         // { date, mode, score, total, net }
+      matchBest: {},       // mode -> bestSeconds
+      lastActiveDay: '',
+      streak: 0
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastActiveDay !== today) {
+        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = (state.lastActiveDay === yest) ? state.streak + 1 : 1;
+        state.lastActiveDay = today;
+      }
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) { /* storage disabled */ }
+      updateHeaderAndKPIs();
+    }
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      if (!confirm('Tüm çalışma ilerlemen, hata kutun ve deneme kayıtların sıfırlansın mı?')) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  
+    /* Tema Değiştirici */
+    (function initThemeToggle() {
+      const btn = document.getElementById("btn-theme-toggle");
+      if (!btn) return;
+      function syncIcon() {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.textContent = dark ? "☀️" : "🌙";
+      }
+      syncIcon();
+      btn.addEventListener("click", () => {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (dark) {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem("ayt_theme", "light"); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("ayt_theme", "dark"); } catch (e) {}
+        }
+        syncIcon();
+      });
+    })();
+
+    renderAll();
+    });
+
+    /* ============================================================
+       9. SEKME YÖNETİMİ
+    ============================================================ */
+    let currentTab = 'dashboard';
+    document.querySelectorAll('#main-nav .nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('#main-nav .nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+      if (tab === 'dashboard') updateHeaderAndKPIs();
+      if (tab === 'flashcards') renderCard();
+      if (tab === 'quiz') renderQuizHistory();
+      if (tab === 'match' && !matchState.active && !matchState.won) startMatchGame();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       10. DASHBOARD & ÖSYM GRAFİĞİ
+    ============================================================ */
+    let chartMode = 'total';
+    document.querySelectorAll('#chart-mode-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chartMode = btn.dataset.cmode;
+        document.querySelectorAll('#chart-mode-btns button').forEach(b => {
+          const active = b.dataset.cmode === chartMode;
+          b.className = active
+            ? 'px-2.5 py-1 rounded-md text-xs font-medium btn-primary'
+            : 'px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)]';
+        });
+        renderOsymChart();
+      });
+    });
+
+    function renderOsymChart() {
+      const container = document.getElementById('osym-chart');
+      const items = OSYM_DATA.map(d => {
+        const sum9 = d.counts.reduce((a, b) => a + b, 0);
+        const sum3 = d.counts[0] + d.counts[1] + d.counts[2];
+        let val = sum9;
+        let label = `${sum9} soru`;
+        if (chartMode === 'avg') { val = +(sum9 / 9).toFixed(2); label = `${val.toFixed(1)} / yıl`; }
+        if (chartMode === 'recent') { val = sum3; label = `${sum3} soru`; }
+        return { ...d, val, label };
+      }).sort((a, b) => b.val - a.val);
+
+      const maxVal = Math.max(...items.map(i => i.val), 1);
+      const colors = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
+
+      container.innerHTML = items.map((it, idx) => {
+        const pct = Math.max((it.val / maxVal) * 100, 3);
+        const color = it.tier === 'Tier 1' ? colors[0] : (it.tier === 'Tier 2' ? colors[1] : colors[2]);
+        const tierBadge = it.tier === 'Tier 1'
+          ? '<span class="badge-primary px-1.5 py-0.5 rounded text-xs">1. Öncelik</span>'
+          : (it.tier === 'Tier 2' ? '<span class="badge-warning px-1.5 py-0.5 rounded text-xs">2. Öncelik</span>' : '<span class="badge-neutral px-1.5 py-0.5 rounded text-xs">3. Öncelik</span>');
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-medium truncate">${it.topic}</span>
+                <span class="hidden sm:inline shrink-0">${tierBadge}</span>
+              </div>
+              <span class="font-bold tabular-nums shrink-0">${it.label}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--foreground) 8%, transparent);">
+              <div class="h-full rounded-full progress-fill" style="width:${pct}%; background-color:${color};"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderOsymMatrix() {
+      const tbl = document.getElementById('osym-matrix-table');
+      const head = `<thead><tr class="border-b border-[var(--border)] text-left">
+        <th class="py-2 pr-3 font-semibold">Konu</th>
+        ${OSYM_YEARS.map(y => `<th class="py-2 px-1.5 text-center font-semibold tabular-nums">${y}</th>`).join('')}
+        <th class="py-2 pl-2 text-right font-semibold">Top.</th>
+      </tr></thead>`;
+      const body = OSYM_DATA.map(d => {
+        const total = d.counts.reduce((a, b) => a + b, 0);
+        return `<tr class="border-b border-[var(--card-border)]">
+          <td class="py-1.5 pr-3 font-medium">${d.topic}</td>
+          ${d.counts.map(c => `<td class="py-1.5 px-1.5 text-center tabular-nums ${c >= 3 ? 'font-bold text-[var(--primary)]' : (c === 0 ? 'text-[var(--muted-foreground)]' : '')}">${c === 0 ? '–' : c}</td>`).join('')}
+          <td class="py-1.5 pl-2 text-right font-bold tabular-nums">${total}</td>
+        </tr>`;
+      }).join('');
+      const totalsRow = `<tr class="font-bold">
+        <td class="pt-2 pr-3">Toplam</td>
+        ${OSYM_YEARS.map((_, i) => `<td class="pt-2 px-1.5 text-center tabular-nums">${OSYM_DATA.reduce((a, d) => a + d.counts[i], 0)}</td>`).join('')}
+        <td class="pt-2 pl-2 text-right tabular-nums">${OSYM_DATA.reduce((a, d) => a + d.counts.reduce((x, y) => x + y, 0), 0)}</td>
+      </tr>`;
+      tbl.innerHTML = head + '<tbody>' + body + totalsRow + '</tbody>';
+    }
+
+    function renderChecklist() {
+      const box = document.getElementById('priority-checklist');
+      const sorted = [...TOPICS].sort((a, b) => b.avg - a.avg);
+      box.innerHTML = sorted.map(t => {
+        const done = state.completedTopics.includes(t.id);
+        return `
+          <label class="surf-subtle p-3 flex items-center justify-between gap-3 cursor-pointer hover:border-[var(--primary)] transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTopic('${t.id}')" class="w-4 h-4 accent-[var(--primary)] shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-semibold truncate ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${t.title}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Ort. ${t.avg.toFixed(1)} soru/yıl</div>
+              </div>
+            </div>
+            <span class="shrink-0 ${t.high ? 'badge-primary' : 'badge-neutral'} px-2 py-0.5 rounded-full text-xs">${t.tags[0]}</span>
+          </label>`;
+      }).join('');
+      document.getElementById('checklist-summary').textContent = `${state.completedTopics.length} / ${TOPICS.length} tamamlandı`;
+    }
+
+    function toggleTopic(id) {
+      const idx = state.completedTopics.indexOf(id);
+      if (idx === -1) state.completedTopics.push(id);
+      else state.completedTopics.splice(idx, 1);
+      saveState();
+      renderChecklist();
+      renderNotes();
+    }
+
+    function updateHeaderAndKPIs() {
+      const mastered = Object.values(state.cardStatus).filter(v => v === 'known').length;
+      const topicRatio = state.completedTopics.length / TOPICS.length;
+      const cardRatio = mastered / FLASHCARDS.length;
+      const accRatio = state.totalAnswered > 0 ? (state.totalCorrect / state.totalAnswered) : 0;
+      const volumeFactor = Math.min(state.totalAnswered / 40, 1);
+      const readiness = Math.round((topicRatio * 0.4 + cardRatio * 0.25 + accRatio * volumeFactor * 0.35) * 100);
+
+      document.getElementById('hdr-pct').textContent = `%${readiness}`;
+      document.getElementById('kpi-readiness').textContent = `%${readiness}`;
+      document.getElementById('kpi-readiness-bar').style.width = `${readiness}%`;
+      document.getElementById('kpi-streak').textContent = `${state.streak} gün`;
+      document.getElementById('kpi-topics').textContent = `${state.completedTopics.length} / ${TOPICS.length}`;
+      document.getElementById('kpi-wrongs').textContent = state.wrongIds.length;
+      document.getElementById('setup-wrong-count').textContent = state.wrongIds.length;
+      document.getElementById('kpi-cards').textContent = mastered;
+      document.getElementById('fc-mastered-badge').textContent = `${mastered} / ${FLASHCARDS.length} öğrenildi`;
+
+      if (state.totalAnswered > 0) {
+        const acc = Math.round(accRatio * 100);
+        document.getElementById('kpi-accuracy').textContent = `%${acc}`;
+        document.getElementById('kpi-solved').textContent = `${state.totalCorrect} doğru / ${state.totalAnswered} soru`;
+      } else {
+        document.getElementById('kpi-accuracy').textContent = '—';
+        document.getElementById('kpi-solved').textContent = 'Henüz soru çözülmedi';
+      }
+
+      // Zayıf halkalar
+      const weakBox = document.getElementById('weak-areas-box');
+      const entries = Object.entries(state.topicStats)
+        .map(([topic, s]) => ({ topic, ...s, total: s.right + s.wrong, rate: s.right / (s.right + s.wrong) }))
+        .filter(e => e.total >= 1 && e.wrong > 0)
+        .sort((a, b) => a.rate - b.rate)
+        .slice(0, 4);
+
+      if (entries.length === 0) {
+        weakBox.innerHTML = `<div class="surf-subtle p-3 text-[var(--muted-foreground)] leading-relaxed">
+          ${state.totalAnswered > 0
+            ? 'Şu an zayıf bir konu görünmüyor! 24 soruluk tam denemeyle kendini sına.'
+            : 'Önerilen başlangıç: <strong>1. Divan Edebiyatı</strong>, <strong>2. Cumhuriyet</strong>, <strong>3. Anlam Bilgisi</strong>. Test çözdükçe zayıf konular burada listelenir.'}
+        </div>`;
+      } else {
+        weakBox.innerHTML = entries.map(e => `
+          <div class="surf-subtle p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold truncate">${e.topic}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${e.right} D · ${e.wrong} Y</div>
+            </div>
+            <button onclick="quickTopicQuiz('${e.topic.replace(/'/g, "\\'")}')" class="badge-error px-2 py-1 rounded-md text-xs font-semibold shrink-0">%${Math.round(e.rate * 100)} · Çöz</button>
+          </div>`).join('');
+      }
+    }
+
+    /* ============================================================
+       11. KONU ÖZETLERİ & İLKLER
+    ============================================================ */
+    let notesFilter = 'all';
+    let allNotesOpen = false;
+    document.getElementById('notes-search').addEventListener('input', renderNotes);
+    document.getElementById('btn-toggle-all-notes').addEventListener('click', () => {
+      allNotesOpen = !allNotesOpen;
+      document.getElementById('btn-toggle-all-notes').textContent = allNotesOpen ? 'Tümünü Kapat' : 'Tümünü Aç';
+      document.querySelectorAll('#notes-list details').forEach(d => d.open = allNotesOpen);
+    });
+    document.querySelectorAll('#notes-filter-chips button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        notesFilter = btn.dataset.nfilter;
+        document.querySelectorAll('#notes-filter-chips button').forEach(b => {
+          b.className = b.dataset.nfilter === notesFilter
+            ? 'px-2.5 py-1 rounded-full text-xs font-medium badge-primary'
+            : 'px-2.5 py-1 rounded-full text-xs font-medium badge-neutral';
+        });
+        renderNotes();
+      });
+    });
+
+    function renderIlkler() {
+      const tbl = document.getElementById('ilkler-table');
+      tbl.innerHTML = `<thead><tr class="border-b border-[var(--border)] text-left">
+        <th class="py-2 pr-3 font-semibold">İlk</th>
+        <th class="py-2 pr-3 font-semibold">Eser</th>
+        <th class="py-2 font-semibold">Sanatçı / Not</th>
+      </tr></thead><tbody>${ILKLER.map(r => `
+        <tr class="border-b border-[var(--card-border)]">
+          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${r[0]}</td>
+          <td class="py-2 pr-3 font-semibold">${r[1]}</td>
+          <td class="py-2">${r[2]}</td>
+        </tr>`).join('')}</tbody>`;
+    }
+
+    function renderNotes() {
+      const q = document.getElementById('notes-search').value.trim().toLowerCase();
+      const ilkSec = document.getElementById('ilkler-section');
+      const list = document.getElementById('notes-list');
+
+      if (notesFilter === 'ilkler') {
+        ilkSec.classList.remove('hidden');
+        list.classList.add('hidden');
+        return;
+      }
+      ilkSec.classList.toggle('hidden', !(q.length > 0 && ILKLER.some(r => r.join(' ').toLowerCase().includes(q))));
+      list.classList.remove('hidden');
+
+      const filtered = TOPICS.filter(t => {
+        if (notesFilter === 'high' && !t.high) return false;
+        if (notesFilter === 'todo' && state.completedTopics.includes(t.id)) return false;
+        if (q) {
+          const blob = (t.title + ' ' + t.summary.join(' ') + ' ' + t.tip).toLowerCase();
+          return blob.includes(q);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="surf-card p-6 text-center text-sm text-[var(--muted-foreground)]">Aramana uygun konu özeti bulunamadı.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((t, i) => {
+        const done = state.completedTopics.includes(t.id);
+        return `
+          <details class="surf-card overflow-hidden" ${i === 0 || q ? 'open' : ''}>
+            <summary class="p-4 flex items-center justify-between gap-3 hover:bg-[var(--secondary)] transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${done ? 'badge-success' : 'badge-primary'}">${done ? '✓' : i + 1}</span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-bold truncate">${t.title}</div>
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    ${t.tags.map(tag => `<span class="badge-neutral px-2 py-0.5 rounded-full text-xs">${tag}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <span class="chev text-[var(--muted-foreground)] shrink-0">▼</span>
+            </summary>
+            <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-[var(--card-border)] space-y-3">
+              <ul class="space-y-2 text-xs sm:text-sm leading-relaxed">
+                ${t.summary.map(s => `<li class="flex gap-2"><span class="text-[var(--primary)] font-bold">•</span><div>${s}</div></li>`).join('')}
+              </ul>
+              <div class="p-3 rounded-xl text-xs sm:text-sm leading-relaxed badge-warning">
+                <strong>24/24 İpucu:</strong> ${t.tip}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTopic('${t.id}')" class="w-4 h-4 accent-[var(--primary)]" />
+                  Bu konuyu tamamladım
+                </label>
+                <button onclick="switchToTopicQuizFromNote('${t.id}')" class="text-xs font-semibold text-[var(--link)] hover:underline">Bu konudan test çöz →</button>
+              </div>
+            </div>
+          </details>`;
+      }).join('');
+    }
+
+    function switchToTopicQuizFromNote(noteId) {
+      const map = {
+        't-anlam':'Anlam Bilgisi','t-siir':'Şiir Bilgisi','t-sanat':'Söz Sanatları','t-nesir':'Nesir Bilgisi',
+        't-islamiyet':'İslamiyet Öncesi / Geçiş','t-halk':'Halk Edebiyatı','t-divan':'Divan Edebiyatı',
+        't-tanzimat':'Tanzimat','t-servetifunun':'Servetifünun / Fecriâti','t-milli':'Millî Edebiyat',
+        't-cumhuriyet':'Cumhuriyet','t-tiyatro':'Masal / Destan / Tiyatro','t-masal':'Masal / Destan / Tiyatro','t-akim':'Edebî Akımlar'
+      };
+      quickTopicQuiz(map[noteId] || 'all');
+    }
+
+    /* ============================================================
+       12. YAZAR-ESER ATLASI
+    ============================================================ */
+    document.getElementById('author-search').addEventListener('input', renderAuthors);
+    document.getElementById('author-period').addEventListener('change', renderAuthors);
+    document.getElementById('author-freq').addEventListener('change', renderAuthors);
+
+    function renderAuthors() {
+      const q = document.getElementById('author-search').value.trim().toLowerCase();
+      const period = document.getElementById('author-period').value;
+      const freq = document.getElementById('author-freq').value;
+
+      const list = AUTHORS.filter(a => {
+        if (period !== 'all' && a.period !== period) return false;
+        if (freq !== 'all' && a.freq !== freq) return false;
+        if (q) {
+          return (a.name + ' ' + a.period + ' ' + a.badge + ' ' + a.works + ' ' + a.clue).toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById('authors-count').textContent = `${list.length} / ${AUTHORS.length} sanatçı gösteriliyor — dönem, eserler, kahramanlar ve ÖSYM ipuçları.`;
+      const grid = document.getElementById('authors-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="surf-card p-6 text-center text-sm text-[var(--muted-foreground)] md:col-span-2 lg:col-span-3">Eşleşen yazar veya eser bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(a => {
+        const fClass = a.freq === 'Çok Sık' ? 'badge-error' : (a.freq === 'Sık' ? 'badge-warning' : 'badge-neutral');
+        return `
+          <div class="surf-card p-4 flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-bold leading-snug">${a.name}</h3>
+                <div class="text-xs text-[var(--muted-foreground)]">${a.badge}</div>
+              </div>
+              <span class="${fClass} px-2 py-0.5 rounded-full text-xs font-medium shrink-0">${a.freq}</span>
+            </div>
+            <div class="surf-subtle p-2.5 text-xs leading-relaxed">
+              <div class="text-[var(--muted-foreground)] font-semibold mb-0.5">Temel Eserler</div>
+              <div class="font-medium">${a.works}</div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong class="text-[var(--foreground)]">İpucu:</strong> ${a.clue}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ============================================================
+       13. EZBER KARTLARI (FLASHCARDS)
+    ============================================================ */
+    let fcList = [...FLASHCARDS];
+    let fcIdx = 0;
+
+    document.getElementById('fc-deck').addEventListener('change', rebuildDeck);
+    document.getElementById('fc-only-unmastered').addEventListener('change', rebuildDeck);
+    document.getElementById('btn-fc-shuffle').addEventListener('click', () => {
+      fcList = shuffle([...fcList]);
+      fcIdx = 0;
+      renderCard();
+    });
+
+    function rebuildDeck() {
+      const deck = document.getElementById('fc-deck').value;
+      const onlyUn = document.getElementById('fc-only-unmastered').checked;
+      fcList = FLASHCARDS.filter(c => {
+        if (deck !== 'all' && c.deck !== deck) return false;
+        if (onlyUn && state.cardStatus[c.id] === 'known') return false;
+        return true;
+      });
+      fcIdx = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.remove('is-flipped');
+
+      if (fcList.length === 0) {
+        document.getElementById('fc-progress-text').textContent = '0 / 0';
+        document.getElementById('fc-progress-bar').style.width = '100%';
+        document.getElementById('fc-deck-tag').textContent = 'Tamamlandı';
+        document.getElementById('fc-front').textContent = 'Bu destedeki tüm kartları öğrendin! 🎉';
+        document.getElementById('fc-hint').textContent = 'Başka bir deste seç veya “Sadece öğrenmediklerim” kutusunu kapat.';
+        document.getElementById('fc-back').textContent = '';
+        document.getElementById('fc-note').textContent = '';
+        document.getElementById('fc-status-pill').textContent = 'Tebrikler';
+        document.getElementById('fc-status-pill').className = 'badge-success px-2 py-0.5 rounded-full';
+        return;
+      }
+
+      if (fcIdx >= fcList.length) fcIdx = 0;
+      if (fcIdx < 0) fcIdx = fcList.length - 1;
+      const c = fcList[fcIdx];
+      const st = state.cardStatus[c.id];
+
+      document.getElementById('fc-progress-text').textContent = `Kart ${fcIdx + 1} / ${fcList.length}`;
+      document.getElementById('fc-progress-bar').style.width = `${((fcIdx + 1) / fcList.length) * 100}%`;
+      document.getElementById('fc-deck-tag').textContent = c.deck;
+      document.getElementById('fc-front').textContent = c.front;
+      document.getElementById('fc-hint').textContent = 'Cevabı görmek için tıkla veya Boşluk tuşuna bas';
+      document.getElementById('fc-back').textContent = c.back;
+      document.getElementById('fc-note').textContent = c.note;
+
+      const pill = document.getElementById('fc-status-pill');
+      if (st === 'known') { pill.textContent = 'Öğrenildi'; pill.className = 'badge-success px-2 py-0.5 rounded-full'; }
+      else if (st === 'hard') { pill.textContent = 'Kararsızım'; pill.className = 'badge-warning px-2 py-0.5 rounded-full'; }
+      else if (st === 'again') { pill.textContent = 'Tekrar Edilecek'; pill.className = 'badge-error px-2 py-0.5 rounded-full'; }
+      else { pill.textContent = 'Yeni'; pill.className = 'badge-neutral px-2 py-0.5 rounded-full'; }
+    }
+
+    function flipCard() {
+      if (fcList.length === 0) return;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped');
+    }
+
+    function moveCard(delta) {
+      if (fcList.length === 0) return;
+      fcIdx = (fcIdx + delta + fcList.length) % fcList.length;
+      renderCard();
+    }
+
+    function rateCard(rating) {
+      if (fcList.length === 0) return;
+      const c = fcList[fcIdx];
+      state.cardStatus[c.id] = rating;
+      saveState();
+      if (document.getElementById('fc-only-unmastered').checked && rating === 'known') {
+        fcList = fcList.filter(x => x.id !== c.id);
+        renderCard();
+      } else {
+        moveCard(1);
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (currentTab !== 'flashcards') return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.key === '1') rateCard('again');
+      else if (e.key === '2') rateCard('hard');
+      else if (e.key === '3') rateCard('known');
+      else if (e.key === 'ArrowRight') moveCard(1);
+      else if (e.key === 'ArrowLeft') moveCard(-1);
+    });
+
+    /* ============================================================
+       14. SORU BANKASI & 24 SORULUK DENEME
+    ============================================================ */
+    let quiz = {
+      mode: 'topic',       // 'mock' | 'topic' | 'wrong'
+      questions: [],
+      answers: {},         // idx -> selected opt index
+      flagged: new Set(),
+      idx: 0,
+      instant: true,
+      timerSec: 0,
+      timerHandle: null
+    };
+
+    const MOCK_BLUEPRINT = [
+      ['Anlam Bilgisi', 6],
+      ['Şiir Bilgisi', 2],
+      ['Söz Sanatları', 1],
+      ['Nesir Bilgisi', 2],
+      ['İslamiyet Öncesi / Geçiş', 1],
+      ['Halk Edebiyatı', 1],
+      ['Divan Edebiyatı', 4],
+      ['Tanzimat', 1],
+      ['Servetifünun / Fecriâti', 1],
+      ['Millî Edebiyat', 1],
+      ['Cumhuriyet', 2],
+      ['Masal / Destan / Tiyatro', 1],
+      ['Edebî Akımlar', 1]
+    ];
+
+    function startFullMock() {
+      const picked = [];
+      MOCK_BLUEPRINT.forEach(([topic, need]) => {
+        const pool = shuffle(QUESTIONS.filter(q => q.topic === topic));
+        picked.push(...pool.slice(0, need));
+      });
+      switchTab('quiz');
+      launchQuiz('mock', picked, false, 25 * 60);
+    }
+
+    function startTopicQuiz() {
+      const topic = document.getElementById('quiz-topic').value;
+      const count = parseInt(document.getElementById('quiz-count').value, 10);
+      let pool = topic === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === topic);
+      pool = shuffle(pool).slice(0, count);
+      launchQuiz('topic', pool, true, 0);
+    }
+
+    function quickTopicQuiz(topic) {
+      switchTab('quiz');
+      const sel = document.getElementById('quiz-topic');
+      if ([...sel.options].some(o => o.value === topic)) sel.value = topic;
+      let pool = topic === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === topic);
+      launchQuiz('topic', shuffle(pool).slice(0, Math.min(10, pool.length)), true, 0);
+    }
+
+    function openWrongQuiz() {
+      switchTab('quiz');
+      const pool = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+      if (pool.length === 0) {
+        alert('Hata kutun şu an boş! Harika gidiyorsun. Önce konu testi veya 24 soruluk deneme çözebilirsin.');
+        return;
+      }
+      launchQuiz('wrong', shuffle(pool), true, 0);
+    }
+
+    function launchQuiz(mode, qs, instant, timerSec) {
+      clearInterval(quiz.timerHandle);
+      quiz = { mode, questions: qs, answers: {}, flagged: new Set(), idx: 0, instant, timerSec, timerHandle: null };
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      const badge = document.getElementById('q-mode-badge');
+      badge.textContent = mode === 'mock' ? '24’lük Tam Deneme' : (mode === 'wrong' ? 'Hata Kutusu' : 'Konu Testi');
+      badge.className = mode === 'wrong' ? 'badge-error px-2.5 py-1 rounded-full text-xs font-semibold' : 'badge-primary px-2.5 py-1 rounded-full text-xs font-semibold';
+
+      const timerEl = document.getElementById('q-timer');
+      if (timerSec > 0) {
+        timerEl.classList.remove('hidden');
+        updateTimerUI();
+        quiz.timerHandle = setInterval(() => {
+          quiz.timerSec--;
+          updateTimerUI();
+          if (quiz.timerSec <= 0) {
+            clearInterval(quiz.timerHandle);
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+      renderQuestion();
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(quiz.timerSec / 60)).padStart(2, '0');
+      const s = String(quiz.timerSec % 60).padStart(2, '0');
+      const el = document.getElementById('q-timer');
+      el.textContent = `${m}:${s}`;
+      el.style.color = quiz.timerSec < 120 ? 'var(--error)' : 'var(--foreground)';
+    }
+
+    function renderQuestion() {
+      const q = quiz.questions[quiz.idx];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      document.getElementById('q-counter').textContent = `${quiz.idx + 1} / ${quiz.questions.length}`;
+      document.getElementById('q-topic-badge').textContent = q.topic;
+
+      const passEl = document.getElementById('q-passage');
+      if (q.passage) {
+        passEl.textContent = q.passage;
+        passEl.classList.remove('hidden');
+      } else {
+        passEl.classList.add('hidden');
+      }
+      document.getElementById('q-stem').innerHTML = q.stem;
+
+      const chosen = quiz.answers[quiz.idx];
+      const revealed = quiz.instant && chosen !== undefined;
+
+      const optBox = document.getElementById('q-options');
+      optBox.innerHTML = q.opts.map((opt, i) => {
+        let cls = 'option-btn w-full px-4 py-3 rounded-xl flex items-start gap-3 text-xs sm:text-sm leading-relaxed';
+        if (revealed) {
+          if (i === q.ans) cls += ' opt-correct';
+          else if (i === chosen) cls += ' opt-wrong';
+        } else if (i === chosen) {
+          cls += ' opt-selected';
+        }
+        return `<button ${revealed ? 'disabled' : ''} onclick="selectOption(${i})" class="${cls}">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 surf-subtle">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('');
+
+      const expEl = document.getElementById('q-explanation');
+      if (revealed) {
+        const ok = chosen === q.ans;
+        expEl.classList.remove('hidden');
+        expEl.className = `rounded-xl p-4 text-xs sm:text-sm leading-relaxed space-y-1 ${ok ? 'badge-success' : 'badge-error'}`;
+        expEl.innerHTML = `<strong>${ok ? '✓ Doğru Cevap!' : `✗ Yanlış! Doğru cevap: ${letters[q.ans]}`}</strong><div>${q.exp}</div>`;
+      } else {
+        expEl.classList.add('hidden');
+      }
+
+      document.getElementById('btn-flag-q').textContent = quiz.flagged.has(quiz.idx) ? 'İşaretli ★' : 'İşaretle';
+      document.getElementById('btn-q-prev').disabled = quiz.idx === 0;
+      document.getElementById('btn-q-next').textContent = quiz.idx === quiz.questions.length - 1 ? 'Testi Bitir' : 'Sonraki →';
+
+      // Harita
+      document.getElementById('q-nav-grid').innerHTML = quiz.questions.map((item, i) => {
+        const c = quiz.answers[i];
+        let style = 'background-color: color-mix(in srgb, var(--foreground) 7%, transparent); color: var(--foreground);';
+        if (i === quiz.idx) style = 'background-color: var(--primary); color: var(--primary-foreground); font-weight:700;';
+        else if (quiz.flagged.has(i)) style = 'background-color: var(--warning); color: #111; font-weight:700;';
+        else if (c !== undefined && quiz.instant) {
+          style = c === item.ans
+            ? 'background-color: var(--success); color: #fff; font-weight:700;'
+            : 'background-color: var(--error); color: #fff; font-weight:700;';
+        } else if (c !== undefined) {
+          style = 'background-color: color-mix(in srgb, var(--primary) 26%, transparent); color: var(--foreground); font-weight:600;';
+        }
+        return `<button onclick="jumpQuiz(${i})" class="h-8 rounded-lg text-xs tabular-nums transition" style="${style}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function selectOption(i) {
+      if (quiz.instant && quiz.answers[quiz.idx] !== undefined) return;
+      quiz.answers[quiz.idx] = i;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      if (quiz.flagged.has(quiz.idx)) quiz.flagged.delete(quiz.idx);
+      else quiz.flagged.add(quiz.idx);
+      renderQuestion();
+    }
+
+    function navQuiz(delta) {
+      if (delta === 1 && quiz.idx === quiz.questions.length - 1) {
+        finishQuiz();
+        return;
+      }
+      quiz.idx = Math.max(0, Math.min(quiz.questions.length - 1, quiz.idx + delta));
+      renderQuestion();
+    }
+
+    function jumpQuiz(i) {
+      quiz.idx = i;
+      renderQuestion();
+    }
+
+    function exitQuiz() {
+      clearInterval(quiz.timerHandle);
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+      renderQuizHistory();
+      updateHeaderAndKPIs();
+    }
+
+    function finishQuiz() {
+      clearInterval(quiz.timerHandle);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      let right = 0, wrong = 0, blank = 0;
+
+      quiz.questions.forEach((q, i) => {
+        const c = quiz.answers[i];
+        if (c === undefined) { blank++; return; }
+        state.totalAnswered++;
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { right: 0, wrong: 0 };
+
+        if (c === q.ans) {
+          right++;
+          state.totalCorrect++;
+          state.topicStats[q.topic].right++;
+          if (quiz.mode === 'wrong') {
+            state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+          }
+        } else {
+          wrong++;
+          state.topicStats[q.topic].wrong++;
+          if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+        }
+      });
+
+      const net = +(right - wrong / 4).toFixed(2);
+      state.history.unshift({
+        date: new Date().toLocaleDateString('tr-TR'),
+        mode: quiz.mode === 'mock' ? '24’lük Tam Deneme' : (quiz.mode === 'wrong' ? 'Hata Kutusu' : 'Konu Testi'),
+        right, wrong, blank, total: quiz.questions.length, net
+      });
+      state.history = state.history.slice(0, 12);
+      saveState();
+
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      document.getElementById('res-mode-label').textContent = quiz.mode === 'mock' ? '24 Soruluk Deneme Sonucu' : 'Test Sonucu';
+      document.getElementById('res-net').textContent = net.toFixed(2);
+      document.getElementById('res-correct').textContent = right;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-blank').textContent = blank;
+
+      const pct = right / quiz.questions.length;
+      document.getElementById('res-headline').textContent = pct === 1 ? 'Kusursuz 24/24 Performans!' : (pct >= 0.8 ? 'Çok iyi gidiyorsun!' : (pct >= 0.5 ? 'İyi bir temel, eksikleri kapat!' : 'Konu özetlerine dönüp tekrar dene'));
+      document.getElementById('res-sub').textContent = `${quiz.questions.length} soruda ${right} doğru · Yanlış sorular Hata Kutusuna eklendi.`;
+
+      document.getElementById('res-review-list').innerHTML = quiz.questions.map((q, i) => {
+        const c = quiz.answers[i];
+        const ok = c === q.ans;
+        const badge = c === undefined
+          ? '<span class="badge-neutral px-2 py-0.5 rounded-full text-xs">Boş</span>'
+          : (ok ? '<span class="badge-success px-2 py-0.5 rounded-full text-xs">Doğru</span>' : '<span class="badge-error px-2 py-0.5 rounded-full text-xs">Yanlış</span>');
+        return `<div class="surf-card p-4 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold">Soru ${i + 1} · ${q.topic}</span>
+            ${badge}
+          </div>
+          <div class="font-medium leading-relaxed">${q.stem}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">
+            Senin cevabın: <strong>${c === undefined ? 'Boş' : letters[c]}</strong> · Doğru cevap: <strong class="text-[var(--success)]">${letters[q.ans]}</strong> — ${q.opts[q.ans]}
+          </div>
+          <div class="surf-subtle p-2.5 text-xs leading-relaxed">${q.exp}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderQuizHistory() {
+      const box = document.getElementById('quiz-history');
+      document.getElementById('history-count').textContent = `${state.history.length} kayıt`;
+      if (state.history.length === 0) {
+        box.innerHTML = 'Henüz tamamlanmış bir test veya deneme yok.';
+        return;
+      }
+      box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-xs border-collapse min-w-[420px]">
+        <thead><tr class="border-b border-[var(--border)] text-left">
+          <th class="py-1.5 pr-3">Tarih</th>
+          <th class="py-1.5 pr-3">Tür</th>
+          <th class="py-1.5 pr-3 text-center">D / Y / B</th>
+          <th class="py-1.5 text-right">Net</th>
+        </tr></thead>
+        <tbody>${state.history.map(h => `<tr class="border-b border-[var(--card-border)]">
+          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${h.date}</td>
+          <td class="py-2 pr-3 font-medium">${h.mode} (${h.total})</td>
+          <td class="py-2 pr-3 text-center tabular-nums"><span class="text-[var(--success)] font-semibold">${h.right}</span> / <span class="text-[var(--error)] font-semibold">${h.wrong}</span> / ${h.blank}</td>
+          <td class="py-2 text-right font-bold tabular-nums text-[var(--primary)]">${h.net.toFixed(2)}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+    }
+
+    /* ============================================================
+       15. HIZLI EŞLEŞTİRME OYUNU
+    ============================================================ */
+    let matchState = { active: false, won: false, mode: 'work-author', pairs: [], selLeft: null, selRight: null, matched: new Set(), mistakes: 0, startTime: 0, timer: null };
+
+    document.getElementById('match-mode').addEventListener('change', startMatchGame);
+
+    function startMatchGame() {
+      clearInterval(matchState.timer);
+      const mode = document.getElementById('match-mode').value;
+      const pool = shuffle([...MATCH_POOLS[mode]]).slice(0, 6);
+      const leftItems = shuffle(pool.map((p, i) => ({ id: i, text: p[0] })));
+      const rightItems = shuffle(pool.map((p, i) => ({ id: i, text: p[1] })));
+
+      matchState = { active: true, won: false, mode, pairs: pool, selLeft: null, selRight: null, matched: new Set(), mistakes: 0, startTime: Date.now(), timer: null };
+
+      document.getElementById('match-left-label').textContent = mode === 'work-author' ? 'Eser' : (mode === 'hero-work' ? 'Kahramanlar' : 'Akım / Kavram');
+      document.getElementById('match-right-label').textContent = mode === 'work-author' ? 'Yazar' : (mode === 'hero-work' ? 'Eser' : 'Anahtar Özellik');
+      document.getElementById('match-board').classList.remove('hidden');
+      document.getElementById('match-win').classList.add('hidden');
+      document.getElementById('match-score').textContent = '0 / 6';
+      document.getElementById('match-mistakes').textContent = '0';
+      document.getElementById('match-best').textContent = state.matchBest[mode] ? `${state.matchBest[mode].toFixed(1)}s` : '—';
+
+      document.getElementById('match-left').innerHTML = leftItems.map(it =>
+        `<button data-side="L" data-id="${it.id}" onclick="pickMatch('L', ${it.id}, this)" class="match-tile w-full p-3.5 rounded-xl text-xs sm:text-sm font-semibold text-left">${it.text}</button>`
+      ).join('');
+      document.getElementById('match-right').innerHTML = rightItems.map(it =>
+        `<button data-side="R" data-id="${it.id}" onclick="pickMatch('R', ${it.id}, this)" class="match-tile w-full p-3.5 rounded-xl text-xs sm:text-sm font-medium text-left">${it.text}</button>`
+      ).join('');
+
+      matchState.timer = setInterval(() => {
+        document.getElementById('match-timer').textContent = `${((Date.now() - matchState.startTime) / 1000).toFixed(1)}s`;
+      }, 100);
+    }
+
+    function pickMatch(side, id, el) {
+      if (!matchState.active || matchState.matched.has(id)) return;
+      document.querySelectorAll(`.match-tile[data-side="${side}"]`).forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+      if (side === 'L') matchState.selLeft = { id, el };
+      else matchState.selRight = { id, el };
+
+      if (matchState.selLeft && matchState.selRight) {
+        const L = matchState.selLeft;
+        const R = matchState.selRight;
+        matchState.selLeft = null;
+        matchState.selRight = null;
+
+        if (L.id === R.id) {
+          matchState.matched.add(L.id);
+          [L.el, R.el].forEach(b => { b.classList.remove('selected'); b.classList.add('matched'); b.disabled = true; });
+          document.getElementById('match-score').textContent = `${matchState.matched.size} / 6`;
+          if (matchState.matched.size === 6) finishMatch();
+        } else {
+          matchState.mistakes++;
+          document.getElementById('match-mistakes').textContent = matchState.mistakes;
+          [L.el, R.el].forEach(b => {
+            b.classList.remove('selected');
+            b.classList.add('wrong-flash');
+            setTimeout(() => b.classList.remove('wrong-flash'), 340);
+          });
+        }
+      }
+    }
+
+    function finishMatch() {
+      clearInterval(matchState.timer);
+      matchState.active = false;
+      matchState.won = true;
+      const elapsed = +((Date.now() - matchState.startTime) / 1000).toFixed(1);
+      document.getElementById('match-timer').textContent = `${elapsed.toFixed(1)}s`;
+
+      const prev = state.matchBest[matchState.mode];
+      let bestNote = '';
+      if (!prev || elapsed < prev) {
+        state.matchBest[matchState.mode] = elapsed;
+        saveState();
+        bestNote = ' Yeni rekor!';
+      }
+      document.getElementById('match-best').textContent = `${state.matchBest[matchState.mode].toFixed(1)}s`;
+      document.getElementById('match-board').classList.add('hidden');
+      document.getElementById('match-win').classList.remove('hidden');
+      document.getElementById('match-win-text').textContent = `6 çifti ${elapsed.toFixed(1)} saniyede ve ${matchState.mistakes} hatayla tamamladın.${bestNote}`;
+    }
+
+    /* ============================================================
+       YARDIMCI & BAŞLATMA
+    ============================================================ */
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function renderAll() {
+      renderOsymChart();
+      renderOsymMatrix();
+      renderChecklist();
+      renderIlkler();
+      renderNotes();
+      renderAuthors();
+      rebuildDeck();
+      renderQuizHistory();
+      updateHeaderAndKPIs();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
