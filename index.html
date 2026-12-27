@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AYT Edebiyat 24/24 Akademi — Çalışma &amp; Analiz Platformu</title>
+  <title>YKS Akademi — AYT Edebiyat &amp; TYT Geometri</title>
   <meta name="description" content="2018-2026 ÖSYM soru dağılımı analizi, 14 konu özeti, ilkler tablosu, 79 yazar-eser profili, ezber kartları, 60 soruluk özgün soru bankası ve 24 soruluk süreli deneme sınavı." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style id="standalone-theme">
@@ -279,8 +279,8 @@
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0" style="background-color: var(--primary); color: var(--primary-foreground);">24</div>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">AYT Edebiyat 24/24 Akademi</h1>
-            <p class="text-xs text-[var(--muted-foreground)] truncate">2018–2026 ÖSYM analizi · Konular · Yazar-Eser · Ezber Kartları · Deneme</p>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate" id="brand-title">AYT Edebiyat 24/24 Akademi</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate" id="brand-sub">2018–2026 ÖSYM analizi · Konular · Yazar-Eser · Özetler · Deneme</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -292,6 +292,15 @@
           <button id="btn-reset-progress" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="Tüm ilerlemeyi sıfırla">Sıfırla</button>
         </div>
       </div>
+      <div class="flex items-center gap-2 pb-2" id="subject-switcher">
+        <button data-subject="edebiyat" onclick="switchSubject('edebiyat')" class="px-3 py-1 rounded-full text-xs font-semibold btn-primary transition">📚 AYT Edebiyat</button>
+        <button data-subject="geometri" onclick="switchSubject('geometri')" class="px-3 py-1 rounded-full text-xs font-semibold btn-secondary transition">📐 TYT Geometri <span class="opacity-80">(Öğren &amp; Çöz)</span></button>
+      </div>
+      <nav id="geo-nav" class="hidden flex items-center gap-1 overflow-x-auto tab-scroll -mb-px" aria-label="Geometri sekmeleri">
+        <button data-gfilter="all" class="nav-tab active px-3.5 py-2.5 text-xs sm:text-sm" onclick="setGeoFilter('all')">Tüm Konular (10)</button>
+        <button data-gfilter="formulas" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm" onclick="setGeoFilter('formulas')">Hızlı Formül Kartları</button>
+        <button data-gfilter="unsolved" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm" onclick="setGeoFilter('unsolved')">Çözmediklerim</button>
+      </nav>
       <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto tab-scroll -mb-px" aria-label="Ana sekmeler">
         <button data-tab="dashboard" class="nav-tab active px-3.5 py-2.5 text-xs sm:text-sm">Genel Bakış &amp; Analiz</button>
         <button data-tab="notes" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm">Konu Özetleri &amp; İlkler</button>
@@ -775,6 +784,33 @@
         <p class="text-sm text-[var(--muted-foreground)]" id="match-win-text"></p>
         <button onclick="startMatchGame()" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold">Tekrar Oyna</button>
       </div>
+    </section>
+
+    <!-- ==================== TYT GEOMETRİ MODÜLÜ ==================== -->
+    <section id="subject-geometri" class="hidden fade-in space-y-5">
+      <div class="surf-card p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full badge-primary">MEB &amp; OGM Materyal Müfredatına Uygun</div>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight">TYT Geometri — Görsel Öğren &amp; Hemen Benzer Soru Çöz</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">Her derste <strong>şekilli özet</strong>, <strong>akılda kalıcı hafıza kodu</strong>, <strong>çözümlü örnek</strong> ve hemen altında <strong>2 benzer uygulama sorusu</strong> bulunur. İlerlemen otomatik kaydedilir.</p>
+          </div>
+          <div class="surf-subtle px-4 py-3 text-center shrink-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Geometri İlerleme</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--primary)]" id="geo-progress-text">0 / 20</div>
+            <div class="text-xs text-[var(--muted-foreground)]">doğru çözülen soru</div>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, var(--foreground) 10%, transparent);">
+          <div id="geo-progress-bar" class="h-full rounded-full progress-fill" style="width:0%; background-color: var(--primary);"></div>
+        </div>
+      </div>
+
+      <!-- Hızlı Formül Özeti Görünümü -->
+      <div id="geo-formulas-view" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <!-- Konu Kartları + Benzer Sorular -->
+      <div id="geo-lessons-list" class="space-y-5"></div>
     </section>
   </main>
 
@@ -1614,6 +1650,7 @@
     const DEFAULT_STATE = {
       completedTopics: [],
       readSummaries: [],
+      geoAnswers: {},
       cardStatus: {},      // id -> 'again' | 'hard' | 'known'
       wrongIds: [],        // question ids
       totalAnswered: 0,
@@ -2570,6 +2607,420 @@
                 <input type="checkbox" ${read ? 'checked' : ''} onchange="toggleSummaryRead('${w.id}')" class="w-4 h-4 accent-[var(--primary)]" />
                 <span class="${read ? 'text-[var(--success)] font-semibold' : ''}">${read ? 'Okundu' : 'Okudum'}</span>
               </label>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+
+    /* ============================================================
+       TYT GEOMETRİ VERİTABANI (10 DERS · OGM UYUMLU · 20 SORU)
+    ============================================================ */
+    const GEO_LESSONS = [
+      {
+        id: 'g1', num: 1, title: 'Doğruda Açılar (Z · U · M · Kalem Ucu)', freq: '1–2 Soru',
+        memory: 'Paralel iki doğruyu bir kesen böldüğünde harf avla: <strong>Z</strong> = eşit (iç ters), <strong>U</strong> = 180°’ye tamamla (karşı durumlu), <strong>M</strong> = sağa bakanlar toplamı = sola bakanlar toplamı, <strong>Kalem Ucu (C-3’lü)</strong> = toplam 360°.',
+        rules: [
+          'Z kuralı (iç ters): a = b',
+          'U kuralı (karşı durumlu): a + b = 180°',
+          'M / Zikzak kuralı: Sağa bakan açılar = Sola bakan açılar',
+          'Kalem ucu (3 iç açı): a + b + c = 360° (n açı ise (n−1)·180°)'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Doğruda açılar M kuralı">
+          <line x1="25" y1="25" x2="295" y2="25" stroke="var(--foreground)" stroke-width="2.2"/>
+          <line x1="25" y1="105" x2="295" y2="105" stroke="var(--foreground)" stroke-width="2.2"/>
+          <text x="12" y="29" fill="var(--muted-foreground)" font-size="12" font-weight="600">d₁</text>
+          <text x="12" y="109" fill="var(--muted-foreground)" font-size="12" font-weight="600">d₂</text>
+          <polyline points="115,25 180,65 115,105" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M138,25 A22,22 0 0,1 133,36" fill="none" stroke="var(--success)" stroke-width="2"/>
+          <text x="145" y="42" fill="var(--success)" font-size="12" font-weight="700">a</text>
+          <path d="M133,94 A22,22 0 0,1 138,105" fill="none" stroke="var(--success)" stroke-width="2"/>
+          <text x="145" y="99" fill="var(--success)" font-size="12" font-weight="700">b</text>
+          <path d="M161,54 A22,22 0 0,0 161,76" fill="none" stroke="var(--error)" stroke-width="2.2"/>
+          <text x="187" y="69" fill="var(--error)" font-size="13" font-weight="700">x = a + b</text>
+          <text x="242" y="18" fill="var(--muted-foreground)" font-size="12">d₁ ∥ d₂</text>
+        </svg>`,
+        worked: 'd₁ ∥ d₂ olmak üzere M kuralında yukarıdaki dar açı 35°, aşağıdaki dar açı 45° ise ortadaki x açısı kaç derecedir? <strong>Çözüm:</strong> Sağa bakanlar toplamı = sola bakan x → <strong>x = 35° + 45° = 80°</strong>.',
+        qs: [
+          { id:'gq1', stem:'d₁ ∥ d₂ olmak üzere M kuralındaki sağa bakan iki dar açı 28° ve 47° ise, sola bakan x açısı kaç derecedir?', opts:['65°','70°','75°','80°','85°'], ans:2, exp:'M kuralına göre x = 28° + 47° = <strong>75°</strong>.' },
+          { id:'gq2', stem:'Paralel iki doğru arasında “kalem ucu” biçiminde oluşan üç iç açıdan ikisi 110° ve 135° ise üçüncü açı kaç derecedir?', opts:['105°','115°','120°','125°','130°'], ans:1, exp:'Kalem ucu kuralında 3 açının toplamı 360°’dir: 360° − (110° + 135°) = 360° − 245° = <strong>115°</strong>.' }
+        ]
+      },
+      {
+        id: 'g2', num: 2, title: 'Üçgende Açılar (İki İç Bir Dış & Bumerang)', freq: '1–2 Soru',
+        memory: 'Dış açıyı gören her üçgende <strong>"İki iç, bir dış!"</strong> de. İç bükey dörtgen (şalvar/bumerang) görünce <strong>3 iç açıyı topla, oyuğa eşitle!</strong>',
+        rules: [
+          'İç açılar toplamı = 180° · Dış açılar toplamı = 360°',
+          'Bir dış açı = kendine komşu olmayan iki iç açının toplamı',
+          'Bumerang (şalvar): a + b + c = x',
+          'İkizkenar: Eşit kenarların karşısındaki taban açıları eşittir'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Bumerang ve iki iç bir dış">
+          <polygon points="45,100 115,25 185,100 115,72" fill="color-mix(in srgb, var(--primary) 12%, transparent)" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round"/>
+          <text x="111" y="20" fill="var(--success)" font-size="12" font-weight="700">a</text>
+          <text x="32" y="104" fill="var(--success)" font-size="12" font-weight="700">b</text>
+          <text x="190" y="104" fill="var(--success)" font-size="12" font-weight="700">c</text>
+          <text x="111" y="92" fill="var(--error)" font-size="13" font-weight="700">x</text>
+          <text x="210" y="55" fill="var(--foreground)" font-size="12" font-weight="700">Bumerang</text>
+          <text x="210" y="75" fill="var(--error)" font-size="13" font-weight="700">x = a + b + c</text>
+        </svg>`,
+        worked: 'Bir üçgende iki iç açı 40° ve 65° ise üçüncü köşenin dış açısı kaçtır? <strong>Çözüm:</strong> İki iç bir dış kuralından doğrudan <strong>40° + 65° = 105°</strong>.',
+        qs: [
+          { id:'gq3', stem:'İç bükey dörtgen (bumerang) şeklinde iç açılar 30°, 25° ve 40° olduğuna göre dışa bakan girinti açısı x kaç derecedir?', opts:['85°','90°','95°','100°','105°'], ans:2, exp:'Bumerang kuralı: x = 30° + 25° + 40° = <strong>95°</strong>.' },
+          { id:'gq4', stem:'ABC ikizkenar üçgeninde |AB| = |AC| ve tepe açısı m(Â) = 48° ise B taban açısı kaç derecedir?', opts:['60°','64°','66°','68°','72°'], ans:2, exp:'Taban açıları eşittir: (180° − 48°) ÷ 2 = 132° ÷ 2 = <strong>66°</strong>.' }
+        ]
+      },
+      {
+        id: 'g3', num: 3, title: 'Dik Üçgen, Özel Üçgenler & Öklid', freq: '2 Soru',
+        memory: '<strong>"3-4-5, 5-12-13, 8-15-17, 7-24-25"</strong> dörtlüsünü ezberle. <strong>30–60–90:</strong> 30’un karşısı hipotenüsün yarısı, 60’ın karşısı √3 katı. <strong>Öklid ("Hamburger = Patates·Kola"):</strong> h² = p · k!',
+        rules: [
+          'Pisagor: a² + b² = c² (hipotenüs c)',
+          '30°–60°–90°: k : k√3 : 2k · 45°–45°–90°: k : k : k√2',
+          'Öklid (dikten dik inerse): h² = p · k ve b² = p · (p+k)',
+          'Muhteşem Üçlü: Dik açıdan kenarortay inerse = hipotenüsün yarısı'
+        ],
+        svg: `<svg viewBox="0 0 320 135" class="w-full max-w-sm mx-auto" role="img" aria-label="Öklid dik üçgen">
+          <polygon points="35,105 265,105 110,25" fill="color-mix(in srgb, var(--primary) 10%, transparent)" stroke="var(--foreground)" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="110" y1="25" x2="110" y2="105" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <rect x="110" y="93" width="12" height="12" fill="none" stroke="var(--error)" stroke-width="1.8"/>
+          <text x="103" y="18" fill="var(--foreground)" font-size="12" font-weight="700">90°</text>
+          <text x="116" y="72" fill="var(--error)" font-size="13" font-weight="700">h</text>
+          <text x="68" y="122" fill="var(--primary)" font-size="13" font-weight="700">p</text>
+          <text x="182" y="122" fill="var(--primary)" font-size="13" font-weight="700">k</text>
+          <text x="230" y="42" fill="var(--success)" font-size="13" font-weight="700">h² = p · k</text>
+          <text x="230" y="60" fill="var(--muted-foreground)" font-size="12">Dikten dik = Öklid!</text>
+        </svg>`,
+        worked: 'Dikten hipotenüse inen yükseklik h, hipotenüsü p = 4 ve k = 9 olarak bölüyor. <strong>Çözüm:</strong> h² = 4 · 9 = 36 → <strong>h = 6</strong>.',
+        qs: [
+          { id:'gq5', stem:'Bir dik üçgende dik açıdan hipotenüse indirilen yükseklik, hipotenüsü 3 cm ve 12 cm uzunluğunda iki parçaya ayırıyorsa bu yükseklik kaç cm’dir?', opts:['4','5','6','7','8'], ans:2, exp:'Öklid bağıntısı: h² = p · k = 3 · 12 = 36 → <strong>h = 6 cm</strong>.' },
+          { id:'gq6', stem:'30°–60°–90° üçgeninde hipotenüs 14 cm olduğuna göre 60° açısının karşısındaki kenar kaç cm’dir?', opts:['7','7√2','7√3','14√3','10'], ans:2, exp:'30° karşısı = 14 / 2 = 7 cm; 60° karşısı = 30° karşısının √3 katı = <strong>7√3 cm</strong>.' }
+        ]
+      },
+      {
+        id: 'g4', num: 4, title: 'Üçgende Benzerlik & Alan (Thales & k²)', freq: '1–2 Soru',
+        memory: '<strong>Benzerlik oranı k</strong> ise: Çevre/Yükseklik oranı = <strong>k</strong>, <strong>Alan oranı = k²</strong>! (Kenarı 2 katına çıkarırsan alan 4 katına çıkar!)',
+        rules: [
+          'Alan = (Taban × Yükseklik) / 2',
+          'Yükseklikleri aynı üçgenlerin alanları tabanlarıyla orantılıdır',
+          'Temel Orantı (DE ∥ BC): AD/AB = AE/AC = DE/BC = k',
+          'Alan oranı = k² · Kelebek benzerliğinde de aynı oran geçerlidir'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Temel orantı benzerliği">
+          <polygon points="105,16 30,112 180,112" fill="color-mix(in srgb, var(--primary) 8%, transparent)" stroke="var(--foreground)" stroke-width="2.2"/>
+          <line x1="68" y1="64" x2="142" y2="64" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="100" y="12" fill="var(--foreground)" font-size="12" font-weight="700">A</text>
+          <text x="51" y="65" fill="var(--primary)" font-size="12" font-weight="700">D</text>
+          <text x="148" y="65" fill="var(--primary)" font-size="12" font-weight="700">E</text>
+          <text x="16" y="116" fill="var(--foreground)" font-size="12" font-weight="700">B</text>
+          <text x="184" y="116" fill="var(--foreground)" font-size="12" font-weight="700">C</text>
+          <text x="98" y="51" fill="var(--success)" font-size="12" font-weight="700">S</text>
+          <text x="96" y="94" fill="var(--warning)" font-size="12" font-weight="700">3S</text>
+          <text x="200" y="45" fill="var(--foreground)" font-size="12" font-weight="700">DE ∥ BC ise</text>
+          <text x="200" y="65" fill="var(--primary)" font-size="12" font-weight="700">Benzerlik: k = 1/2</text>
+          <text x="200" y="85" fill="var(--error)" font-size="12" font-weight="700">Alan oranı: k² = 1/4</text>
+        </svg>`,
+        worked: 'Benzer iki üçgenin benzerlik oranı k = 3/5 ve küçük üçgenin alanı 18 cm² ise büyüğün alanı kaçtır? <strong>Çözüm:</strong> k² = 9/25 = 18/A → <strong>A = 50 cm²</strong>.',
+        qs: [
+          { id:'gq7', stem:'DE ∥ BC olmak üzere AD/AB = 1/3 olduğuna göre küçük ADE üçgeninin alanının alttaki BCED yamuğunun alanına oranı kaçtır?', opts:['1/3','1/6','1/8','1/9','2/9'], ans:2, exp:'Alan(ADE)/Alan(ABC) = (1/3)² = 1/9. Yamuğun alanı 9 − 1 = 8 birim olduğundan oran <strong>1/8</strong>’dir.' },
+          { id:'gq8', stem:'Tabanı 10 cm ve bu tabana ait yüksekliği 8 cm olan üçgenin alanı kaç cm²’dir?', opts:['30','36','40','48','80'], ans:2, exp:'Alan = (10 × 8) / 2 = <strong>40 cm²</strong>.' }
+        ]
+      },
+      {
+        id: 'g5', num: 5, title: 'Açıortay & Ağırlık Merkezi (G: 2k : k)', freq: '1 Soru',
+        memory: '<strong>Açıortay = Kollar/Bacaklar!</strong> (Sol kol / sol bacak = Sağ kol / sağ bacak). <strong>Ağırlık merkezi G:</strong> Köşeye <strong>2 birim</strong>, kenara <strong>1 birim</strong> uzaklıktadır (2k : k).',
+        rules: [
+          'İç açıortay: AB / AC = BD / DC',
+          'Ağırlık merkezi G, kenarortayların kesişimidir',
+          'G köşeden 2k, kenardan k ayırır · 3 kenarortay alanı 6 eşit parçaya böler',
+          'Açıortay üzerinden kollara inen dikmeler birbirine eşittir'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Ağırlık merkezi 2k k">
+          <polygon points="105,18 30,112 180,112" fill="color-mix(in srgb, var(--primary) 8%, transparent)" stroke="var(--foreground)" stroke-width="2.2"/>
+          <line x1="105" y1="18" x2="105" y2="112" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="105" cy="80" r="4.5" fill="var(--error)"/>
+          <text x="113" y="84" fill="var(--error)" font-size="13" font-weight="700">G</text>
+          <text x="84" y="56" fill="var(--primary)" font-size="12" font-weight="700">2k</text>
+          <text x="88" y="102" fill="var(--success)" font-size="12" font-weight="700">k</text>
+          <text x="198" y="48" fill="var(--foreground)" font-size="12" font-weight="700">Köşe → G = 2k</text>
+          <text x="198" y="68" fill="var(--foreground)" font-size="12" font-weight="700">G → Kenar = k</text>
+          <text x="198" y="88" fill="var(--muted-foreground)" font-size="12">Dikse Muhteşem 3’lü!</text>
+        </svg>`,
+        worked: 'G ağırlık merkezi, |AG| = 10 cm ise |GD| kaç cm’dir? <strong>Çözüm:</strong> 2k = 10 → k = 5 → <strong>|GD| = 5 cm</strong> (tüm kenarortay 15 cm).',
+        qs: [
+          { id:'gq9', stem:'ABC üçgeninde [AD] iç açıortay, |AB| = 6 cm, |AC| = 9 cm ve |BD| = 4 cm ise |DC| kaç cm’dir?', opts:['4','5','6','7','8'], ans:2, exp:'İç açıortay oranı: 6/4 = 9/|DC| → |DC| = (9×4)/6 = <strong>6 cm</strong>.' },
+          { id:'gq10', stem:'ABC dik üçgeninde (m(Â)=90°) hipotenüs |BC| = 18 cm ve G ağırlık merkezi olduğuna göre |AG| kaç cm’dir?', opts:['3','4','6','9','12'], ans:2, exp:'Muhteşem üçlüden hipotenüse inen kenarortay |AD| = 18/2 = 9 cm. G bunu 2k:k böler → 3k=9 → k=3 → |AG| = 2k = <strong>6 cm</strong>.' }
+        ]
+      },
+      {
+        id: 'g6', num: 6, title: 'Çokgenler & Düzgün Çokgenler', freq: '1 Soru',
+        memory: '<strong>Dış açılar toplamı HER ZAMAN 360°!</strong> Düzgün çokgende önce dış açıyı bul (<strong>360° / n</strong>), sonra 180°’den çıkarıp iç açıyı al. Bu çok daha hızlıdır!',
+        rules: [
+          'İç açılar toplamı = (n − 2) · 180°',
+          'Dış açılar toplamı = 360° (kenar sayısından bağımsız!)',
+          'Düzgün çokgende 1 dış açı = 360° / n',
+          'Köşegen sayısı = n(n − 3) / 2'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Düzgün altıgen">
+          <polygon points="105,22 145,45 145,91 105,114 65,91 65,45" fill="color-mix(in srgb, var(--primary) 12%, transparent)" stroke="var(--primary)" stroke-width="2.4"/>
+          <line x1="145" y1="91" x2="180" y2="91" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="90" y="72" fill="var(--foreground)" font-size="13" font-weight="700">n = 6</text>
+          <text x="150" y="84" fill="var(--error)" font-size="12" font-weight="700">60°</text>
+          <text x="195" y="45" fill="var(--foreground)" font-size="12" font-weight="700">Dış açı = 360°/6 = 60°</text>
+          <text x="195" y="67" fill="var(--primary)" font-size="12" font-weight="700">İç açı = 180°−60° = 120°</text>
+          <text x="195" y="89" fill="var(--muted-foreground)" font-size="12">6 eşkenar üçgen = alan!</text>
+        </svg>`,
+        worked: 'Bir iç açısı 144° olan düzgün çokgen kaç kenarlıdır? <strong>Çözüm:</strong> Dış açı = 180° − 144° = 36° → n = 360° / 36° = <strong>10 kenar (düzgün ongen)</strong>.',
+        qs: [
+          { id:'gq11', stem:'Bir dış açısı 45° olan düzgün çokgenin toplam köşegen sayısı kaçtır?', opts:['14','20','24','27','35'], ans:1, exp:'n = 360° / 45° = 8 (sekizgen). Köşegen = 8·(8−3)/2 = 8·5/2 = <strong>20</strong>.' },
+          { id:'gq12', stem:'İç açıları toplamı 900° olan dışbükey çokgen kaç kenarlıdır?', opts:['5','6','7','8','9'], ans:2, exp:'(n−2)·180° = 900° → n−2 = 5 → <strong>n = 7 (yedigen)</strong>.' }
+        ]
+      },
+      {
+        id: 'g7', num: 7, title: 'Paralelkenar, Eşkenar Dörtgen & Yamuk', freq: '1 Soru',
+        memory: '<strong>Yamuk = Orta Taban!</strong> Üst + alt tabanın yarısı orta tabandır; yükseklikle çarpınca alanı verir. <strong>Eşkenar dörtgende köşegenler DİK kesişir!</strong>',
+        rules: [
+          'Paralelkenar: Alan = a · hₐ · Ardışık açılar toplamı 180°',
+          'Eşkenar dörtgen: Köşegenler dik kesişir; Alan = (e · f) / 2',
+          'Yamuk: Orta taban = (a + c) / 2 · Alan = [(a + c) / 2] · h',
+          'İkizkenar yamukta iki köşeden dik in, ortada dikdörtgen + yanlarda eş dik üçgenler!'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Yamuk ve orta taban">
+          <polygon points="80,28 175,28 220,104 35,104" fill="color-mix(in srgb, var(--primary) 10%, transparent)" stroke="var(--foreground)" stroke-width="2.2"/>
+          <line x1="57" y1="66" x2="198" y2="66" stroke="var(--primary)" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <line x1="80" y1="28" x2="80" y2="104" stroke="var(--error)" stroke-width="2"/>
+          <text x="122" y="21" fill="var(--foreground)" font-size="12" font-weight="700">c</text>
+          <text x="122" y="121" fill="var(--foreground)" font-size="12" font-weight="700">a</text>
+          <text x="86" y="88" fill="var(--error)" font-size="12" font-weight="700">h</text>
+          <text x="206" y="70" fill="var(--primary)" font-size="12" font-weight="700">(a+c)/2</text>
+          <text x="218" y="34" fill="var(--success)" font-size="12" font-weight="700">Alan = orta · h</text>
+        </svg>`,
+        worked: 'Alt tabanı 14 cm, üst tabanı 8 cm, yüksekliği 6 cm olan yamuğun alanı? <strong>Çözüm:</strong> Orta taban = (14+8)/2 = 11 → Alan = 11 × 6 = <strong>66 cm²</strong>.',
+        qs: [
+          { id:'gq13', stem:'Köşegen uzunlukları 10 cm ve 14 cm olan eşkenar dörtgenin alanı kaç cm²’dir?', opts:['48','60','70','84','140'], ans:2, exp:'Eşkenar dörtgenin alanı köşegenler çarpımının yarısıdır: (10 × 14) / 2 = <strong>70 cm²</strong>.' },
+          { id:'gq14', stem:'Orta tabanı 12 cm ve alanı 96 cm² olan bir yamuğun yüksekliği kaç cm’dir?', opts:['6','7','8','9','10'], ans:2, exp:'Alan = orta taban × h → 96 = 12 × h → <strong>h = 8 cm</strong>.' }
+        ]
+      },
+      {
+        id: 'g8', num: 8, title: 'Dikdörtgen, Kare & Deltoid', freq: '1 Soru',
+        memory: '<strong>Kare her şeklin kralıdır:</strong> Köşegenleri eşittir, <strong>dik kesişir</strong>, 45° açıortaydır. <strong>Deltoidde</strong> ise iki ikizkenar üçgen sırt sırta vermiştir; köşegenler dik kesişir.',
+        rules: [
+          'Dikdörtgen: Köşegenler eşittir ve birbirini ortalar (dik değil!)',
+          'Kare: Kenar a ise köşegen = a√2 · Alan = a² = d² / 2',
+          'Deltoid: Köşegenler dik kesişir · Alan = (e · f) / 2',
+          'Katlama sorularında açıortay ve eş uzunlukları mutlaka işaretle!'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Kare köşegeni">
+          <rect x="65" y="20" width="90" height="90" fill="color-mix(in srgb, var(--primary) 10%, transparent)" stroke="var(--foreground)" stroke-width="2.2"/>
+          <line x1="65" y1="110" x2="155" y2="20" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="65" y1="20" x2="155" y2="110" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <text x="105" y="125" fill="var(--foreground)" font-size="12" font-weight="700">a</text>
+          <text x="160" y="69" fill="var(--foreground)" font-size="12" font-weight="700">a</text>
+          <text x="90" y="54" fill="var(--primary)" font-size="12" font-weight="700">a√2</text>
+          <text x="190" y="45" fill="var(--error)" font-size="12" font-weight="700">45°–45°–90°</text>
+          <text x="190" y="68" fill="var(--success)" font-size="12" font-weight="700">Alan = d² / 2</text>
+          <text x="190" y="90" fill="var(--muted-foreground)" font-size="12">Köşegenler dik!</text>
+        </svg>`,
+        worked: 'Köşegen uzunluğu 8√2 cm olan karenin çevresi kaç cm’dir? <strong>Çözüm:</strong> a√2 = 8√2 → a = 8 → Çevre = 4 × 8 = <strong>32 cm</strong>.',
+        qs: [
+          { id:'gq15', stem:'Köşegen uzunluğu 10 cm olan bir karenin alanı kaç cm²’dir?', opts:['25','40','50','75','100'], ans:2, exp:'Karenin alanı = d² / 2 = 10² / 2 = 100 / 2 = <strong>50 cm²</strong>.' },
+          { id:'gq16', stem:'Kısa kenarı 5 cm ve köşegeni 13 cm olan dikdörtgenin alanı kaç cm²’dir?', opts:['45','50','60','65','78'], ans:2, exp:'5–12–13 üçgeninden uzun kenar 12 cm. Alan = 5 × 12 = <strong>60 cm²</strong>.' }
+        ]
+      },
+      {
+        id: 'g9', num: 9, title: 'Çember & Daire (Açı, Teğet, Dilim Alan)', freq: '1–2 Soru',
+        memory: '<strong>Merkez açı = Yay</strong> · <strong>Çevre açı = Yay / 2</strong>! <strong>"Çapı gören çevre açı = 90°"</strong> ve <strong>"Teğete inen yarıçap = 90°"</strong> TYT’nin en büyük kurtarıcılarıdır.',
+        rules: [
+          'Merkez açı = α ise gördüğü yay α; çevre açı = α/2',
+          'Çapı gören çevre açı 90°’dir · Kirişler dörtgeninde karşılıklı açılar 180°',
+          'Çevre = 2πr · Daire Alanı = πr²',
+          'α°’lık dilim alanı = πr² · (α / 360°) · yay uzunluğu = 2πr · (α / 360°)'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Merkez ve çevre açı">
+          <circle cx="110" cy="65" r="48" fill="color-mix(in srgb, var(--primary) 8%, transparent)" stroke="var(--foreground)" stroke-width="2.2"/>
+          <circle cx="110" cy="65" r="3" fill="var(--foreground)"/>
+          <polyline points="72,94 110,65 148,94" fill="none" stroke="var(--error)" stroke-width="2.2"/>
+          <polyline points="72,94 110,17 148,94" fill="none" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="102" y="83" fill="var(--error)" font-size="12" font-weight="700">2α</text>
+          <text x="106" y="42" fill="var(--primary)" font-size="12" font-weight="700">α</text>
+          <text x="176" y="42" fill="var(--primary)" font-size="12" font-weight="700">Çevre = α</text>
+          <text x="176" y="64" fill="var(--error)" font-size="12" font-weight="700">Merkez = 2α</text>
+          <text x="176" y="86" fill="var(--success)" font-size="12" font-weight="700">Çap gören = 90°</text>
+        </svg>`,
+        worked: 'Aynı yayı gören çevre açı 58° ise merkez açı kaçtır? <strong>Çözüm:</strong> Yay = 2·58° = 116° → <strong>Merkez açı = 116°</strong>.',
+        qs: [
+          { id:'gq17', stem:'Yarıçapı 10 cm olan dairede 72°’lik merkez açıya ait daire diliminin alanı kaç π cm²’dir?', opts:['10π','15π','20π','25π','30π'], ans:2, exp:'Dilim Alanı = πr²·(α/360°) = π·100·(72/360) = 100π·(1/5) = <strong>20π cm²</strong>.' },
+          { id:'gq18', stem:'Kirişler dörtgeninde karşılıklı iki açıdan biri 68° olduğuna göre diğer açı kaç derecedir?', opts:['92°','102°','112°','122°','132°'], ans:2, exp:'Kirişler dörtgeninde karşılıklı açılar toplamı 180°’dir: 180° − 68° = <strong>112°</strong>.' }
+        ]
+      },
+      {
+        id: 'g10', num: 10, title: 'Katı Cisimler (Prizma, Silindir, Koni, Küre)', freq: '2 Soru',
+        memory: '<strong>Tek altın kural:</strong> Düz yükselenler (prizma/silindir) → <strong>Taban Alanı × Yükseklik</strong>. <strong>Sivri uçlu olanlar (piramit/koni) → ÷ 3 ekle!</strong> (Aynı taban & yükseklikte 3 koni = 1 silindir!).',
+        rules: [
+          'Prizma & Küp: Hacim = A_taban · h · Küp hacmi = a³, yüzey = 6a²',
+          'Silindir: Hacim = πr²h · Yanal Alan = 2πrh',
+          'Piramit & Koni (sivri!): Hacim = (A_taban · h) / 3',
+          'Küre: Hacim = (4/3)πr³ · Yüzey Alanı = 4πr²'
+        ],
+        svg: `<svg viewBox="0 0 320 130" class="w-full max-w-sm mx-auto" role="img" aria-label="Silindir ve koni hacim karşılaştırması">
+          <ellipse cx="70" cy="30" rx="30" ry="10" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--foreground)" stroke-width="2"/>
+          <line x1="40" y1="30" x2="40" y2="100" stroke="var(--foreground)" stroke-width="2"/>
+          <line x1="100" y1="30" x2="100" y2="100" stroke="var(--foreground)" stroke-width="2"/>
+          <path d="M40,100 A30,10 0 0,0 100,100" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="48" y="124" fill="var(--primary)" font-size="12" font-weight="700">V = πr²h</text>
+          <polygon points="185,22 155,100 215,100" fill="color-mix(in srgb, var(--error) 12%, transparent)" stroke="var(--foreground)" stroke-width="2"/>
+          <ellipse cx="185" cy="100" rx="30" ry="9" fill="none" stroke="var(--foreground)" stroke-width="1.8"/>
+          <text x="155" y="124" fill="var(--error)" font-size="12" font-weight="700">V = πr²h / 3</text>
+          <text x="232" y="55" fill="var(--foreground)" font-size="12" font-weight="700">Sivri uç</text>
+          <text x="232" y="74" fill="var(--error)" font-size="12" font-weight="700">varsa ÷ 3!</text>
+        </svg>`,
+        worked: 'Taban yarıçapı 4 cm ve yüksekliği 9 cm olan dik dairesel koninin hacmi? <strong>Çözüm:</strong> V = (π·4²·9)/3 = (16π·9)/3 = <strong>48π cm³</strong>.',
+        qs: [
+          { id:'gq19', stem:'Taban yarıçapı 3 cm ve yüksekliği 10 cm olan dik dairesel silindirin hacmi kaç π cm³’tür?', opts:['30π','60π','90π','120π','150π'], ans:2, exp:'Silindir hacmi = πr²h = π·3²·10 = π·9·10 = <strong>90π cm³</strong>.' },
+          { id:'gq20', stem:'Ayrıtları 4 cm, 6 cm ve 8 cm olan dikdörtgenler prizmasının hacmi kaç cm³’tür?', opts:['96','144','168','192','216'], ans:3, exp:'Prizma hacmi = a·b·c = 4 × 6 × 8 = <strong>192 cm³</strong>.' }
+        ]
+      }
+    ];
+
+    let activeSubject = 'edebiyat';
+    let geoFilter = 'all';
+
+    function switchSubject(subj) {
+      activeSubject = subj;
+      document.querySelectorAll('#subject-switcher button').forEach(b => {
+        b.className = b.dataset.subject === subj
+          ? 'px-3 py-1 rounded-full text-xs font-semibold btn-primary transition'
+          : 'px-3 py-1 rounded-full text-xs font-semibold btn-secondary transition';
+      });
+      const isGeo = subj === 'geometri';
+      document.getElementById('main-nav').classList.toggle('hidden', isGeo);
+      document.getElementById('geo-nav').classList.toggle('hidden', !isGeo);
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('subject-geometri').classList.toggle('hidden', !isGeo);
+
+      if (isGeo) {
+        document.getElementById('brand-title').textContent = 'TYT Geometri Akademi';
+        document.getElementById('brand-sub').textContent = 'MEB & OGM uyumlu · Şekilli anlatım · Hafıza kodları · Benzer sorular';
+        renderGeo();
+      } else {
+        document.getElementById('brand-title').textContent = 'AYT Edebiyat 24/24 Akademi';
+        document.getElementById('brand-sub').textContent = '2018–2026 ÖSYM analizi · Konular · Yazar-Eser · Özetler · Deneme';
+        document.getElementById('tab-' + currentTab).classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setGeoFilter(f) {
+      geoFilter = f;
+      document.querySelectorAll('#geo-nav .nav-tab').forEach(b => b.classList.toggle('active', b.dataset.gfilter === f));
+      renderGeo();
+    }
+
+    function answerGeoQ(lessonIdx, qIdx, optIdx) {
+      if (!state.geoAnswers) state.geoAnswers = {};
+      const q = GEO_LESSONS[lessonIdx].qs[qIdx];
+      state.geoAnswers[q.id] = optIdx;
+      saveState();
+      renderGeo();
+    }
+
+    function renderGeo() {
+      if (!state.geoAnswers) state.geoAnswers = {};
+      const totalQ = GEO_LESSONS.reduce((a, l) => a + l.qs.length, 0);
+      let correctQ = 0;
+      GEO_LESSONS.forEach(l => l.qs.forEach(q => {
+        if (state.geoAnswers[q.id] === q.ans) correctQ++;
+      }));
+      document.getElementById('geo-progress-text').textContent = `${correctQ} / ${totalQ}`;
+      document.getElementById('geo-progress-bar').style.width = `${(correctQ / totalQ) * 100}%`;
+
+      const fView = document.getElementById('geo-formulas-view');
+      const lView = document.getElementById('geo-lessons-list');
+
+      if (geoFilter === 'formulas') {
+        fView.classList.remove('hidden');
+        lView.classList.add('hidden');
+        fView.innerHTML = GEO_LESSONS.map(l => `
+          <div class="surf-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">${l.num}. ${l.title}</h3>
+              <span class="badge-primary px-2 py-0.5 rounded-full text-xs shrink-0">${l.freq}</span>
+            </div>
+            <ul class="space-y-1 text-xs leading-relaxed">
+              ${l.rules.map(r => `<li class="flex gap-1.5"><span class="text-[var(--primary)] font-bold">•</span><span>${r}</span></li>`).join('')}
+            </ul>
+          </div>`).join('');
+        return;
+      }
+
+      fView.classList.add('hidden');
+      lView.classList.remove('hidden');
+
+      const lessons = GEO_LESSONS.filter(l => {
+        if (geoFilter === 'unsolved') {
+          return l.qs.some(q => state.geoAnswers[q.id] !== q.ans);
+        }
+        return true;
+      });
+
+      if (lessons.length === 0) {
+        lView.innerHTML = `<div class="surf-card p-6 text-center text-sm text-[var(--success)] font-semibold">Tebrikler! Tüm TYT Geometri sorularını doğru çözdün! 🎉</div>`;
+        return;
+      }
+
+      const letters = ['A','B','C','D','E'];
+      lView.innerHTML = lessons.map(l => {
+        const realIdx = GEO_LESSONS.indexOf(l);
+        const doneCount = l.qs.filter(q => state.geoAnswers[q.id] === q.ans).length;
+        return `
+          <article class="surf-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${doneCount === l.qs.length ? 'badge-success' : 'badge-primary'}">${doneCount === l.qs.length ? '✓' : l.num}</span>
+                <div>
+                  <h3 class="text-base font-bold leading-snug">${l.title}</h3>
+                  <div class="text-xs text-[var(--muted-foreground)]">Sınav Sıklığı: ${l.freq} · Benzer Soru: ${doneCount}/${l.qs.length} doğru</div>
+                </div>
+              </div>
+              <span class="${doneCount === l.qs.length ? 'badge-success' : 'badge-neutral'} px-2.5 py-0.5 rounded-full text-xs font-medium">${doneCount === l.qs.length ? 'Tamamlandı' : 'Öğren & Çöz'}</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+              <div class="surf-subtle p-3.5">${l.svg}</div>
+              <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                <div class="p-3 rounded-xl badge-warning"><strong>🧠 Akılda Tut:</strong> ${l.memory}</div>
+                <ul class="space-y-1 text-xs">
+                  ${l.rules.map(r => `<li class="flex gap-1.5"><span class="text-[var(--primary)] font-bold">•</span><span>${r}</span></li>`).join('')}
+                </ul>
+                <div class="surf-subtle p-3 text-xs"><strong>Çözümlü Örnek:</strong> ${l.worked}</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-[var(--card-border)]">
+              <div class="text-xs font-bold text-[var(--primary)] uppercase tracking-wide">Hemen Benzer Soruyu Çöz</div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                ${l.qs.map((q, qi) => {
+                  const chosen = state.geoAnswers[q.id];
+                  const answered = chosen !== undefined;
+                  const ok = chosen === q.ans;
+                  return `<div class="surf-subtle p-4 space-y-2.5">
+                    <div class="text-xs sm:text-sm font-semibold leading-relaxed">${qi + 1}. ${q.stem}</div>
+                    <div class="grid grid-cols-1 gap-1.5">
+                      ${q.opts.map((opt, oi) => {
+                        let cls = 'option-btn w-full px-3 py-2 rounded-lg flex items-center gap-2 text-xs';
+                        if (answered) {
+                          if (oi === q.ans) cls += ' opt-correct';
+                          else if (oi === chosen) cls += ' opt-wrong';
+                        }
+                        return `<button onclick="answerGeoQ(${realIdx},${qi},${oi})" class="${cls}">
+                          <span class="w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0 surf-subtle">${letters[oi]}</span>
+                          <span>${opt}</span>
+                        </button>`;
+                      }).join('')}
+                    </div>
+                    ${answered ? `<div class="p-2.5 rounded-lg text-xs leading-relaxed ${ok ? 'badge-success' : 'badge-error'}"><strong>${ok ? '✓ Doğru!' : '✗ Tekrar Dene — Doğru: ' + letters[q.ans]}</strong> ${q.exp}</div>` : ''}
+                  </div>`;
+                }).join('')}
+              </div>
             </div>
           </article>`;
       }).join('');
